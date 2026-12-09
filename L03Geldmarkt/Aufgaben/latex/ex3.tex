@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{german}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{eurosym}
+\usepackage{xcolor}
+
+\usepackage{url}
+\usepackage{booktabs}
+
+\usepackage{fullpage}
+
+%\usepackage{apacite}
+\usepackage[hidelinks]{hyperref}
+%\usepackage{hyperref}
+%\hypersetup{colorlinks=true}
+
+%\usepackage[english]{babel}
+\usepackage[applemac]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+%\setlength{\parindent}{15pt}
+
+%\usepackage{tikz-qtree}
+
+%\usepackage{setspace}
+\usepackage{caption}
+%\newcommand\fnote[1]{\captionsetup{font=small}\caption*{#1}}%for  notes under figures
+%\usepackage{fmtcount}
+
+% \thesection{\Roman{section}}
+
+\usepackage{threeparttable}%for  notes under tables
+
+\usepackage{appendix}
+
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Aufgabenblatt 3\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+Mathias Cammerlander\\
+mathias.cammerlander@uibk.ac.at \\
+
+\section{Geldmarkt}
+Inhalte zum Stoff sind im Kapitel \textit{Macroeconomics - Blanchard - 7th edition} bzw. explizit als Zusatzmaterial dem Aufgabenblatt beigef\"ugt.\\
+Speziell f\"ur dieses Aufgabenblatt ist im pdf \textit{2 - short run - chapter 3-6.pdf} das Kapitel $4$ zu lesen - relevante Ausz\"uge dieses Buches sind auf OLAT zu finden.\\
+
+\subsection{Beispiel}
+(2 - short run - chapter 3-6.pdf - Page 71. - 73.)\\
+Erh\"ohung des Nominaleinkommens:
+\begin{enumerate}[(a)]
+\item  Erl\"autern Sie, warum die Geldnachfragefunktion $M_d$ vom Nominaleinkommen abh\"angt.
+\item Analysieren Sie grafisch, wie sich eine Erh\"ohung des Nominaleinkommens auf das Geldmarktgleichgewicht auswirkt, wenn die Zentralbank Zinssteuerung betreibt.
+\item Wiederholen Sie (b) unter der Annahme von Geldmengensteuerung.
+\end{enumerate}
+
+\subsection{Beispiel}
+(2 - short run - chapter 3-6.pdf - Page 71. - 73.)\\
+Eine Person verf\"ugt \"uber ein Verm\"ogen von 1.000 Geldeinheiten und bezieht ein j\"ahrliches Einkommen von 500 Geldeinheiten. Ihre Geldnachfragefunktion sei gegeben durch: \\$M^d=PY(0,3-i)$. Das Verm\"ogen besteht aus Geld sowie aus (verzinsten) Bonds.
+
+\begin{enumerate}[(a)]
+\item Berechnen Sie die Nachfrage nach Geld sowie die Nachfrage nach Bonds bei einem Zinssatz von 10\%! (Hinweis: Die Nachfrage nach Bonds berechnet sich aus dem Verm\"ogen abz\"uglich der Nachfrage nach Geld.)
+\item Wie ver\"andern sich die in (a) berechneten Ergebnisse im Falle einer Zinssenkung auf 5\%?
+\item Wie ver\"andern sich die in (a) berechneten Ergebnisse im Falle eines Verm\"ogensanstiegs auf 2000 Geldeinheiten?
+\end{enumerate}
+
+\newpage
+\subsection{Beispiel}
+(2 - short run - chapter 3-6.pdf - Page 71. - 73., 74. - 75. - Determining the Interest Rate: I bez\"uglich der Zinssteuerung, Page 81. - Liquidity Trap, sowie bez\"uglich der Geldmengensteuerung das PDF \textit{1.3\_Geldmengensteuerung} auf OLAT sowie \href{https://fam.tuwien.ac.at/~sgerhold/pub_files/sem21/s_laszlo.pdf}{hier (click me)} - Seite 13..)\\
+\begin{enumerate}[(a)]
+	\item Gleichgewicht bei Zinssteuerung:
+	\begin{enumerate}[(i)]
+		\item Erkl\"aren Sie \"okonomisch, wie die Geldnachfragefunktion $M_d$ von i abh\"angt.
+		\item Stellen Sie das Gleichgewicht bei Zinssteuerung grafisch dar.
+		\item Erkl\"aren Sie grafisch Schritt f\"ur die Schritt die Auswirkungen einer Senkung von $i$ auf das Gleichgewicht.
+		\item Durch welche Mechanismen f\"uhrt eine Senkung des Leitzinses zu einer Senkung der Wertpapierzinsen $i$?
+	\end{enumerate}
+	\item  Gleichgewicht bei Geldmengensteuerung:
+	\begin{enumerate}[(i)]
+		\item Stellen Sie das Gleichgewicht bei Geldmengensteuerung grafisch dar. Inwiefern unterscheidet sich die Grafik von der Zinssteuerung? Warum?
+		\item Erkl\"aren Sie grafisch Schritt f\"ur die Schritt die Auswirkungen einer Erh\"ohung des Geldangebots auf das Gleichgewicht.
+		\item  Durch welche Ma\ss nahme kann die Zentralbank das Geldangebot erh\"ohen und wie wirkt sich dies auf ihre Bilanz aus?
+	\end{enumerate}
+	\item Was versteht man unter der Liquidit\"atsfalle? Erkl\"are in Worten sowie mit Hilfe einer geeigneten Grafik! Welche Probleme ergeben sich in einer solchen Situation f\"ur die Zentralbank?
+\end{enumerate}
+
+\subsection{Beispiel:}
+Geldmenge und Inflation\\
+\textbf{ACHTUNG!} Wir weichen in diesem Beispiel von folgenden Annahmen ab, welche uns sonst in den keynesianischen Modellen begleiten. \textbf{P ist endogen f\"ur dieses Beispiel.} \textbf{Y ist exogen f\"ur dieses Beispiel.}\\
+Betrachten wir die \textbf{Quantit\"atsgleichung} $\bar{M_1} \cdot \bar{V} \approx P \cdot \bar{Y}$. Diese ist ein \textit{klassisches} Instrument welches Keynes mit der Theorie der Geldnachfrage kritisierte. Diese wurde jedoch wieder von den Monetaristen ''ausgegraben'' und pr\"agt das Zitat ''Inflation ist immer und \"uberall ein monet\"ares Ph\"anomen''. Dabei wir das nicht reagieren der Einkommenskreislaufgeschwindigkeit $\bar{V}$ als zentrales Argument f\"ur die ''Geldmenge ist \textbf{zentral} f\"ur Inflation'' verwendet. Timeline der Theorien siehe Vorlesungsfolien Max Breitenlechner. Wir betrachten diese nun um auf Aussagen ''Wer Geld druckt erzeugt Inflation'' einzugehen. Zuerst aber folgendes.\\
+
+In der \textbf{Quantit\"atsgleichung} mit \textbf{Geldmengensteuerung} sind folgendene Variablen angegeben:
+\begin{itemize}
+    \item $\bar{M_1}$: Die nominelle Geldmenge in der Volkswirtschaft gemessen als Bargeld + Sichteinlagen.
+    \item $\bar{V}$: Die Einkommenskreislaufgeschwindigkeit des Geldes.
+    \item $P$: Das gesamtwirtschaftliche Preisniveau gemessen am BIP-Deflator.
+    \item $\bar{Y}$: Das reale gesamtwirtschaftliche Einkommen (bzw. die Produktion) gemessen am BIP.
+\end{itemize}
+
+\begin{enumerate}[(a)]
+	\item Betrachte zuerst die ''buchhalterische'' Ursprungsversion $M_1 \cdot V_T \equiv P_T \cdot T$, wobei \\
+$V_T$ = die Transaktions-Umlaufgeschwindigkeit. \\
+$P_T$ = der Durchschnittspreis \textbf{dieser} Transaktionen, \\
+$T$ = Anzahl \textbf{aller} Transaktionen in einer Volkswirtschaft. \\ 
+
+Ein Dorf besteht aus zwei Personen. Diese sind Anna (B\"ackerin) und Bob (Friseur). Dort zirkulieren in Summe physisch exakt $50 \text{\euro}$ Bargeld unter Verwendung verschiedener Geldscheine. Im Laufe eines Jahres finden in diesem Dorf exakt 100 K\"aufe f\"ur Endprodukte (Brot und Haarschnitte) statt: Anna l\"asst sich zum Preis von $25 \text{\euro}$ 5-mal die Haare schneiden und Bob kauft zum Preis von $2,50 \text{\euro}$ 95-mal Brot. \textbf{Zus\"atzlich} finden zwei weitere Transaktionen statt. Anna kauft von Bob eine gebrauchte Schere f\"ur $37,50 \text{\euro}$ und Bob kauft von Anna eine Aktie des Friseursalons f\"ur $100 \text{\euro}$. \\
+Lies aus dem Text $M_1$ und $T$ ab und berechne den Durchschnittspreis $P_T$. Wie oft muss jeder physische Euro im Durchschnitt den Besitzer gewechselt haben ($V_T$), damit all diese K\"aufe m\"oglich waren, obwohl nur $50 \text{\euro}$ existieren? Setze in die ,,buchhalterische`` Quantit\"atsgleichung $M_1 \cdot V_T \equiv P_T \cdot T$ ein und beschreibe, warum beides per Definition gleich sein muss.
+
+	\item	Wir beschr\"anken uns jedoch auf \textbf{reale Gr\"o\ss en}, dessen \textbf{Preise} und die \textbf{Wertsch\"opfung} durch Produktion und Dienstleistungen. Wir filtern das Rauschen der Finanzm\"arkte und den Handel mit Gebrauchtwaren heraus. In unserem Fall ist die Schere ein Investitionsgut, deshalb keine Vorleistung und dessen Produktion wurde zu einem fr\"uheren Zeitpunkt der Wertsch\"opfung bereits gemessen. Wir tauschen daher in der Gleichung folgende Variablen: $T$ wird zum realen Bruttoinlandsprodukt $Y$ (Wertsch\"opfung, reale Gr\"o\ss en) und $P_T$ zum gesamtwirtschaftlichen Preisniveau $P$ (Preise). Die Gleichung lautet nun: $M_1 \cdot V = P \cdot Y$. \\
+	Ignoriere nun die Finanztransaktion und den Kauf der gebrauchten Schere und wiederhole aus Aufgabenteil (a). Um $P$ bestimmen zu k\"onnen ist der BIP-Deflator notwendig. Wir nehmen an, dass in einem zur\"uckliegenden \textit{Basisjahr} ein Haarschnitt noch $20 \text{\euro}$ und ein Brot $2 \text{\euro}$ gekostet hat.
+	\begin{enumerate}[(i)]
+	    \item Berechne das \textbf{reale BIP} ($Y$), indem du die aktuell produzierten Mengen von Anna und Bob zu den \textit{Preisen des Basisjahres} bewertest.
+	    \item Bestimme nun das makro\"okonomische Preisniveau $P$ in Form des \textbf{BIP-Deflators} ($P = \frac{\text{nominales BIP}}{\text{reales BIP}}$). 
+	    \item Berechne abschlie\ss end die neu definierte Einkommenskreislaufgeschwindigkeit $V$. L\"ose dazu die Gleichung $M_1 \cdot V = P \cdot Y$ nach $V$ auf.
+	\item Berechne das \textbf{nominale BIP} (entspricht $P \cdot Y$) der aktuellen Periode, also nur den \textit{aktuellen} Wert der K\"aufe von Brot und Haarschnitten. Ist es notwendig gewesen das reale und danach den BIP-Deflator einzeln zu berechnen?
+	\end{enumerate}
+	
+	\item Vergleiche (a) mit (b), was ist zu erkennen?
+	
+	\item Warum wird hier $M_1 \cdot V \approx P \cdot Y$ geschrieben und nicht $M_1 \cdot V \equiv P \cdot Y$? Denke an wie $P$ und $Y$ gemessen werden k\"onnen? Sind diese immer genau aufeinander abgestimmt und direkt messbar?
+
+	\item	Es wird angenommen, dass $V$ durch kurfristig feste ''Zahlungssitten'' (Wie oft bekommen Arbeiter ihren Lohn? Wie schnell transportieren Z\"uge das Geld zwischen Banken? Gibt es Schecks?) bestimmt wird bzw. sehr vorhersehbar und tr\"age reagiert. F\"ur uns ist deshalb $\bar{V}$ exogen. Auch das reale Einkommen $\bar{Y}$ ist f\"ur den Geldmarkt alleine, exogen vorgegeben. \\
+	Verwende nun  $\bar{M_1} \cdot \bar{V} \approx P \cdot \bar{Y}$. Was passiert mit dem Preisniveau $P$, wenn die Zentralbank die Geldmenge $\bar{M_1}$ verdoppelt? \textbf{Anmerkung:} Sie k\"onnen nun nachvollziehen woher das Problem des Gelddruckens kommt. Was nicht besprochen wurde ist, dass dieser Zusammenhang ab 1990 in vielen Volkswirtschaften nicht messbar ist und im allgemeinen als veraltet gilt (ausgepr\"agte Finanzm\"arkte, digitale W\"ahrung, zukunftsorientierte Firmen und Haushalte, Zahlungsf\"ahrigkeit und milit\"arische Macht, rechltiche Durchsetzbarkeit der Glaubiger an den verschuldeten Staat, ...). W\"ahrend einer Hyperinflation und in Situationen wo das Vertrauen an die Monet\"are Hoheit eines Staates jedoch verloren ist (Argentinien, Venezuela, Simbabwe, Deutschland 1923, ...) ist der Zusammenhang von Geldmenge zu Inflation jedoch \"au\ss erst stark.
+
+	\item 	In der keynesianischen Makro\"okonomie nehmen wir an, dass $V$ endogen ist. Haushalte halten Geld auch als Wertanlage (sensitive auf Zinsen und auch als Spekulationsmotiv/Animal Spirits), nicht nur als Transaktionsmittel. Die reale Geldnachfrage $\frac{M^d}{P}$ h\"angt positiv vom Einkommen $\bar{Y}$ und negativ vom Zinssatz $i$ ab. Wir nehmen, wie im Buch, der Einfachheit halber an: $\frac{M^d}{P} = Y \cdot L(i)$.
+	\begin{enumerate}[(i)]
+	    \item Im Geldmarktgleichgewicht entspricht das Geldangebot der Geldnachfrage ($M_1 = M^s = M^d$). Setzen Sie dies in Ihre makro\"okonomische Quantit\"atsgleichung ein und l\"osen Sie nach $V$ auf.
+	   \item \textbf{Zinssteuerung vs. Geldmengensteuerung:} \\
+	    Sowohl bei der Geldmengen- als auch bei der Zinssteuerung wird das Niveau der Geldnachfrage letztlich durch die Wahl der exogenen Politikvariable der Zentralbank fixiert (entweder durch das Setzen von $M^s$ oder von $i$). 
+	    Wenn die Zentralbank jedoch moderne Zinssteuerung betreibt (sie fixiert den Zins $i$ auf ein Zielniveau), steuert sie die Wirtschaft nicht mehr \"uber ein starres Geldmengenziel. Um das Gleichgewicht am Geldmarkt ($M^s = M^d$) beim gew\"unschten Zins zu garantieren, muss sie das Geldangebot ($M^s$) vollkommen elastisch an die herrschende Geldnachfrage anpassen. Die Geldmenge $M_1$ wird somit \textbf{endogen} -- sie ist nicht mehr die unabh\"angige Steuerungsgr\"o\ss e, sondern passt sich flexibel der Liquidit\"atspr\"aferenz der Volkswirtschaft an.\\
+        \begin{itemize}
+		\item Gehe von Zinssteuerung aus. Die Zentralbank verringert $\bar{i}$. Was passiert mit dem Preisniveau? Verwende dazu die Quanitit\"atsgleichung und das Ergebnis aus dem vorherigen Unterpunkt? Ist das Ergebis eindeutig?
+        \end{itemize}
+\end{enumerate}
+\end{enumerate}
+
+\subsection{Beispiel}
+Lesen Sie die Beilage \textit{1.5-EZB.pdf}.
+\begin{enumerate}[(a)]
+	\item Fassen Sie die wesentlichen Aussagen zu den 'normalen' Offenmarktgesch\"aften der EZB zusammen.
+	\item Welche Offenmarktgesch\"afte f\"uhrt die EZB zus\"atzlich durch?
+	\item Wie hei\ss t der Leitzins der EZB? Wann kommt dieser zur Anwendung? Welche Zinss\"atze bilden den Zinskorridor? Wann kommen diese zur Anwendung? Erg\"anzend Bitte auch folgende Informationen unter \href{https://www.oenb.at/Geldpolitik/Umsetzung-der-Geldpolitik/Zinspolitik/}{https://www.oenb.at/Geldpolitik/Umsetzung-der-Geldpolitik/Zinspolitik/} bei Offenmarktgeschaefte, St\"andige Fazilit\"aten und Tenderoperationen beachten. 
+	\item Erkl\"aren Sie den Verlauf der unterschiedlichen Zinss\"atze in Abbildung 4.9. Ermitteln Sie die aktuellen Werte des EZB-Leitzinses und des Zinskorridors.
+\end{enumerate}
+
+\newpage
+\section{Bonus Beispiele}
+
+Diese Beispiele z\"ahlen nicht zu den Kreuzerln! Laden Sie die L\"osung dieser Beispiele hoch um Bonuskreuzerl zu bekommen.
+
+Die folgenden Beispiele sollen die Existenz von FRED und dem ECB Data Portal aufzeigen. Diese dienen als verl\"assliche Quelle f\"ur (makro)o\"konomische Daten der USA und des Euroraums. 
+
+\subsection{Beispiel}
+Gehen Sie auf die Homepage der Federal Reserve Economic Data (FRED) Datenbank der St. Louis Federal Reserve (\url{https://fred.stlouisfed.org}). Laden Sie folgende Zeitreihen f\"ur den Zeitraum von J\"anner 2000 bis Oktober 2023 herunter. Verwenden Sie die Suchfunktion der Homepage und geben Sie entweder Schlagw\"orter oder den Daten-Code ein.
+\begin{itemize}
+	\item Federal Funds Rate (Effective Federal Funds Rate; Daten-Code: FEDFUNDS)
+	\item 10-Jahres Zinssatz auf US-Bonds (10-Year Treasury Constant Maturity Rate, Daten-Code: GS10)
+\end{itemize}
+
+\begin{enumerate}[(i)]
+%\item auf Basis des VPI und
+	\item Tragen Sie beide Zeitreihen in einer Grafik auf. Was f\"allt Ihnen auf bzw. wie verhalten sich die beiden Zinss\"atze zueinander? 
+	\item Zentralbanken k\"onnen mit Hilfe von Ver\"anderungen des Leitzinssatzes lediglich sehr kurzfristige Zinss\"atze direkt steuern, w\"ahrend Investitionsentscheidungen eher von langfristigen Zinss\"atzen abh\"angen. Wie k\"onnen es Zentralbanken trotzdem schaffen, solche Entscheidungen zu beeinflussen?
+\end{enumerate}
+	
+\newpage
+\subsection{Beispiel}
+Gehen Sie auf die Homepage ECB Data Portal - Datenbank der Europ\"aischen Zentralbank (\url{https://data.ecb.europa.eu}). Laden Sie folgende Zeitreihen von der Homepage (von 1995Q1 bis 2023Q2):
+	
+\begin{itemize}
+	\item Reales BIP (Daten-Code: MNA.Q.Y.I8.W2.S1.S1.B.B1GQ.\_Z.\_Z.\_Z.EUR.LR.N)
+	\item Realer Konsum (Daten-Code: MNA.Q.Y.I8.W0.S1M.S1.D.P31.\_Z.\_Z.\_T.EUR.LR.N)
+	\item Reale Investitionen (Daten-Code: MNA.Q.Y.I8.W0.S1.S1.D.P51G.N11G.\_T.\_Z.EUR.LR.N)
+	\item Reale Staatsausgaben (Daten-Code: MNA.Q.Y.I8.W0.S13.S1.D.P3.\_Z.\_Z.\_T.EUR.LR.N)
+\end{itemize}
+
+Verwenden Sie die Suchfunktion der Homepage und geben Sie den Daten-Code ein. Die Zeitreihen sind f\"ur die Eurozone aggregiert.
+
+\begin{enumerate}[(i)]
+	\item Berechnen Sie die Summe von Konsum, Investitionen und Staatsausgaben und veranschaulichen Sie in einer Grafik die vier heruntergeladenen Zeitreihen und die Summe der einzelnen Komponenten des BIPs. Interpretieren Sie die Unterschiede der \glqq Summe\grqq und des realen BIPs.
+	\item Nehmen Sie an Sie wissen den oben genannten Code von der BIP-Zeitreihe nicht. Geben Sie folgendes in die Suche ein \glqq gross domestic product at market prices euro area\grqq. Sie finden eine Vielfalt an BIP-Zeitreihen (Englisch: GDP). Welche gefundenen BIP-Zeitreihe(n) sind mit dem Konsum-, Investitionen- und Staatsausgabencodes weiter oben vergleichbar? (Versuchen Sie das \glqq Fachwortwirrwarr\grqq  unter der Zeitreihe bei \textit{Show all} \textbf{grob} zu verstehen. Es ist wichtig wenn Sie Daten verwenden wollen, dass Sie wissen was Sie grob bedeuten! Erkl\"aren sie dazu einige Unterschiede bei den gefundenen Zeitreihen. 
+	\item Versuchen Sie die Differenz der \glqq Summe\grqq  und dem realen BIP aus (i) zu verkleinern. Was fehlt in unserer \textbf{geschlossenen} \"Okonomie?  Suchen und f\"ugen Sie diese Zeitreihen der Summe hinzu. Achten Sie auf die in (ii) erw\"ahnten Unterschiede!
+\end{enumerate}
+
+%\bibliographystyle{elsarticle-harv}
+%    \bibliography{citations}
+\end{document}

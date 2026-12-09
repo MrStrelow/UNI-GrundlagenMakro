@@ -1,0 +1,12 @@
+# LaTeX-Hilfsdateien
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+# Office-Sperrdateien
+~$*
+~*.tmp
+.DS_Store
+Thumbs.db

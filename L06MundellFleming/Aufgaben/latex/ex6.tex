@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{german}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+\usepackage{url}
+\usepackage{booktabs}
+
+\usepackage{fullpage}
+
+%\usepackage{apacite}
+\usepackage[hidelinks]{hyperref}
+%\usepackage{hyperref}
+%\hypersetup{colorlinks=true}
+
+%\usepackage[english]{babel}
+\usepackage[applemac]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+%\setlength{\parindent}{15pt}
+
+%\usepackage{tikz-qtree}
+
+%\usepackage{setspace}
+\usepackage{caption}
+%\newcommand\fnote[1]{\captionsetup{font=small}\caption*{#1}}%for  notes under figures
+%\usepackage{fmtcount}
+
+% \thesection{\Roman{section}}
+
+\usepackage{threeparttable}%for  notes under tables
+
+\usepackage{appendix}
+
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+
+\textbf{{\Large Aufgabenblatt 6\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+Mathias Cammerlander\\
+mathias.cammerlander@uibk.ac.at \\
+
+\section{Mundell-Fleming Modell}
+
+\subsection{Beispiel: Handelsbilanz}
+
+\begin{enumerate}[(a)]
+\item Was spiegelt die Handelsbilanz wieder?
+\item Leiten Sie die Handelsbilanz graphisch her. Das hei{\ss}t, zeichnen Sie zun\"achst im Koordinatensystem (Nachfrage auf der Y-Achse und Angebot auf der X-Achse), die heimische Nachfrage ($DD = C + I + G$), die heimische Nachfrage minus Importe ($AA = DD - IM$), und die heimische Nachfrage minus Importe plus Exporte ($ZZ = AA + EX$). Leiten Sie dann die Handelsbilanz grafisch ab; mit den Nettoexporten auf der Y-Achse und dem Output auf der X-Achse.
+\item Erkl\"aren Sie den Unterschied zwischen ``heimischer Nachfrage" und der ``Nachfrage nach heimischen G\"utern.
+\item Eine Volkswirtschaft hatte 2015 einen Handelsbilanz\"uberschuss von 100 Euro, aber ein Dienstleistungsdefizit von 35 Euro. Im Saldo erwirtschafteten Ausl\"ander ein Faktoreinkommen von  17 Euro in dieser Volkswirtschaft und erhielten 15 Euro an laufenden \"Ubertragungen. Berechne den Leistungsbilanzsaldo! Wie interpretieren Sie das berechnete Ergebnis? Was sind m\"ogliche Vor- oder Nachteile eines \"Uberschusses oder eines Defizits?
+\end{enumerate}
+
+\subsection{Beispiel: Zinsparit\"at}
+\begin{enumerate}[(a)]
+\item Das Zinsniveau f\"ur einj\"ahrige EU-Wertpapiere betr\"agt $1\%$, w\"ahrend das Zinsniveau f\"ur einj\"ahrige US-Wertpapiere bei $5\%$ liegt. Wie hoch muss die erwartete Aufwertung des Euros relativ zum US-Dollar mindestens sein, damit eine Anlage in EU-Wertpapieren (ohne Ber\"ucksichtigung von Risiko und Transaktionskosten) relativ vorteilhaft ist?
+\item Wie unterscheidet sich die ungedeckte Zinsparit\"at von der gedeckten Zinsparit\"at?
+\end{enumerate}
+
+\newpage
+\subsection{Beispiel: Flexibler und Fixer Wechselkurs}
+\subsubsection{Flexibler Wechselkurs}
+Gehen Sie von folgendem Mundell-Fleming Modell aus, das eine kleine offene Volkswirtschaft mit einem flexiblen Wechselkurs beschreibt (bei konstanten heimischen Preisen):
+\begin{align*}
+C &= 10 + 0,8 (Y - T)\\
+I &= 12 + 0,02Y - 100i\\
+G &= T = 20\\
+\left ( \frac{M}{P} \right )^d &= 2Y - 2000 i \\ %i; ~\left ( \frac{M}{P} \right )^s = 100\\
+i &= 4,76\% \\
+NX &= -0,1Y + 0,1Y^f - 2E\\
+E^e &= 2; ~Y^f = 100; ~i^f = 0,07
+\end{align*}
+
+\begin{enumerate}[(a)]
+%\item Benennen Sie alle Variablen im Modell. Welche Variablen in diesem Modell sind endogen?
+\item Berechnen Sie Output, Nettoexporte, Geldmenge, und Wechselkurs im Gleichgewicht.
+\item Erkl\"aren Sie was passiert wenn die Zinsparit\"atsbedingung nicht erf\"ullt ist (was schlie{\ss}en Sie daraus?):
+\begin{eqnarray*}
+(1+i) < \frac{(1+i^f)E}{E^e}
+\end{eqnarray*}
+%\item Welche Variablen in diesem Modell sind endogen und was bedeutet das?
+\end{enumerate}
+
+\subsubsection{Fester Wechselkurs}
+
+Verwenden Sie die gleichen Angaben wie im vorigen Beispiel, mit dem Unterschied, dass wir nun eine Volkswirtschaft mit einem festen Wechselkurs analysieren ($E = 2$).
+\begin{enumerate}[(a)]
+\item Ver\"andert sich der optimale Output, Nettoexporte, Geldmenge, und Wechselkurs in diesem Fall? Wenn ja, berechnen Sie die neuen Gr\"o{\ss}en.
+%\item Berechnen Sie alle endogenen Variablen in diesem Modell.
+\item Erkl\"aren Sie was passiert wenn die Zinsparit\"atsbedingung nicht erf\"ullt ist (Gibt es einen Unterschied zwischen $E$ und $E^e$ bei einem festen Wechselkurs?):
+\begin{eqnarray*}
+(1+i) < \frac{(1+i^f) E}{E^e}
+\end{eqnarray*}
+\end{enumerate}
+
+\subsection{Beispiel}
+Gehen Sie davon aus, dass der J-Kurven-Effekt wirkt. Welches der folgenden Ereignisse tritt nach einer realen Abwertung ein? 
+\begin{enumerate}[(a)]
+\item Sofern die Marshall-Lerner-Bedingung erf\"ullt ist, kommt es zu einer dauerhaften Verschlechterung der Handelsbilanz.
+\item der reale Wechselkurs sinkt kurzfristig und steigt dann wieder
+\item die Handelsbilanz verschlechtert sich kurzfristig und verbessert sich dann
+\item die Handelsbilanz verbessert sich kurzfristig und verschlechtert sich dann
+\item der reale Wechselkurs ist gleich dem nominalen Wechselkurs
+\end{enumerate}
+Erl\"autern Sie anhand einer geeigneten Grafik und begr\"unden Sie Ihre Schlussfolgerungen!
+
+\subsection{Beispiel}
+
+%Betrachten Sie das Mundell-Fleming Modell einer offenen Volkswirtschaft, in dem der Konsum durch $C = c_0 + c_1 (Y - T)$ und die Investitionen durch $I = inv_0 + inv_y Y - inv_i i$ gegeben sind. Staatsausgaben $G$ und Steuern $T$ sind exogen. Au{\ss}erdem wissen Sie, dass die Geldnachfrage durch $M^d = P (lm_Y Y - lm_i i)$ gegeben ist und dass das Geldangebot $M^s$ direkt von der Zentralbank festgelegt wird. Die Nettoexporte der Volkswirtschaft ergeben sich aus $NX = nx_{Y^f} Y^f - nx_Y Y - nx_E E$. Des weiteren sei angenommen, dass die Zinsparit{\"a}tsbedingung erf{\"u}llt ist, so dass $1 + i = (1+i^f)\frac{E}{E^e}$ gilt.
+Beantworten Sie folgende Fragen grafisch: % (mit Hilfe von IS-LM-Modell und Zinsparit\"atsrelation) und kommentieren Sie die Effekte hinsichtlich der entsprechenden makro\"okonomischen Variablen.
+
+\begin{enumerate}[(a)]
+\item Wie wirkt sich expansive Fiskalpolitik bei {\bf flexiblen Wechselkursen} aus? 
+\item Wie wirkt sich expansive Fiskalpolitik bei {\bf festen Wechselkursen} aus?
+\item Wie wirkt sich expansive Geldpolitik bei {\bf flexiblen Wechselkursen} aus? 
+\item Wie wirkt sich expansive Geldpolitik bei {\bf festen Wechselkursen} aus?
+\end{enumerate}
+
+Zeigen Sie die Verschiebungen der IS- bzw. LM-Kurve grafisch anhand des Mundell-Fleming Modells (inklusive Zinsparit\"atsrelation) und {\bf erkl\"aren} Sie die Auswirkungen der jeweiligen Ma{\ss}nahme auf das Einkommen (Y), den Zinssatz (i), den Konsum (C), die Investitionen (I) und die Nettoexporte (NX).
+ 
+
+\subsection{Beispiel}
+
+Die IS-Relationen zweier Volkswirtschaften weisen die folgende Struktur auf:
+\begin{align*}
+Inland: y = c_0 + c_1(y-T) + I + G + nx_{1}y^f - nx_{2}y \\
+Ausland: y^f = c_{0}^f + c_{1}^f (y^f-T^f) + I^f + G^f + nx_{1}^f y - nx_{2}^f y^f
+\end{align*}
+Die dazugeh\"origen Zahlenwerte sind durch folgende Tabelle gegeben:
+\begin{table}[htbp]
+  \centering
+    \begin{tabular}{lrrrr}
+    \toprule
+          & \multicolumn{1}{c}{Inland} & \multicolumn{1}{c}{Ausland} \\
+    \midrule
+    Konsumfunktion     & $100 + 0,4(y-T)$    & $150 + 0,8(y^f-T^f)$      \\
+    Investitionen & $I=100$  & $I^f=80$    \\
+    Staatsausgaben & $G=100$    & $G^f=150$  \\
+    Steuern & $T=0,2y$  & $T^f=100$    \\
+    Nettoexporte & $NX=0,2y^f - 0,1y$    & $NX^f=0,1y - 0,2y^f$  \\
+    \bottomrule
+    \end{tabular}%
+  \label{tab:addlabel}%
+\end{table}
+
+\begin{enumerate}[(a)]
+\item Berechnen Sie die das gleichgewichtige Einkommen f\"ur beide L\"ander.
+\item Berechnen Sie den Investitionsmultiplikator f\"ur beide L\"ander.
+\item Berechnen Sie die Nettoexporte f\"ur beide L\"ander.
+\end{enumerate}
+Gehen Sie bei allen Berechnungen so vor, dass Sie die Aufgabe zun\"achst formal l\"osen und Zahlenwerte nicht fr\"uher als n\"otig einsetzen!
+
+\newpage
+\section{Bonus Beispiele}
+
+Diese Beispiele z\"ahlen nicht zu den Kreuzerln! Laden Sie die L\"osung dieser Beispiele hoch um Bonuskreuzerl zu bekommen.
+
+\subsection{Empirisches Beispiel}
+
+Gehen Sie auf das ECB Data Portal - Datenbank der Europ\"aischen Zentralbank (\url{https://data.ecb.europa.eu}). Laden Sie folgende Zeitreihen von der Homepage (\"uber den Zeitraum 1999Q1 bis 2018Q1):
+
+\begin{itemize}
+\item Wechselkurs US Dollar/Euro (Daten-Code: EXR.Q.USD.EUR.SP00.A) \item Wechselkurs Franken/Euro (Daten-Code: EXR.Q.CHF.EUR.SP00.A) \end{itemize}
+
+\begin{enumerate}[(a)]
+\item Verwenden Sie die Suchfunktion der Homepage (stellen Sie daf\"ur die Suchfunktion von Google auf SWD um) und geben Sie entweder englische Schlagw\"orter oder den Daten-Code ein. Laden sie die Daten als csv-Datei herunter und importieren Sie die Daten in Excel.
+\item Veranschaulichen sie die beiden Zeitreihen in einen Diagramm (Bitte abgeben). Vergessen Sie nicht die Grafik zu Beschriften: Titel, Achsenbeschriftung, und Legende der Zeitreihen.
+\item Sind die beiden Wechselkurse flexibel oder fest? Sehen Sie einen Unterschied vor bzw. nach der Finanzkrise von 2007?
+\end{enumerate}
+
+\end{document}

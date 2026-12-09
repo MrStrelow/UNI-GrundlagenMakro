@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{german}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+\usepackage{url}
+\usepackage{booktabs}
+
+\usepackage{fullpage}
+
+%\usepackage{apacite}
+\usepackage[hidelinks]{hyperref}
+%\usepackage{hyperref}
+%\hypersetup{colorlinks=true}
+
+%\usepackage[english]{babel}
+\usepackage[applemac]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+%\setlength{\parindent}{15pt}
+
+%\usepackage{tikz-qtree}
+
+%\usepackage{setspace}
+\usepackage{caption}
+%\newcommand\fnote[1]{\captionsetup{font=small}\caption*{#1}}%for  notes under figures
+%\usepackage{fmtcount}
+
+% \thesection{\Roman{section}}
+
+\usepackage{threeparttable}%for  notes under tables
+
+\usepackage{appendix}
+
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+
+\textbf{{\Large Aufgabenblatt 9\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+Mathias Cammerlander\\
+mathias.cammerlander@uibk.ac.at \\
+
+\section{Solow Modell}
+
+\subsection{Beispiel}
+
+Angenommen die volkswirtschaftliche Produktionsfunktion ist gegeben durch:
+\begin{eqnarray*}
+Y = K^{\alpha} N^{1-\alpha},
+\end{eqnarray*}
+wobei $\alpha = 1/4$.
+
+\begin{enumerate}[(a)]
+	\item Weist die Produktionsfunktion konstante Skalenertr\"age auf? 
+	\item Wie verh\"alt sich das Grenzprodukt des Kapitals?
+	\item Wie verh\"alt sich das Grenzprodukt der Arbeit?  
+	\item Leiten Sie aus der Produktionsfunktion eine Beziehung zwischen Output pro Arbeiter und Kapital pro Arbeiter her.
+	\item Geben Sie f\"ur eine allgemeine Sparquote $s$ und allgemeine Abschreibungsrate $\delta$ das Kapital pro Arbeiter im Steady-State an.
+	\item Geben Sie f\"ur eine allgemeine Sparquote $s$ und allgemeine Abschreibungsrate $\delta$ Output pro Arbeiter im Steady-State an.
+	\item Wie hoch ist im Steady-State der Output pro Arbeiter, wenn $\delta = 0,1$, $g_n = 0$ und $s = 0,3$? 
+\end{enumerate}
+
+\subsection{Beispiel}
+
+Angenommen die Produktionsfunktion einer Volkswirtschaft lautet:
+\begin{eqnarray*}
+Y = K^{1/3}(AN)^{2/3},
+\end{eqnarray*}
+wobei die Sparquote $16\%$ und die Abschreibungsrate $8\%$ betr\"agt. Nehmen Sie weiter an, dass die Anzahl der Arbeiter mit $3\%$ und der technologische Fortschritt mit $5\%$ pro Jahr wachsen.
+
+\begin{enumerate}[(a)]
+\item Schreiben Sie die Produktionsfunktion pro effektiver Arbeit an.
+\item Finden Sie die Steady-State-Werte von: (i) Kapital/effektiver Arbeit, (ii) Output/effektiver Arbeit, (iii) Wachstumsrate des Outputs pro effektiver Arbeit, (iv) Wachstumsrate des Outputs pro Arbeiter und (v) Wachstumsrate des Outputs.
+\item Angenommen der technologische Fortschritt erh\"oht sich auf $10\%$ pro Jahr. Berechnen Sie die Gr\"o{\ss}en von Frage b) erneut.
+\item Nun gehen Sie wieder von einem technologischen Fortschritt von $5\%$ aus. Jetzt ver\"andert sich $g_N$ auf $6\%$. Berechnen Sie erneut die 5 Gr\"o{\ss}en. Ist die Bev\"olkerung unter den Bedingungen von Frage a) oder von Frage c) besser gestellt?
+\end{enumerate}
+
+\subsection{Beispiel}
+
+Nehmen Sie an, die Produktionsfunktion einer Volkswirtschaft wird durch
+\begin{eqnarray*}
+Y = K^{1/3}(AN)^{2/3},
+\end{eqnarray*}
+charakterisiert. Die Abschreibungsrate ist $8\%$, die Bev\"olkerung - und damit die Anzahl der Arbeitskr\"afte - w\"achst mit $3\%$ und die Wachstumsrate des technischen Fortschritts ist mit $5\%$ gegeben.
+
+\begin{enumerate}[(a)]
+\item Gehen Sie davon aus, dass der Output pro effektiver Arbeit $0,8$ Einheiten im Steady-State betr\"agt. Wie hoch ist demnach die Sparquote in dieser \"Okonomie?
+\item Bestimmen Sie das Golden Rule Steady-State rechnerisch und grafisch (mit detaillierter Beschriftung). Wie hoch m\"usste die Sparquote sein, damit das Golden Rule Steady-State erreicht wird?
+\end{enumerate}
+
+\subsection{Beispiel}
+
+Gegeben seien die Produktionsfunktion $Y = K^\alpha AN^\beta$ , die Sparquote sei 66\%, die Abschreibungsrate betr\"agt $\delta =10\%$, die Bev\"olkerung schrumpfe j\"ahrlich um 1\% und die Wachstumsrate des Technischen Fortschritts betrage $g_A=2\%$. Es herrschen konstante Skalenertr\"age vor und $\alpha = 0,4$
+\begin{enumerate}[(a)]
+\item Berechnen Sie den Kapitalstock pro effektive Arbeitseinheit (K/AN) und den Output pro effektive Arbeitseinheit (Y/AN) im steady state.
+\item Welche Konsequenz hat die Verlangsamung des technischen Fortschritts auf $g_A=1,5\%$ auf den Kapitalstock pro effektive Arbeitseinheit (K/AN), den Output pro effektive Arbeitseinheit (Y/AN) und den Golden-rule Konsum im balancedgrowth Gleichgewicht im Vergleich zu (a)?
+\item Stellen Sie die Sachverhalte (a) und (b) grafisch dar.
+\end{enumerate}
+
+\subsection{Beispiel}
+
+Gegeben sei ein Solow Modell mit folgender Produktionsfunktion:
+\begin{eqnarray*}
+F(K, AN) = 4 K^{0,9}(AN)^{0.1},
+\end{eqnarray*}
+mit $s = 0,05$, $\delta = 0,07$, $g_N = 0$, $g_A = 0.03$.
+
+\begin{enumerate}[(a)]
+\item Schreiben Sie die Differenzengleichung f\"ur die Kapitalintensit\"at an.
+\item Bestimmen Sie das Gleichgewicht rechnerisch und grafisch?
+\item Berechnen Sie die Dynamik einer Wirtschaft (f\"ur die ersten drei Perioden), die mit $k(0) = 800$ startet, wobei gilt $k=\frac{K}{AN}$. Zeichnen Sie diese Dynamik f\"ur $t$ Perioden.
+\item Welchen Einfluss hat der Startwert auf die langfristige Dynamik des Modells bzw. auf das BIP pro Kopf Wachstum im Gleichgewicht?
+\end{enumerate} 
+
+\newpage
+\section{Kaufkraftparit\"aten}
+
+\subsection{Beispiel}
+In der folgenden Tabelle finden Sie die Mengen und Preise von zwei G\"uterkategorien, die eine durchschnittliche KonsumentIn in Deutschland bzw. in den USA kauft. Der Wechselkurs ist angegeben mit $1 EUR =1,12 USD $ (15.09.2019). Interpretieren Sie die Ergebnisse!
+
+\begin{table}[htbp]
+  \centering
+    \begin{tabular}{lrrrr}
+    \toprule
+          & \multicolumn{2}{c}{G\"uterkategorie A} & \multicolumn{2}{c}{G\"uterkategorie B} \\
+    \midrule
+          & Preis     & Menge     & Preis     & Menge \\
+    Deutschland & 20  & 4000   & 800   & 500 \\
+    USA & 25    & 4500  & 1200   & 400 \\
+    \bottomrule
+    \end{tabular}%
+  \label{tab:addlabel}%
+\end{table}
+\begin{enumerate}[(a)]
+\item Vergleichen Sie den relativen Lebensstandard in den USA im Vergleich zum Lebensstandard in Deutschland auf der Basis des Konsums pro Kopf.
+\item Benutzen Sie die Methode der Kaufkraftparit\"at zur Ermittlung des relativen Lebensstandards.
+\item Berechnen Sie die \"Uber-/Unterbewertung des US Dollars gegen\"uber dem Euro auf der Basis der Kaufkraftparit\"aten in Prozent.
+\end{enumerate}
+
+
+\section{Bonus Beispiele}
+
+Diese Beispiele z\"ahlen nicht zu den Kreuzerln! Laden Sie die L\"osung dieser Beispiele hoch um Bonuskreuzerl zu bekommen.
+
+\subsection{Empirisches Beispiel}
+Gehen Sie auf die Homepage der Federal Reserve Economic Data (FRED) Datenbank der St. Louis Federal Reserve (\url{https://fred.stlouisfed.org}). Laden Sie folgende US-Zeitreihen von der Homepage (erstes Quartal 1949 - zweites Quartal 2019). Verwenden Sie die Suchfunktion der Homepage und geben Sie entweder Schlagw\"orter oder den Daten-Code ein.
+
+\begin{itemize}
+\item Reales Bruttoinlandsprodukt (Real Gross Domestic Product; Daten-Code: GDPC1)
+\item Potentielles reales Bruttoinlandsprodukt (Real Potential Gross Domestic Product, Daten-Code: GDPPOT, nur bis 2019)
+\item Berechnen Sie zudem die Outputl\"ucke in Prozent wie folgt: 100*(Real Gross Domestic Product - Real Potential Gross Domestic Product)/Real Potential Gross Domestic Product
+\end{itemize}
+
+\begin{enumerate}[(a)]
+\item Tragen Sie die beiden erstgenannten Zeitreihen gemeinsam in einer Grafik auf und die letzte Zeitreihe in einer eigenen Grafik. F\"ugen Sie zudem eine angemessene Beschriftung ein.
+\item Makro\"okonomische Entwicklungen lassen sich der kurzen Frist (Konjunktur) oder der langen Frist (Wachstum) zuordnen. Wie interpretieren Sie die beiden Grafiken in diesem Zusammenhang? Was wird dort dargestellt?
+\item Schildern Sie weiters, zu welchem dieser beiden Teilbereiche sich das IS-LM sowie das Solow-Modell zuordnen lassen. Begr\"unden Sie!
+\end{enumerate}
+
+\end{document}

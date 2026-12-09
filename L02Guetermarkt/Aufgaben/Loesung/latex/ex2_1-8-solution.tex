@@ -1,0 +1,633 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Pakete ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{tikz}
+\usetikzlibrary{intersections, calc, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{parskip}
+
+% --- Dokumenteninformationen ---
+\title{Lösungen Aufgabenblatt 2 \\ PS Einführung in die Makroökonomik \\ Aufgabe 1 - 8}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% ==========================================
+% BEISPIEL 1.1
+% ==========================================
+\section*{1.1 Beispiel (Basis-Gütermarktmodell)}
+
+Gegeben ist exogen:
+\begin{itemize}
+	\item $\bar{I} = 100$
+	\item $\bar{G} = 100$
+	\item $\bar{T} = 50$
+    \item $c_0 = 100, c_1 = 0,5$
+\end{itemize} 
+
+und endogen die Verhaltensfunktion $C(Y,\bar{T}) = c_0 + c_1 \cdot Y^D$ mit den Identitäten:
+\begin{itemize}
+	\item $Y^D \equiv Y-\bar{T}$
+	\item $Z \equiv C(Y,\bar{T}) + \bar{I} + \bar{G}$
+\end{itemize} 
+und der Gleichgewichtsbedingung $Y=Z$.
+
+\textbf{(a) Bestimmung der Gleichgewichtsgrößen:} \\
+Durch Einsetzen in die Gleichgewichtsbedingung erhalten wir:
+\begin{align*}
+    Z &\equiv c_0 + c_1(Y - \bar{T}) + \bar{I} + \bar{G} \\
+    Y &= 100 + 0,5(Y - 50) + 100 + 100 \\
+    Y &= 300 + 0,5(Y - 50) \\
+    Y &= 300 - 25 + 0,5Y \\
+    Y - 0,5Y &= 275 \\
+    0,5Y &= 275 \quad \Rightarrow \quad Y^* = 550
+\end{align*}
+Das verfügbare Einkommen $Y^D$:
+\begin{align*}
+    Y^D &\equiv Y^* - \bar{T} = 550 - 50 = 500
+\end{align*}
+Die Konsumausgaben $C$:
+\begin{align*}
+    C &= 100 + 0,5(500) = 100 + 250 = 350
+\end{align*}
+
+\textbf{(b) Grafische Darstellung:}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    \draw[->, thick] (0,0) -- (10,0) node[right] {$Y$};
+    \draw[->, thick] (0,0) -- (0,10) node[above] {$Z$};
+    \draw[dashed, gray] (0,0) -- (9,9) node[above right] {$Y=Z$};
+    
+    % Z_1 = 275 + 0.5Y (Skaliert durch 100)
+    \draw[thick, blue] (0, 2.75) -- (10, 7.75) node[right] {$Z_1$};
+    \draw[dashed] (5.5, 0) node[below] {$Y^* = 550$} -- (5.5, 5.5) -- (0, 5.5) node[left] {$550$};
+    \filldraw (5.5, 5.5) circle (2pt) node[above left] {$E_1$};
+    \node[left] at (0, 2.75) {$275$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(c) Erhöhung der Staatsausgaben auf $\bar{G}=200$ ($\Delta \bar{G} = 100$):}
+\begin{align*}
+    Y &= 100 + 0,5(Y - 50) + 100 + 200 \\
+    Y &= 400 - 25 + 0,5Y = 375 + 0,5Y \\
+    0,5Y &= 375 \quad \Rightarrow \quad Y^{**} = 750
+\end{align*}
+\textit{Ökonomische Interpretation:} Durch den Multiplikatoreffekt führt eine Erhöhung der exogenen Ausgaben um 100 zu einer Erhöhung des endogenen BIP um 200. Grafisch verschiebt sich die Nachfragekurve parallel um $\Delta \bar{G}$ nach oben.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    \draw[->, thick] (0,0) -- (10,0) node[right] {$Y$};
+    \draw[->, thick] (0,0) -- (0,10) node[above] {$Z$};
+    \draw[dashed, gray] (0,0) -- (9,9) node[above right] {$Y=Z$};
+    
+    \draw[thick, blue] (0, 2.75) -- (10, 7.75) node[right] {$Z_1$};
+    \draw[thick, red] (0, 3.75) -- (10, 8.75) node[right] {$Z_2$};
+    
+    \draw[->, thick] (1, 3.3) -- (1, 4.2); % Verschiebungspfeil
+    
+    \draw[dashed] (5.5, 0) node[below] {$550$} -- (5.5, 5.5);
+    \draw[dashed] (7.5, 0) node[below] {$750$} -- (7.5, 7.5) -- (0, 7.5) node[left] {$750$};
+    
+    \filldraw[blue] (5.5, 5.5) circle (2pt) node[below right] {$E_1$};
+    \filldraw[red] (7.5, 7.5) circle (2pt) node[above left] {$E_2$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(d) Erhöhung der marginalen Konsumneigung auf $c_1 = 0,8$ (Ausgangsbasis wieder $\bar{G}=100$):}
+\begin{align*}
+    Y &= 100 + 0,8(Y - 50) + 100 + 100 \\
+    Y &= 300 - 40 + 0,8Y = 260 + 0,8Y \\
+    0,2Y &= 260 \quad \Rightarrow \quad Y^{***} = 1300
+\end{align*}
+\textit{Ökonomische Interpretation:} Ein höheres $c_1$ vergrößert den Multiplikator. Grafisch wird die Nachfragekurve \textbf{gedreht} (sie wird steiler). Der y-Achsenabschnitt sinkt jedoch leicht auf 260, da $-c_1 \bar{T}$ durch das höhere $c_1$ stärker negativ ins Gewicht fällt.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+    \draw[->, thick] (0,0) -- (15,0) node[right] {$Y$};
+    \draw[->, thick] (0,0) -- (0,15) node[above] {$Z$};
+    \draw[dashed, gray] (0,0) -- (14,14) node[above right] {$Y=Z$};
+    
+    \draw[thick, blue] (0, 2.75) -- (14, 9.75) node[right] {$Z_1 (c_1=0.5)$};
+    \draw[thick, red] (0, 2.60) -- (14, 13.8) node[above left] {$Z_3 (c_1=0.8)$};
+    
+    \draw[dashed] (5.5, 0) node[below] {$550$} -- (5.5, 5.5);
+    \draw[dashed] (13, 0) node[below] {$1300$} -- (13, 13) -- (0, 13) node[left] {$1300$};
+    
+    \filldraw[blue] (5.5, 5.5) circle (4pt) node[below right] {$E_1$};
+    \filldraw[red] (13, 13) circle (4pt) node[above left] {$E_3$};
+\end{tikzpicture}
+\end{center}
+
+Allgemein ist dieser geringerer Wert der autonomen Nachfrage besser hier sichtbar.
+\noindent $Z(Y,\bar{T}) = C(Y,\bar{T}) + \bar{I} + \bar{G}$, mit $C(Y,\bar{T}) = c_0 + c_1\cdot(Y - \bar{T})$. \\
+Dadurch $Z(Y,\bar{T}) = c_0 + c_1 \cdot (Y - \bar{T}) + \bar{I} + \bar{G}$ und aufgel\"ost in die ''$y=k\cdot x+d$'' Form.\\
+$Z(Y,\bar{T}) =  \underbrace{c_1}_{k}\cdot Y + \underbrace{(c_0  - c_1\cdot\bar{T} + \bar{I} + \bar{G})}_{d}$. Hier ist $d=(c_0  - c_1\cdot\bar{T} + \bar{I} + \bar{G})$ der Punkt andem $Z$ die vertikale Achse schneidet. Wir sehen dass ein erhöhtes $c_1$ auch $d$ sinken durch $-c_1*\bar{T}$ l\"asst. 
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.2]
+        
+        % 1. Achsen zeichnen
+        \draw[thick, ->] (0,0) -- (8,0) node[right, align=left, font=\small] {
+            $Y$ (Einkommen), \\ 
+            und später \\ 
+	  $Y$ (Produktion) \\ 
+	  durch VGR - \\ 
+	  Verteilungs- und \\
+	  Entstehungs-\\
+	  rechnung
+        };
+        \draw[thick, ->] (0,0) -- (0,8) node[above] {$Z$ (Nachfrage),und später $Y$ (Produktion) durch $Y = Z$};
+        
+        % 2. 45-Grad-Linie (Gleichgewichtsbedingung Z = Y)
+        \draw[dashed, thick, gray] (0,0) -- (7.5,7.5) node[above right, text=gray] {$Z = Y$};
+        
+        % 3. Alte Nachfragefunktion (c1 = 0.5)
+        % Z1 = 1.5 + 0.5Y (Start bei 1.5, bei Y=8 ist Z=5.5)
+        \draw[thick, blue] (0,1.5) -- (8,5.5) node[right] {$Z_1 (c_1 = 0.5)$};
+        
+        % 4. Neue Nachfragefunktion (c1 = 0.8)
+        % Z2 = 1.2 + 0.8Y (Start bei 1.2, bei Y=8 ist Z=7.6)
+        \draw[thick, red] (0,1.2) -- (8,7.6) node[right] {$Z_2 (c_1 = 0.8)$};
+        
+        % 5. Gleichgewichte markieren
+        % Altes Gleichgewicht E1 bei (3, 3)
+        \filldraw[blue] (3,3) circle (2pt) node[above left] {$E_1$};
+        \draw[dashed, blue] (3,0) node[below] {$Y^*_1$} -- (3,3);
+        \draw[dashed, blue] (0,3) node[left] {$Z^*_1$} -- (3,3);
+        
+        % Neues Gleichgewicht E2 bei (6, 6)
+        \filldraw[red] (6,6) circle (2pt) node[below right] {$E_2$};
+        \draw[dashed, red] (6,0) node[below] {$Y^*_2$} -- (6,6);
+        \draw[dashed, red] (0,6) node[left] {$Z^*_2$} -- (6,6);
+        
+        % 6. y-Achsenabschnitte markieren (zeigt den Drop!)
+        \filldraw[blue] (0,1.5) circle (1.5pt) node[left] {$d_1$};
+        \filldraw[red] (0,1.2) circle (1.5pt) node[left] {$d_2$};
+        
+        % Pfeil, der das Sinken des y-Achsenabschnitts verdeutlicht
+        \draw[->, thick, black!70] (0.2, 1.45) -- (0.2, 1.25);
+        
+    \end{tikzpicture}
+    \caption{Gütermarkt: Erhöhung der marginalen Ausgabenneigung $c_1$.}
+\end{figure}
+
+\newpage
+% ==========================================
+% BEISPIEL 1.2
+% ==========================================
+\section*{1.2 Beispiel (Konsum und Sparen)}
+
+Gegeben ist exogen:
+\begin{itemize}
+	\item $\bar{I} = 100$
+	\item $\bar{G} = 50$
+	\item $\bar{T} = 50$
+    \item $c_0 = 100, c_1 = 0,8$
+\end{itemize} 
+
+und endogen die Verhaltensfunktion $C(Y,\bar{T}) = c_0 + c_1 \cdot Y^D$ mit den Identitäten:
+\begin{itemize}
+	\item $Y^D \equiv Y-\bar{T}$
+    \item $S^{pr} \equiv Y^D - C$ (Private Ersparnis)
+    \item $S^g \equiv \bar{T} - \bar{G}$ (Staatliche Ersparnis)
+    \item $S \equiv S^{pr} + S^g$ (Gesamtwirtschaftliche Ersparnis)
+\end{itemize} 
+und der alternativen Gleichgewichtsbedingung $S = \bar{I}$.
+
+\textbf{(a) Konsum- und Sparfunktion:}
+\begin{align*}
+    C &= 100 + 0,8(Y - \bar{T})
+\end{align*}
+Nun leiten wir die endogene Sparfunktion ab:
+\begin{align*}
+    S^{pr} &\equiv Y - \bar{T} - (100 + 0,8(Y - \bar{T})) = -100 + 0,2(Y - \bar{T}) \\
+    S^g &\equiv 50 - 50 = 0 \\
+    S &\equiv S^{pr} + S^g = -100 + 0,2(Y - 50) = -110 + 0,2Y
+\end{align*}
+
+\textbf{(b) Gleichgewichtseinkommen über $S=\bar{I}$:}
+\begin{align*}
+    S &= \bar{I} \\
+    -110 + 0,2Y &= 100 \\
+    0,2Y &= 210 \quad \Rightarrow \quad Y^* = 1050
+\end{align*}
+Höhe der Ersparnis: $S = -110 + 0,2(1050) = 100$. (Entspricht exakt den Investitionen $\bar{I}$).
+
+\textbf{(c) Autonome Ersparnis sinkt um 20:}
+Die einkommensunabhängige Ersparnis ist $-c_0$. Sinkt diese um 20 (von -100 auf -120), steigt der autonome Konsum $c_0$ auf 120.
+Neue Sparfunktion: $S^{pr} = -120 + 0,2(Y - 50)$
+\begin{align*}
+    -120 + 0,2(Y - 50) &= 100 \\
+    0,2(Y - 50) &= 220 \\
+    Y - 50 &= 1100 \quad \Rightarrow \quad Y^{**} = 1150
+\end{align*}
+Höhe der Ersparnis: $S^{pr} = -120 + 0,2(1150 - 50) = 100$.
+
+\textbf{(d) Marginale Sparneigung steigt auf $s = 0,45$ ($c_1 = 0,55$):}
+\begin{align*}
+    \bar{I} &= S^{pr} \quad \text{(da } S^g = 0 \text{)} \\
+    100 &= -100 + 0,45(Y - 50) \\
+    200 &= 0,45(Y - 50) \quad \Rightarrow \quad Y^{***} = 494,44
+\end{align*}
+Höhe der Ersparnis: $S^{pr} = -100 + 0,45(494,44 - 50) = 100$.
+\textit{Interpretation:} Das ist das Sparparadoxon. Ein Versuch, aus jedem Euro mehr zu sparen, senkt das endogene Einkommen so weit, dass absolut nicht mehr gespart wird.\\
+
+\vspace{0.5cm}
+\textbf{Zusatz: Grafische Darstellung des Sparparadoxon:}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    % Achsen
+    \draw[->, thick] (0,-3.5) -- (0,3.5) node[above] {$S, I$};
+    \draw[->, thick] (0,0) -- (13,0) node[right] {$Y$};
+
+    % Exogene Investitionen (horizontal, fixiert das Gleichgewicht)
+    \draw[thick, black] (0,2) -- (12.5,2) node[right] {$\bar{I} = 100$};
+
+    % 1. S1 (Basismodell)
+    % Y* = 1050. Skalierung im Code: X = Y-Wert/100, Y = S-Wert/50
+    \draw[thick, blue] (0,-2.2) -- (12, 2.6) node[right] {$S_1$ (Basis)};
+
+    % 2. S2 (c_0 sinkt -> autonome Ersparnis sinkt -> Shift nach unten)
+    % Y* = 1150. Startet tiefer, verläuft parallel zu S1.
+    \draw[thick, red] (0,-2.6) -- (12.5, 2.4) node[right] {$S_2 (\Delta c_0)$};
+
+    % 3. S3 (Sparneigung steigt -> c_1 sinkt -> Kurve wird steiler)
+    % Y* = 494.4. Startet fast am selben Punkt wie S1, aber wächst viel steiler an.
+    \draw[thick, green!60!black] (0,-2.45) -- (6, 2.95) node[above] {$S_3 (\Delta c_1)$};
+
+    % Gleichgewichte und Hilfslinien
+    % E1
+    \filldraw[blue] (10.5, 2) circle (2pt) node[above left] {$E_1$};
+    \draw[dashed, blue] (10.5, 0) node[below] {$1050$} -- (10.5, 2);
+
+    % E2
+    \filldraw[red] (11.5, 2) circle (2pt) node[below right] {$E_2$};
+    \draw[dashed, red] (11.5, 0) node[below] {$1150$} -- (11.5, 2);
+
+    % E3
+    \filldraw[green!60!black] (4.94, 2) circle (2pt) node[above left] {$E_3$};
+    \draw[dashed, green!60!black] (4.94, 0) node[below] {$494,4$} -- (4.94, 2);
+    
+    % Ursprung markieren
+    \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+% ==========================================
+% BEISPIEL 1.3
+% ==========================================
+\section*{1.3 Beispiel (Fiskalpolitik und Steuermultiplikator)}
+
+Gegeben ist exogen:
+\begin{itemize}
+	\item $\bar{I}, \bar{G}, \bar{T}$
+    \item $c_0 > 0, \quad 0 < c_1 < 1$
+\end{itemize} 
+
+und endogen die Verhaltensfunktion $C(Y^D) = c_0 + c_1 \cdot Y^D$ mit den Identitäten:
+\begin{itemize}
+	\item $Y^D \equiv Y-\bar{T}$
+	\item $Z \equiv C(Y^D) + \bar{I} + \bar{G}$
+\end{itemize} 
+und der Gleichgewichtsbedingung $Y=Z$.
+
+\textbf{(a) Gleichgewichtiges Produktionsniveau Y:}
+\begin{align*}
+    Y &= c_0 + c_1(Y - \bar{T}) + \bar{I} + \bar{G} \\
+    Y - c_1Y &= c_0 - c_1\bar{T} + \bar{I} + \bar{G} \\
+    Y^* &= \frac{1}{1 - c_1} \left( c_0 - c_1\bar{T} + \bar{I} + \bar{G} \right)
+\end{align*}
+
+\textbf{(b) Steuermultiplikator und geometrische Reihe:}
+\begin{align*}
+    \frac{\partial Y}{\partial \bar{T}} = -\frac{c_1}{1 - c_1}
+\end{align*}
+
+\textit{Geometrische Überlegung:} Eine Steuererhöhung um $\Delta \overline{T}$ reduziert das verfügbare Einkommen. Im ersten Schritt sinkt der Konsum um $c_1 \Delta \overline{T}$. Dies senkt die Produktion und das Einkommen um denselben Betrag, was in der zweiten Runde den Konsum weiter um $c_1(c_1 \Delta \overline{T}) = c_1^2 \Delta \overline{T}$ senkt usw.
+\begin{align*}
+    \Delta Y = \underbrace{-c_1\Delta\overline{T}}_{\text{1.Runde}} - \underbrace{c_1^2\Delta\overline{T}}_{\text{2.Runde}} - c_1^3\Delta\overline{T} - \dots = -c_1\Delta\overline{T} \sum_{i=0}^{\infty} c_1^i = -\frac{c_1}{1-c_1}\Delta\overline{T}
+\end{align*}
+
+\textbf{Grafische Darstellung der Treppe (Multiplikatoreffekt einer Steuersenkung $\Delta \bar{T} < 0$):}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[->, thick] (0,0) -- (10,0) node[right] {$Y$};
+    \draw[->, thick] (0,0) -- (0,8) node[above] {$Z$};
+    \draw[dashed, gray] (0,0) -- (7.5,7.5) node[above right] {$Y=Z$};
+    
+    % Z1 (alt)
+    \draw[thick, blue] (0, 1.5) -- (8, 5.5) node[right] {$Z_1$};
+    % Z2 (neu nach Steuersenkung -> Achsenabschnitt steigt um -c1*DeltaT)
+    \draw[thick, red] (0, 2.5) -- (8, 6.5) node[right] {$Z_2$};
+    
+    % Gleichgewichte
+    \filldraw[blue] (3, 3) circle (2pt) node[below right] {$E_1$};
+    \filldraw[red] (5, 5) circle (2pt) node[above left] {$E_2$};
+    
+    % Start der Treppe bei E1
+    \draw[thick, black, ->] (3,3) -- (3,4) node[midway, left] {1. Runde};
+    \draw[thick, black, ->] (3,4) -- (4,4) node[midway, below] {Anpassung $Y$};
+    \draw[thick, black, ->] (4,4) -- (4,4.5) node[midway, left] {2. R.};
+    \draw[thick, black, ->] (4,4.5) -- (4.5,4.5);
+    \draw[thick, black, ->] (4.5,4.5) -- (4.5,4.75);
+    \draw[thick, black, ->] (4.5,4.75) -- (4.75,4.75);
+    \draw[thick, black, ->] (4.75,4.75) -- (4.75,4.875);
+    \draw[thick, black, dashed] (4.75,4.875) -- (5,5);
+
+    \draw[dashed] (3, 0) node[below] {$Y_1$} -- (3, 3);
+    \draw[dashed] (5, 0) node[below] {$Y_2$} -- (5, 5);
+\end{tikzpicture}
+\end{center}
+
+\textit{Erklärung der Treppe:}
+1. Eine exogene Steuersenkung ($\Delta \bar{T} < 0$) erhöht sofort das verfügbare Einkommen. Im ersten Schritt (1. Runde) steigt die gesamtwirtschaftliche Nachfrage $Z$ um den Betrag $-c_1 \Delta \bar{T}$ (Verschiebung der Kurve nach oben).
+2. Um diese neue Nachfrage zu decken, erhöhen die Unternehmen die Produktion $Y$ um genau diesen Betrag (Bewegung nach rechts zur $Y=Z$ Linie).
+3. Diese höhere Produktion bedeutet sofort höheres Einkommen für die Haushalte. In der 2. Runde konsumieren die Haushalte davon wieder den Anteil $c_1$. Die Nachfrage steigt weiter um $c_1(-c_1 \Delta \bar{T})$.
+4. Dieser Prozess setzt sich als unendliche geometrische Reihe fort, wobei die Glieder immer kleiner werden, bis das neue Gleichgewicht $E_2$ erreicht ist.
+
+\textbf{(c) Vergleich Ausgaben- vs. Steuermultiplikator:}
+Da wir von linearen Funktionen ausgehen, können wir die marginalen Effekte ($\partial$) direkt als diskrete Änderungen ($\Delta$) schreiben:
+\begin{align*}
+    \Delta Y = \frac{\partial Y}{\partial G} \Delta \bar{G} \quad \Rightarrow \quad \Delta Y = \frac{1}{1-c_1} \Delta \bar{G}
+\end{align*}
+Gegeben: $\Delta \bar{G} = 1$ führt zu $\Delta Y = 1,5$.
+\begin{align*}
+    1,5 &= \frac{1}{1-c_1} \cdot 1 \quad \Rightarrow \quad c_1 = \frac{1}{3}
+\end{align*}
+Derselbe Effekt durch Steuern (allgemeine Formel $\Delta Y = \frac{\partial Y}{\partial T} \Delta \bar{T}$):
+\begin{align*}
+    1,5 &= -\frac{1/3}{2/3} \Delta \bar{T} = -0,5 \Delta \bar{T} \quad \Rightarrow \quad \Delta \bar{T} = -3
+\end{align*}
+
+\newpage
+% ==========================================
+% BEISPIEL 1.4
+% ==========================================
+\section*{1.4 Beispiel (Einkommensabhängige Steuern)}
+
+Gegeben ist exogen:
+\begin{itemize}
+	\item $\bar{I}, \bar{G}$
+    \item $c_0, c_1, \tau_0, \tau_1$
+\end{itemize} 
+
+und endogen die Verhaltensfunktionen $C(Y,T) = c_0 + c_1 \cdot Y^D$ und $T(Y) = \tau_0 + \tau_1 Y$ mit den Identitäten:
+\begin{itemize}
+	\item $Y^D \equiv Y-T$
+	\item $Z \equiv C(Y,T) + \bar{I} + \bar{G}$
+\end{itemize} 
+und der Gleichgewichtsbedingung $Y=Z$.
+\textit{Hinweis:} Die einkommensabhängige Steuer modelliert approximativ und auf gesamtwirtschaftlicher Ebene eine Einkommensprogressivität, bei der höhere Einkommen auch prozentual stärker besteuert werden.
+
+\textbf{(a) Marginale Ausgabenneigung:}
+\begin{align*}
+    Z &\equiv c_0 + c_1(Y - (\tau_0 + \tau_1 Y)) + \bar{I} + \bar{G} \\
+    \frac{\partial Z}{\partial Y} &= c_1 - c_1\tau_1 = c_1(1 - \tau_1)
+\end{align*}
+
+\textbf{(b) Zusammenhang von marginaler Ausgabenneigung und Investitionsmultiplikator:}
+Allgemein gilt im Gütermarkt, dass der Multiplikator gleich $\frac{1}{1 - \frac{\partial Z}{\partial Y}}$ ist. Wir können also unser Ergebnis aus (a) direkt einsetzen, ohne die gesamte Gleichung nach $Y$ auflösen zu müssen:
+\begin{align*}
+    \text{Multiplikator} = \frac{1}{1 - \frac{\partial Z}{\partial Y}} = \frac{1}{1 - c_1(1 - \tau_1)}
+\end{align*}
+
+\textbf{(c) Automatische Stabilisatoren und Konjunkturwellen:}
+Wir vergleichen den Multiplikator aus dem Basismodell mit dem hier berechneten:
+\begin{align*}
+    \text{Basismodell:} \quad \frac{1}{1 - c_1} \quad \text{vs.} \quad \text{Endogene Steuern:} \quad \frac{1}{1 - c_1(1-\tau_1)}
+\end{align*}
+Da $0 < \tau_1 < 1$ ist, ist $c_1(1-\tau_1) < c_1$. Folglich wird im Nenner des Modells mit endogenen Steuern \textbf{weniger abgezogen}, wodurch der \textbf{Nenner größer} und der \textbf{gesamte Bruch (der Multiplikator) kleiner} wird.
+\begin{align*}
+    \frac{1}{1 - c_1(1-\tau_1)} < \frac{1}{1 - c_1}
+\end{align*}
+\textit{Ökonomische Erklärung:} Konjunkturwellen entstehen primär durch Schwankungen in den autonomen Ausgaben (z.B. Investitionen $\bar{I}$, die stark von "Animal Spirits" bzw. Zukunftserwartungen getrieben sind, oder autonomer Konsum $c_0$). Ein exogener Schock in diesen Ausgaben wird durch den Multiplikator hochgeschaukelt. Progressive Steuern wirken als automatischer Stabilisator: In einem Boom steigt das Einkommen, aber die Steuerlast wächst automatisch mit, was den Einkommenszuwachs dämpft. Der kleinere Multiplikator sorgt dafür, dass die exogenen Schwankungen das System weniger stark destabilisieren.
+
+
+\newpage
+% ==========================================
+% BEISPIEL 1.5
+% ==========================================
+\section*{1.5 Beispiel (Einkommensabh. Steuern \& ausgeglichenes Budget)}
+
+Gegeben ist exogen:
+\begin{itemize}
+	\item $\bar{I}$
+    \item $c_0, c_1, \tau_0, \tau_1$
+\end{itemize} 
+
+und endogen die Verhaltensfunktionen $C(Y,T) = c_0 + c_1 \cdot Y^D$ und $T(Y) = \tau_0 + \tau_1 Y$. Aufgrund der festen Regel für ein ausgeglichenes Budget ist nun auch $G \equiv T$ endogen. Identitäten:
+\begin{itemize}
+	\item $Y^D \equiv Y-T$
+	\item $Z \equiv C(Y,T) + \bar{I} + G$
+\end{itemize} 
+und der Gleichgewichtsbedingung $Y=Z$.
+
+\textbf{(a) Marginale Ausgabenneigung:}
+\begin{align*}
+    Z &\equiv c_0 + c_1(Y - (\tau_0 + \tau_1Y)) + \bar{I} + (\tau_0 + \tau_1Y) \\
+    \frac{\partial Z}{\partial Y} &= c_1(1 - \tau_1) + \tau_1
+\end{align*}
+
+\textbf{(b) Investitionsmultiplikator und Vergleich:}
+Wiederum über $\frac{1}{1 - \frac{\partial Z}{\partial Y}}$:
+\begin{align*}
+    \text{Multiplikator} = \frac{1}{1 - (c_1(1 - \tau_1) + \tau_1)} = \frac{1}{1 - \tau_1 - c_1(1-\tau_1)} = \frac{1}{(1-\tau_1)(1-c_1)}
+\end{align*}
+
+Vergleich der Brüche (Modell 1.5 vs. Basismodell):
+Wir formen den Nenner aus 1.5 um: $(1-\tau_1)(1-c_1) = 1 - c_1 - \tau_1 + c_1 \tau_1 = 1 - c_1 - \tau_1(1-c_1)$.
+Da der Term $\tau_1(1-c_1)$ positiv ist, bedeutet das, dass vom Basis-Nenner $(1-c_1)$ noch zusätzlich etwas abgezogen wird. Der Nenner im Modell 1.5 ist somit der kleinste aller Modelle, was den Multiplikator zum größten macht:
+\begin{align*}
+    \text{Mult. aus 1.5} \quad > \quad \text{Basis-Mult.} \quad > \quad \text{Mult. aus 1.4}
+\end{align*}
+
+\textbf{(c) Prozyklische Wirkung:}
+Ein exogener Schock in den autonomen Ausgaben (z.B. Investitionsrückgang) senkt $Y$. Dies senkt endogen die Steuereinnahmen $T$. Da das Budget zwingend ausgeglichen sein muss, muss der Staat mitten in der Krise seine Ausgaben $G$ kürzen. Der Staat handelt also "prozyklisch" (er agiert in die gleiche Richtung wie die Konjunkturwelle) und verstärkt so den ursprünglichen Schock.
+
+
+\newpage
+% ==========================================
+% BEISPIEL 1.6
+% ==========================================
+\section*{1.6 Beispiel (Steuerfinanzierte Transferleistungen)}
+
+Gegeben ist exogen:
+\begin{itemize}
+	\item $\bar{I}, \bar{G}, \bar{T}, \bar{Q}$
+    \item $c_0, c_1$
+\end{itemize} 
+
+und endogen die Verhaltensfunktion $C(Y,\bar{T},\bar{Q}) = c_0 + c_1 \cdot Y^D$ mit den Identitäten:
+\begin{itemize}
+	\item $Y^D \equiv Y-\bar{T}+\bar{Q}$
+	\item $Z \equiv C(Y,\bar{T},\bar{Q}) + \bar{I} + \bar{G}$
+\end{itemize} 
+und der Gleichgewichtsbedingung $Y=Z$.
+
+\textbf{(a \& b) Gleichgewicht Y und Multiplikatoren:}
+\begin{align*}
+    Y &= \frac{1}{1-c_1} (c_0 - c_1\bar{T} + c_1\bar{Q} + \bar{I} + \bar{G}) \\
+    \frac{\partial Y}{\partial \bar{T}} &= \frac{-c_1}{1-c_1}, \quad \frac{\partial Y}{\partial \bar{Q}} = \frac{c_1}{1-c_1}
+\end{align*}
+
+\textbf{(c \& d) Totales Differential mit $\Delta\bar{T} = \Delta\bar{Q}$:}
+\begin{align*}
+    \Delta Y &= \frac{-c_1}{1-c_1}\Delta\bar{T} + \frac{c_1}{1-c_1}\Delta\bar{Q} = 0
+\end{align*}
+Da die Haushalte exakt das an exogenen Steuern zahlen, was sie an Transfers bekommen, bleibt $Y^D$ konstant.
+
+
+\newpage
+% ==========================================
+% BEISPIEL 1.7
+% ==========================================
+\section*{1.7 Beispiel (Haavelmo-Effekt)}
+
+Gegeben ist exogen:
+\begin{itemize}
+	\item $\bar{I}, \bar{G}, \bar{T}$
+    \item $c_0, c_1$
+\end{itemize} 
+
+und endogen $C(Y,\bar{T}) = c_0 + c_1 \cdot Y^D$ mit Identitäten wie im Basismodell:
+\begin{itemize}
+	\item $Y^D \equiv Y-\bar{T}$
+	\item $Z \equiv C(Y,\bar{T}) + \bar{I} + \bar{G}$
+\end{itemize} 
+Gleichgewichtsbedingung: $Y = Z \Rightarrow Y = \frac{1}{1-c_1}(c_0 - c_1\bar{T} + \bar{I} + \bar{G})$.
+
+\textbf{(c \& d) Totales Differential für Y mit $\Delta\bar{T} = \Delta\bar{G}$:}
+Startpunkt für das totale Differential von Y:
+\begin{align*}
+    \Delta Y &= \frac{\partial Y}{\partial T}\Delta \bar{T} + \frac{\partial Y}{\partial I}\Delta \bar{I} + \frac{\partial Y}{\partial G}\Delta \bar{G}
+\end{align*}
+Wir setzen $\Delta \bar{I} = 0$ sowie die berechneten Multiplikatoren aus dem Basismodell ein:
+\begin{align*}
+    \Delta Y &= \frac{-c_1}{1-c_1}\Delta \bar{T} + \frac{1}{1-c_1}\Delta \bar{G}
+\end{align*}
+Nun substituieren wir $\Delta \bar{T}$ durch $\Delta \bar{G}$ (Steuerfinanzierte Staatsausgaben):
+\begin{align*}
+    \Delta Y &= \frac{-c_1}{1-c_1}\Delta \bar{G} + \frac{1}{1-c_1}\Delta \bar{G} = \frac{1-c_1}{1-c_1}\Delta \bar{G} = 1 \cdot \Delta \bar{G} = \Delta \bar{G}
+\end{align*}
+\textit{Ökonomische Argumentation:} Obwohl Steuern erhöht werden, steigt das BIP. Das liegt daran, dass der Staat jeden eingenommenen Steuer-Euro zu 100\% wieder ausgibt ($\Delta G$). Die privaten Haushalte finanzieren die Steuern aber nicht nur durch Konsumverzicht, sondern auch aus ihren Ersparnissen (Konsum sinkt nur um $c_1 \Delta T$). Der staatliche Nachfrageeffekt ist also größer als der private Nachfrageausfall. Der Multiplikator eines voll steuerfinanzierten Staatsausgabenprogramms ist exakt 1.
+
+\textbf{(e \& f) Totales Differential für das verfügbare Einkommen $Y^D$:}
+\begin{align*}
+    \Delta Y^D &= \frac{\partial Y^D}{\partial T}\Delta \bar{T} + \frac{\partial Y^D}{\partial I}\Delta \bar{I} + \frac{\partial Y^D}{\partial G}\Delta \bar{G}
+\end{align*}
+Da $Y^D \equiv Y - \bar{T}$, müssen wir die Multiplikatoren für $Y^D$ berechnen:
+\begin{align*}
+    \frac{\partial Y^D}{\partial T} &= \frac{\partial Y}{\partial T} - 1 = \frac{-c_1}{1-c_1} - \frac{1-c_1}{1-c_1} = \frac{-1}{1-c_1} \\
+    \frac{\partial Y^D}{\partial G} &= \frac{\partial Y}{\partial G} = \frac{1}{1-c_1}
+\end{align*}
+Einsetzen in das Differential mit $\Delta \bar{I} = 0$ und $\Delta \bar{T} = \Delta \bar{G}$:
+\begin{align*}
+    \Delta Y^D &= \frac{-1}{1-c_1}\Delta \bar{T} + \frac{1}{1-c_1}\Delta \bar{G} = \frac{-1}{1-c_1}\Delta \bar{G} + \frac{1}{1-c_1}\Delta \bar{G} = 0
+\end{align*}
+\textit{Ökonomisch:} Das Bruttoeinkommen $Y$ steigt exakt um $\Delta G$. Da die Steuern aber ebenfalls exakt um $\Delta G$ gestiegen sind, hebt sich der Effekt für die Haushalte netto genau auf. Ihr verfügbares Einkommen ändert sich nicht.
+
+\textbf{(g \& h) Totales Differential für den privaten Konsum $C$:}
+\begin{align*}
+    \Delta C &= \frac{\partial C}{\partial T}\Delta \bar{T} + \frac{\partial C}{\partial I}\Delta \bar{I} + \frac{\partial C}{\partial G}\Delta \bar{G}
+\end{align*}
+Aus der Konsumfunktion $C = c_0 + c_1 Y^D$ folgt:
+\begin{align*}
+    \frac{\partial C}{\partial T} &= c_1 \frac{\partial Y^D}{\partial T} = \frac{-c_1}{1-c_1} \\
+    \frac{\partial C}{\partial G} &= c_1 \frac{\partial Y^D}{\partial G} = \frac{c_1}{1-c_1}
+\end{align*}
+Einsetzen ($\Delta \bar{I} = 0$ und $\Delta \bar{T} = \Delta \bar{G}$):
+\begin{align*}
+    \Delta C &= \frac{-c_1}{1-c_1}\Delta \bar{G} + \frac{c_1}{1-c_1}\Delta \bar{G} = 0
+\end{align*}
+\textit{Ökonomisch:} Dem Konsum ist nicht das aggregierte Produktionsniveau $Y$ wichtig, sondern ausschließlich das verfügbare Einkommen $Y^D$. Da $Y^D$ unverändert bleibt ($\Delta Y^D = 0$), passen die Haushalte ihren Konsum nicht an.
+
+
+\newpage
+% ==========================================
+% BEISPIEL 1.8
+% ==========================================
+\section*{1.8 Beispiel (Gleichgewichtsbedingung und Sparparadoxon)}
+
+Hier liegt der Fokus auf den Identitäten der Ersparnisse. Gegeben ist exogen:
+\begin{itemize}
+	\item $\bar{I}^{pr}, \bar{I}^g, \bar{T}$
+    \item $c_0, c_1$
+\end{itemize} 
+(Anmerkung: Im weiteren Verlauf wird $\bar{I}^g = 0$ und $\bar{I}^{pr} = \bar{I}$ gesetzt, sowie $C^g = \bar{G}$).
+
+Endogene Variablen und Identitäten:
+\begin{itemize}
+	\item $Y^D \equiv Y-\bar{T}$
+    \item $S^{pr} \equiv Y^D - C^{pr}$
+    \item $S^g \equiv \bar{T} - \bar{G}$
+\end{itemize} 
+
+\textbf{(a) Herleitung $\bar{I}^{pr} + \bar{I}^g = S^{pr} + S^g$:}
+\begin{align*}
+    Y &= C^{pr} + \bar{I}^{pr} + C^g + \bar{I}^g
+\end{align*}
+Aus $S^{pr} \equiv Y - \bar{T} - C^{pr}$ folgt umgeformt $Y \equiv S^{pr} + \bar{T} + C^{pr}$. Gleichsetzen:
+\begin{align*}
+    S^{pr} + \bar{T} + C^{pr} &= C^{pr} + \bar{I}^{pr} + C^g + \bar{I}^g \\
+    S^{pr} + (\bar{T} - C^g) &= \bar{I}^{pr} + \bar{I}^g \quad \Rightarrow \quad S^{pr} + S^g = \bar{I}^{pr} + \bar{I}^g
+\end{align*}
+
+\textbf{(b) Sparfunktion $S^{pr}(Y^D)$:}
+\begin{align*}
+    S^{pr} \equiv Y^D - (c_0 + c_1 Y^D) = -c_0 + (1-c_1)Y^D
+\end{align*}
+
+\textbf{(c) Reduzierte Form der Volkswirtschaft:}
+Einsetzen in die neue Gleichgewichtsbedingung $\bar{I} = S + \bar{T} - \bar{G}$:
+\begin{align*}
+    \bar{I} &= -c_0 + (1-c_1)(Y - \bar{T}) + \bar{T} - \bar{G} \\
+    \bar{I} + c_0 - \bar{T} + \bar{G} &= (1-c_1)(Y - \bar{T}) \\
+    \bar{I} + c_0 - \bar{T} + \bar{G} &= (1-c_1)Y - (1-c_1)\bar{T} \\
+    \bar{I} + c_0 - c_1\bar{T} + \bar{G} &= (1-c_1)Y \quad \Rightarrow \quad Y = \frac{1}{1-c_1}(c_0 - c_1\bar{T} + \bar{I} + \bar{G})
+\end{align*}
+
+\textbf{(d) Sinken des autonomen Konsums $\Delta c_0 < 0$:}
+\textbf{(i) Totales Differential der reduzierten Form für Y:}
+\begin{align*}
+    \Delta Y &= \frac{\partial Y}{\partial T}\Delta\bar{T} + \frac{\partial Y}{\partial I}\Delta\bar{I} + \frac{\partial Y}{\partial G}\Delta\bar{G} + \frac{\partial Y}{\partial c_0}\Delta c_0
+\end{align*}
+Da alle exogenen Variablen konstant bleiben ($\Delta\bar{T} = \Delta\bar{I} = \Delta\bar{G} = 0$), fällt alles bis auf den $\Delta c_0$ Term weg:
+\begin{align*}
+    \Delta Y &= \frac{\partial Y}{\partial c_0}\Delta c_0 = \frac{1}{1-c_1}\Delta c_0
+\end{align*}
+
+\textbf{(ii) Totales Differential der Sparfunktion für S:}
+\begin{align*}
+    \Delta S &= \frac{\partial S}{\partial Y}\Delta Y + \frac{\partial S}{\partial T}\Delta\bar{T} + \frac{\partial S}{\partial c_0}\Delta c_0
+\end{align*}
+Da $\Delta\bar{T} = 0$, fällt dieser Term weg. Die partiellen Ableitungen der Sparfunktion $S = -c_0 + (1-c_1)(Y - \bar{T})$ lauten $\frac{\partial S}{\partial Y} = (1-c_1)$ und $\frac{\partial S}{\partial c_0} = -1$.
+\begin{align*}
+    \Delta S &= (1-c_1)\Delta Y - 1 \cdot \Delta c_0
+\end{align*}
+Nun setzen wir das Ergebnis für $\Delta Y$ aus (i) ein:
+\begin{align*}
+    \Delta S &= (1-c_1)\left( \frac{1}{1-c_1}\Delta c_0 \right) - \Delta c_0 \\
+    \Delta S &= \Delta c_0 - \Delta c_0 = 0
+\end{align*}
+
+\textbf{(e) Das Sparparadoxon ökonomisch erklärt:}
+Das Sparparadoxon besagt: Wenn in einer geschlossenen Volkswirtschaft alle privaten Haushalte versuchen, mehr zu sparen (gespiegelt durch ein exogenes Sinken des autonomen Konsums $c_0$), so wird ihnen dies makroökonomisch nicht gelingen. Der Versuch zu sparen bedeutet einen Konsumverzicht. Dieser Konsumverzicht senkt die Nachfrage, was die Unternehmen veranlasst, die Produktion $Y$ zu senken. Das sinkende Einkommen frisst die geplante Ersparnis exakt auf, bis das System wieder im Gleichgewicht ist. Am Ende ist das Einkommen massiv gesunken, aber die gesamtwirtschaftliche Ersparnis ist unverändert geblieben ($\Delta S = 0$).
+
+\textit{"Auf einen Blick":}
+Wir kennen die Gleichgewichtsbedingung: $\bar{I} \equiv S^{pr} + \bar{T} - \bar{G}$.
+Wenn wir nach $S^{pr}$ umformen, erhalten wir $S^{pr} = \bar{I} - \bar{T} + \bar{G}$. 
+Da Investitionen $\bar{I}$, Steuern $\bar{T}$ und Staatsausgaben $\bar{G}$ reine exogene Größen sind (also konstante Zahlen, die durch Parameteränderungen der Haushalte nicht beeinflusst werden), \textbf{muss} auch $S^{pr}$ konstant bleiben. Es ist mathematisch in diesem Modell unmöglich, dass sich die Ersparnis ändert, solange die Investitionen konstant bleiben.
+
+\end{document}

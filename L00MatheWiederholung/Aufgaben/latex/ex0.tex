@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{german}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{soul}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+
+\usepackage[applemac]{inputenc} % Alternativ: utf8
+\usepackage[T1]{fontenc}
+
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Aufgabenblatt 0\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+Mathias Cammerlander\\
+mathias.cammerlander@uibk.ac.at
+
+\section*{Mathematische Grundlagen f\"ur die Makro\"okonomik}
+
+\subsection*{Aufgabe 0: \"Uberlegungen f\"ur Pr\"asentationen an der Tafel}
+Im Laufe des Semesters werden Sie Ihre L\"osungen an der Tafel pr\"asentieren. Machen Sie sich anhand der folgenden Anhaltspunkte Gedanken dar\"uber, wie die Vorstellung der Aufgaben $1$ - Aufgaben $6$ aufgebaut sein sollte. 
+
+\begin{itemize}
+	\item[\textbf{0)}] \textbf{Vorbereitung:} Bereiten Sie Ihre L\"osung so vor, dass Sie sich w\"ahrend der Pr\"asentation gut auskennen. Alle Unterlagen sind erlaubt (Laptop, Zettel, etc.). \textbf{Bitte lesen Sie jedoch nicht vorgeschriebenes einfach ab. Es soll frei gesprochen werden.}
+	
+	\item[\textbf{1)}] \textbf{Einleitung:} Erkl\"aren Sie die Aufgabe kurz: Worum geht es? Was ist das Modell? Was wollen wir herausfinden? 
+	
+	\item[\textbf{2.1)}] \textbf{Algebraische Aufgaben (Gleichungen l\"osen):} Schreiben Sie die L\"osung zuerst direkt auf die Tafel. Danach leiten wir diese bei Bedarf Schritt f\"ur Schritt her. Wie genau die Schritte sind, d\"urfen Sie selbst entscheiden. Manchmal reicht der Satz: \textit{,,Wir ersetzen alle $C$ und $T$ mit der Verhaltensfunktion.''} Manchmal muss es genauer besprochen werden. Erkl\"aren Sie bei wichtigen Schritten, wie diese \"okonomisch zu interpretieren sind. \\
+	\textit{Sehr ausf\"uhrliche Stilbeispiele daf\"ur sind:}
+	\begin{itemize}
+		\item ,,Wir ersetzen jede endogene Variable solange, bis wir nur mehr eine endogene Variable auf der linken Seite haben und nur exogene auf der rechten.''
+		\item ,,Wir ersetzen die Nachfrage $Z$ mit Output $Y$, da dies die Gleichgewichtsbedingung ist. Die Idee dahinter ist, dass alles, was nachgefragt wird, auch produziert wird.''
+		\item ,,Die Nachfrage $Z(Y)$ ist eine Funktion, welche von $Y$ abh\"angig ist. Dort ist $Y$ als Einkommen zu interpretieren. Wenn $Y = Z$ ist, ist $Y$ jedoch als Produktion zu interpretieren. Durch die Volkswirtschaftliche Gesamtrechnung ist $Y$ als Einkommen aber auch gleichzeitig die Produktion. Wir sehen dort den Kreislauf: Einkommen steigt $\rightarrow$ Nachfrage steigt $\rightarrow$ Produktion steigt $\rightarrow$ Einkommen steigt $\rightarrow$ Nachfrage steigt $\dots$ Dieser Kreislauf ist der Multiplikatoreffekt.''
+	\end{itemize}
+	
+	\item[\textbf{2.2)}] \textbf{Grafische Aufgaben (Kurven verschieben):} Zeichnen Sie zuerst die notwendigen Achsen der Diagramme und beschriften Sie diese. Erkl\"aren Sie, welches Diagramm f\"ur welchen Markt zust\"andig ist. Beginnen Sie nun mit der Ausgangssituation und zeichnen Sie diese. Jede \"Anderung (Verschiebung, Schnittpunkte, Wanderung entlang der Kurve, Achsenbeschriftung, $\dots$), welche im Diagramm passiert, soll \"okonomisch begr\"undet werden.\\
+	\textit{Sehr ausf\"uhrliche Stilbeispiele daf\"ur sind:}
+	\begin{itemize}
+		\item ,,Die Nachfrage ist von den exogenen Steuern abh\"angig. Eine Erh\"ohung dieser bewirkt eine Verschiebung der Nachfragefunktion nach unten, da die Variable $T$ nicht auf den Achsen vorkommt. \"Okonomisch ist der Grund daf\"ur: H\"ohere Steuern senken das verf\"ugbare Einkommen. Das verringerte verf\"ugbare Einkommen senkt den Konsum und dadurch die Nachfrage.''
+		\item ,,Der Investitionsmultiplikator in dem gegebenen Modell $\frac{1}{1-c_1}$ ist nur von der marginalen Konsumneigung abh\"angig. Erh\"oht sich die marginalen Konsumneigung, konsumieren Haushalte mehr und sparen weniger bei gleichem verf\"ugbaren Einkommen. Dadurch steigt $C$. Das startet den Multiplikator als geometrische Reihe. Der Multiplikator $\frac{1}{1-c_1}$ wird an sich st\"arker, wenn $c_1$ steigt, da der Nenner im Bruch kleiner und dadurch der gesamte Bruch gr\"o\ss er wird.''
+	\end{itemize}
+\end{itemize}
+
+\textit{\textbf{Notiz:} Die inhaltlichen Begriffe aus den obigen Beispielen (Nachfrage $Z$, marginale Konsumneigung $c_1$ etc.) stammen aus den kommenden Vorlesungen. Es ist v\"ollig in Ordnung, wenn noch nicht inhaltlich verst\"andlich ist, was dort steht -- es geht hier rein um den Pr\"asentationsstil!}
+
+\vspace{0.5cm}
+
+\subsection*{Aufgabe 1: Gleichungssysteme}
+In der Schule sucht man oft den Schnittpunkt zweier Geraden. In der Makro\"okonomik tun wir im Grunde exakt dasselbe: Wir suchen ein Marktgleichgewicht. Der einzige Unterschied ist, dass wir sp\"ater mit Buchstaben statt mit konkreten Zahlen rechnen. Arbeiten Sie sich Schritt f\"ur Schritt durch die folgenden Systeme.
+
+\begin{enumerate}[(a)]
+	\item \textbf{Das Schulbeispiel (Schnittpunkt berechnen):}\\
+	Gegeben sind zwei Geradengleichungen mit den Variablen $x$ und $y$:
+	\begin{align*}
+		(1) \quad y &= 20 + x \\
+		(2) \quad x &= 10 + 0.5y
+	\end{align*}
+	Berechnen Sie den Schnittpunkt $x$ und $y$, indem Sie das System l\"osen.
+	
+	\item \textbf{Makro\"okonomik mit Zahlen:}\\
+	Wir benennen die Variablen um: Das Einkommen ist $Y$ und der Konsum ist $C$ und nenenn diese endogene Variablen. Wir grenzen mit dem Namen diese zu exogenen Variablen ab. Sp\"ater dazu mehr. Die endogenen Variablen intressieren uns und wollen die Gr\"o\ss e von diesen bestimmen. Also das Gleichungssystem l\"osen. Das Gleichungssystem wird zudem noch als 'Reduzierte Form der Volkswirtschaft' genannt. Reduziert im Sinne, wir k\"onnen die einzelnen Gleichungen nicht direkt als \"okonomische Idee erkennen. Was hei\ss t 20 hier? Die 20 sind ein 'mischmasch' aus verschiedenen \"okonomischen Ideen.
+	\begin{align*}
+		(1) \quad Y &= 20 + C \\
+		(2) \quad C &= 10 + 0.5Y
+	\end{align*}
+
+	Berechnen Sie die endogenen Variablen $Y$ und $C$. Als Daumenregel f\"ur die Zukunft, l\"ose zuerst f\"ur $Y$ auf, dann f\"ur alle anderen endogenen Variablen.
+	
+	\item \textbf{Makro\"okonomik mit Konstanten (Parametern):}\\
+	Wir ersetzen die Zahlen der Konsumfunktion durch Parameter ($c_0$ f\"ur den autonomen Konsum, $c_1$ f\"ur die marginale Konsumquote). Wir sehen diese Parameter als Steuerung des Verhalten der Haushalte. Mit der Gr\"o\ss e der so Parameter werden unterschiedliche Volkswirtschaften abgebildet (USA vs. AUT). 
+	\begin{align*}
+		(1) \quad Y &= 20 + C \\
+		(2) \quad C &= c_0 + c_1Y
+	\end{align*}
+	L\"osen Sie das System nach $Y$ und $C$ auf. (Das Ergebnis ist eine Funktion f\"ur $Y$ und $C$, keine Zahl).
+	
+	\item \textbf{Makro\"okonomik mit exogenen Variablen am Beispiel des G\"utermarktes:}\\
+	Nun \"andern wir auch die Zahl $20$ in Variablen um, die von au\ss en vorgegeben sind (Investitionen $\bar{I}$ und Staatsausgaben $\bar{G}$). Wir nenne diese exogene Variablen. Sie sollen Drehkn\"opfe um 'Politik' umsetzen zu k\"onnen, darstellen. Ein Beispiel w\"are wenn wir die Staatsausgaben $\bar{G}$ erh\"ohen, dann betreiben wir Fiskalpolitik. Zudem f\"uhren wir Steuern $\bar{T}$ ein. (Variablen mit einem \"Uberstrich sind exogen -- sie \"andern sich nicht im Modell).
+	\begin{align*}
+		(1) \quad Y &= C + \bar{I} + \bar{G} \\
+		(2) \quad C &= c_0 + c_1(Y - \bar{T})
+	\end{align*}
+	Setzen Sie (2) in (1) ein und l\"osen Sie nach $Y$ auf. Sie haben nun die ,,Reduzierte Form'' f\"ur $Y$ gefunden! Danach bestimme den Konsum $C$, wenn $Y$ bekannt ist.
+	
+	\item \textbf{Das G\"utermarktmodell mit dem Geldmarkt, ISLM genannt ($C, I, Y, M$):}\\
+	Wir k\"onnen nun Volkswirtschaften als Gleichugnssystem aufschreiben, je nachdem welches Phenomens wir untersuchen wollen. Wir schreiben nun eine Definition der gesamtwirtschaftlichen Nachfrage $Z$ mit dem $\equiv$ Symbol. Der genaue Unterschied zu $=$ ist nicht allzuwichtig. Wir nennen diese Gleichungen unten die 'strukturellen Form der Volkswirtschaft'. Die Investitionen $I$ sind nun auf einmal endogen vom Einkommen $Y$ und dem Zins $\bar{i}$ abh\"angig. Also kein \"Uberstrich mehr und eine Funktion welche $I$ modellieren. Das Einf\"uhren einer endogenen Variable wird mit einer sogenannten 'Verhaltensgleichug' umgesetzt. Diese ist z.B. $I(Y, \bar{i}) = b_0 + b_1Y - b_2\bar{i}$. Jede Funktion hat entweder nur exogene Variablen oder auch endogene Variablen als Parameter stehen. Wir versuchen eine 'reduzierte Form' zu finden, welche links endogene und rechts exogene Variablen hat. Quasi $C$ und $Y$ im Beispiel davor. Wir sehen unten aber 5 Gleichungen. Es sind aber trotzdem 4 endogene Variablen. Eine Gleichgewichtsbedingung ist dazu da, um eine 'L\"ucke' zu f\"ullen. Diese L\"ucke muss aber \"okonomisch sinn machen. In diesem Fall werden wir sehen dass die Volkswirtschaftliche Gesamtrechnung uns dabei hilft $Y = Z$ zu setzen.
+	\begin{align*}
+		\text{Nachfrage:} \quad Z &\equiv C + I + \bar{G} \\
+		\text{Konsum:} \quad C &= c_0 + c_1(Y - \bar{T}) \\
+		\text{Investitionen:} \quad I &= b_0 + b_1Y - b_2\bar{i} \\
+		\text{Geldmarkt:} \quad M &= d_0 + d_1Y - d_2\bar{i}\\
+		\text{Gleichgewichtsbedingung:} \quad Y &= Z
+	\end{align*}
+\textbf{Anmerkung}:  
+	L\"osen Sie dieses System (4 Gleichungen, 4 endogene Variablen) auf, sodass am Ende $Y$ isoliert auf der linken Seite steht und auf der rechten Seite nur noch Parameter und exogene Variablen ($\bar{G}, \bar{T}, \bar{i}$) stehen. Beginne dazu die Gleichgewichtsbedingung in die Nachfrage einzusetzen. Ersetze dann alle endogenen Variablen bis nur mehr $Y$ als endogene Variable vorkommt. Danach setze $Y$ in $C$ ,$I$ und $M$ ein. 
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Ableiten, Differenzen und das Totale Differential}
+Betrachten Sie die L\"osung (die reduzierte Form) aus Aufgabe 1(d): 
+\[ Y = \frac{1}{1-c_1} (c_0 - c_1\bar{T} + \bar{I} + \bar{G}) \]
+\begin{enumerate}[(a)]
+	\item \textbf{Ableitung:} Leiten Sie die Gleichung f\"ur $Y$ nach den Staatsausgaben $\bar{G}$ ab, um $\frac{\partial Y}{\partial\bar{G}}$ zu bestimmen.
+	\item \textbf{Differential vs. Differenz:} Erkl\"aren Sie, warum man in linearen Modellen die infinitesimale Ableitung $\frac{\partial Y}{\partial\bar{G}} = x$ auch f\"ur diskrete \"Anderungen als $\frac{\Delta Y}{\Delta \bar{G}} = x$ bzw. $\Delta Y = x \cdot \Delta \bar{G}$ schreiben darf.
+	\item \textbf{Totales Differential:} Das totale Differential beschreibt die gesamte (totale) \"Anderung einer endogenen Variablen, wenn sich mehrere exogene Variablen (oder Parameter) gleichzeitig \"andern. Die Idee dahinter ist, die isolierten Einzel-Effekte aufzusummieren. Allgemein lautet das totale Differential einer Funktion $f(x_1,x_2, \dots, x_n)$ mit $n$ Variablen $x_1,x_2, \dots , x_n$:
+	\[ df(x_1,x_2, \dots, x_n) = \frac{\partial f}{\partial x_1} dx_1 + \frac{\partial f}{\partial x_2} dx_2 + \dots + \frac{\partial f}{\partial x_n} dx_n \]
+	Da wir in (b) gesehen haben, dass bei linearen Modellen $df$ auch als $\Delta f$ geschrieben werden kann, l\"asst sich dies auch f\"ur diskrete \"Anderungen formulieren. Das w\"are z.B. der Fall, wenn der Staat mit einer Erh\"ohung der Steuern im Wert von $40.000.000$ EUR plant.\\
+	
+	\begin{itemize}
+		\item Schreibe das totale Differential mit diskreten \"Anderungen ($\Delta$) f\"ur das in (a) beschriebene $Y$ f\"ur alle exogenen Variablen $\bar{T}, \bar{I}, \bar{G}$. Benenne zuerst nur die Variablen und Funktionen um. 
+		\begin{itemize}
+			\item $Y(\bar{T}, \bar{I}, \bar{G})$ beschreibt hier die reduzierte Form der Volkswirtschaft und ist eine Funktion wie $f(x_1,x_2, \dots, x_n)$. 
+			\item Die exogenen Variablen $\bar{T}, \bar{I}, \bar{G}$ sind wie die Variablen $x_1,x_2, \dots, x_n$.
+		\end{itemize}
+		\item Setze nun die konkreten Ausdr\"ucke statt der partiellen Ableitungen $\frac{\partial Y}{\partial \bar{T}}$, $\frac{\partial Y}{\partial \bar{I}}$ und $\frac{\partial Y}{\partial \bar{G}}$ ein. Eines wurde schon in (a) berechnet.
+		\item Der Staat will die Steuern $\bar{T}$ und die Staatsausgaben $\bar{G}$ so \" erh\"ohen, dass das Einkommen konstant bleibt ($\Delta Y = 0$). Wir nehmen an, die Investitionen \"andern sich nicht ($\Delta \bar{I} = 0$). Verwende das totale Differential $\Delta Y$ mit den eingesetzten partiellen Ableitungen und forme es auf $\Delta G = (\dots) \cdot \Delta \bar{T}$ um.
+		\item Nimm $c_1=0.5$ an. Wie gro\ss $\,$ ist der Faktor $k$ zwischen $\Delta G = k \cdot \Delta \bar{T}$?
+		\item Der Staat erhoeht die Steuern um $1.000.000$ EUR. Wie hoch m\"ussen die Staatsausgaben $\Delta \bar{G}$ steigen damit sich $\Delta \bar{Y}$ nicht \"andert?
+	\end{itemize}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Br\"uche und Geometrische Reihen (Multiplikatoreffekt)}
+\begin{enumerate}[(a)]
+	\item \textbf{Br\"uche interpretieren:} Betrachten Sie den Multiplikator aus einem leicht abgewandelten Modell mit proportionalen Steuern: $\frac{\partial Y}{\partial \bar{I}}  = \frac{1}{1 - c_1(1-t_1)}$. 
+	Was passiert mit dem Wert des Bruchs (und damit mit dem Multiplikator), wenn die Steuerungneigung $t_1$ steigt? Wird er gr\"o\ss er oder kleiner?
+	\item \textbf{Geometrische Reihe:} Eine Erh\"ohung der Investitionen um $\Delta \bar{I}$ f\"uhrt zu einer endlosen Kette von Einkommens- und Konsumsteigerungen. Die Grundlage dazu werden wir mit der Volkswirtschaftlichen Gesamtrechnung im 1. Arbeitsblatt kennenlernen: 
+	\[ \Delta Y = \Delta \bar{I} + c_1\Delta \bar{I} + c_1^2\Delta \bar{I} + c_1^3\Delta \bar{I} + \dots  =  \frac{1}{1-c_1}\Delta \bar{I}\]
+	Versuche die Summe in einem Diagramm darzustellen. Recherchiere dazu online!
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Kurven im Koordinatensystem}
+Betrachten Sie die Gleichung $Y = \bar{A} - b \cdot i$ (wobei $\bar{A}$ die autonome Nachfrage und $b$ die Zinssensitivit\"at darstellt). Wir stellen diese Funktion in einem Diagramm dar, in dem $Y$ auf der horizontalen Achse und $i$ auf der vertikalen Achse abgetragen wird.
+\begin{enumerate}[(a)]
+	\item \textbf{Bewegung vs. Verschiebung:} Was passiert im Diagramm, wenn sich der Zinssatz $i$ \"andert? Was passiert, wenn sich die autonome Nachfrage $\bar{A}$ \"andert? Erkl\"aren Sie den Unterschied zwischen einer ,,Bewegung entlang der Kurve'' und einer ,,Verschiebung der Kurve''.
+	\item \textbf{Horizontale und vertikale Linien:}
+	\begin{itemize}
+		\item Zeichnen Sie in ein $(Y, i)$-Diagramm eine Kurve ein, die ein festes Zinsziel der Zentralbank darstellt ($i = \bar{i}$). Ist diese horizontal oder vertikal?
+		\item Zeichnen Sie in ein $(M, i)$-Diagramm eine Kurve ein, die ein fixes, vollkommen unelastisches Geldangebot darstellt ($M = \bar{M}$). Ist diese horizontal oder vertikal?
+	\end{itemize}
+\end{enumerate}
+
+\subsection*{Aufgabe 5: Potenzrechenregeln (Solow-Modell Vorbereitung)}
+Gegeben ist die makro\"okonomische Produktionsfunktion (Cobb-Douglas):
+\[ Y = F(K, N) =K^\alpha N^{1-\alpha} \quad \text{(mit } 0 < \alpha < 1 \text{)} \]
+
+\begin{enumerate}[(a)]
+	\item \textbf{Pro-Kopf-Gr\"o\ss en:} Teilen Sie die gesamte Gleichung durch die Besch\"aftigung $N$. Nutzen Sie die Potenzrechenregeln, um die Pro-Kopf-Produktion $y = \frac{Y}{N}$ als Funktion des Pro-Kopf-Kapitals $k = \frac{K}{N}$ darzustellen. (Ziel: Zeigen Sie, dass $y = k^\alpha$).
+	\item \textbf{Ableitungen von Potenzen:} Leiten Sie die urspr\"ungliche Produktionsfunktion partiell nach $K$ ab ($\frac{\partial Y}{\partial K}$). Argumentieren Sie mathematisch, warum diese Ableitung (das Grenzprodukt des Kapitals) abnimmt, wenn $K$ gr\"o\ss er wird.
+\end{enumerate}
+
+\subsection*{Aufgabe 6: Das Konzept des Steady State (Station\"arer Zustand)}
+In der Makro\"okonomik beschreibt ein \textit{Steady State} einen langfristigen Zustand, in dem Variablen nicht mehr wachsen oder schrumpfen -- die absolute \"Anderung ($\Delta K = K_t - K_{t-1} = 0$) \"uber die Zeit ist also null.
+\textbf{Achtung! Das Beispiel ist nicht als Solow Modell zu sehen. Die Gleichungen unten machen dort \"okonomisch keinen Sinn! Aber es reicht als Einstieg f\"ur die Mathematik.}
+\begin{enumerate}[(a)]
+	\item Gegeben sei die Kapitalakkumulationsgleichung: $\Delta K = I - \delta K$. Setzen Sie f\"ur die Investitionen $I = sY$ und $Y = K^\alpha$ ein. Wie lautet die Gleichung f\"ur $\Delta K = 0$ im Steady State? Beginne mit $0 = \Delta K = ...$ und ersetzte solange bis nur mehr $K$ als Variable vorkommt.
+	\item Setzen Sie $\Delta K = 0$ und l\"osen Sie die Gleichung nach $K$ auf.
+\end{enumerate}
+
+\end{document}

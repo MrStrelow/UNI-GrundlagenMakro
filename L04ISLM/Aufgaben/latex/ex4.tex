@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{german}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+
+\usepackage{url}
+\usepackage{booktabs}
+
+\usepackage{fullpage}
+
+%\usepackage{apacite}
+\usepackage[hidelinks]{hyperref}
+%\usepackage{hyperref}
+%\hypersetup{colorlinks=true}
+
+%\usepackage[english]{babel}
+\usepackage[applemac]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+%\setlength{\parindent}{15pt}
+
+%\usepackage{tikz-qtree}
+
+%\usepackage{setspace}
+\usepackage{caption}
+%\newcommand\fnote[1]{\captionsetup{font=small}\caption*{#1}}%for  notes under figures
+%\usepackage{fmtcount}
+
+% \thesection{\Roman{section}}
+
+\usepackage{threeparttable}%for  notes under tables
+
+\usepackage{appendix}
+
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Aufgabenblatt 4\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+Mathias Cammerlander\\
+mathias.cammerlander@uibk.ac.at \\
+
+\section{IS-LM Modell}
+
+\subsection{Beispiel}
+Gegeben sei folgendes IS-LM-Modell bei Zinssteuerung:
+\begin{align*}
+C &= 8.200 + 0,3Y_D\\
+I &= 5.000 + 0,15Y - 9.900i\\
+G &= 924\\
+T &= 880\\
+Y_D &= Y - T\\
+\left ( \frac{M}{P} \right )^d &= 0,5Y - 90.000i\\
+%\left ( \frac{M}{P} \right )^s &= 2.700\\
+i &= 10\%\\
+P &= 1
+\end{align*}
+\\
+
+\begin{enumerate}[(a)]
+\item Welche Variablen sind im Modell endogen und welche Variablen sind exogen bestimmt?
+\item Bestimmen Sie die Funktionsgleichung der IS-Kurve $Y(i)$.
+\item Bestimmen Sie die Funktionsgleichung der LM-Kurve $\bar{i}$.
+\item Berechnen Sie das Gleichgewichtseinkommen $Y(\bar{i})$.
+\item Berechnen Sie die Geldmenge im Gleichgewicht $M(\bar{i})$.
+\item optional: wiederholen Sie a) bis d) bei Geldmengensteuerung. Dort ist der Nominalzins $i$ nicht mehr exogen, aber die Geldmenge. Die Angabe $i=10\%$ gilt nicht mehr und wird mit der neuen exogenen Variable $M^s=M^d = 2.700$ ausgetauscht. IS-Kurve $Y(i)$, LM-Kurve $i(Y)$, Gleichgewichtseinkommen - L\"ose Gleichungssystem $Y(i)$ und $i(Y)$. Gibt es Unterschiede?
+\end{enumerate}
+
+\newpage
+\subsection{Beispiel}
+Grafische Herleitung der IS- und LM-Kurve
+\begin{enumerate}[(a)]
+	\item Leiten Sie die IS-Kurve mittels Verschiebung der Nachfrage $Z$ aus dem G\"utermarkt her. Ver\"andern Sie zur Verschiebung den Nominalzins $i$. Ist eine Herleitung der IS-Kurve in der $(Y,i)$-Ebene auch mit einer Verschiebung von $Z$ durch \"Anderung von $G$ m\"oglich?
+	\item Zeigen Sie mittels grafischen Vorgangsweisen und entsprechenden Argumenten - siehe (a), dass die IS-Kurve negativ geneigt ist.
+	\item Gilt in Punkten, welche links bzw. unterhalb der IS-Kurve liegen, $Y > Z$ oder $Y < Z$?
+	\item Leiten Sie die LM-Kurve mittels Verschiebung der $M^d$ Kurve aus dem Geldmarkt her. Ver\"andern Sie zur Verschiebung das Einkommen $Y$. Ist eine Herleitung der LM-Kurve in der $(Y,i)$-Ebene auch mit einer Verschiebung von $M^d$ durch \"Anderung von $i$ m\"oglich?
+\end{enumerate}
+
+Zeichnen Sie die $(Y, i)$-Ebene nach M\"oglichkeit unter den G\"utermarkt. Es ist essentiell, bei der Pr\"asentation an der Tafel die logische Reihenfolge der Zeichenschritte zu erkl\"aren und alle auftretenden \"okonomischen Effekte interpretieren zu k\"onnen.
+
+\subsection{Beispiel}
+
+Nehmen Sie an
+
+\begin{enumerate}[(a)]
+\item die Zentralbank kauft Wertpapiere auf dem offenen Markt, um den Zinssatz zu senken.
+\item Der Finanzminister erh\"oht die Steuern. 
+\end{enumerate}
+
+Zeigen Sie die Verschiebungen der IS- bzw. LM-Kurve grafisch anhand des IS-LM-Modells und {\bf erkl\"aren} Sie die Auswirkungen der jeweiligen Ma\ss nahme auf das Einkommen (Y), den Zinssatz (i), den Konsum (C) und die Investitionen (I).
+
+
+\subsection{Beispiel}
+In einer Volkswirtschaft herrscht ein simultanes Gleichgewicht auf G\"uter- und Finanzm\"arkten. Schlagen Sie unter Verwendung des IS-LM Modells eine geeignete Kombination von Geld- und Fiskalpolitik vor, um folgende Ziele zu erreichen:
+
+\begin{enumerate}[(a)]
+\item eine Erh\"ohung des Zinssatzes ($i$), das reale BIP ($Y$) soll aber konstant bleiben.
+\item eine Verringerung des Budgetdefizits (Erh\"ohung der Steuern oder Senkung der Staatsausgaben), das reale BIP ($Y$) soll aber konstant bleiben.
+\end{enumerate}
+
+\textbf{Diskutieren} Sie die in (a) und (b) vorgeschlagenen Ma\ss nahmen im Hinblick auf ihre Wirkungen auf Zinssatz ($i$), Investitionen ($I$) und Einkommen ($Y$).
+
+\newpage
+\subsection{Beispiel - IS-Kurve und Fiskalpolitik}
+Beantworten Sie die folgenden Fragen, indem Sie wie im obigen Beispiel die grafische Darstellung des G\"utermarktes und die $(Y, i)$-Ebene verwenden. Achten Sie auf sorgf\"altige \"okonomische Interpretation.
+\begin{enumerate}[(a)]
+	\item Wird die IS-Kurve durch eine ceteris paribus (alles bleibt gleich, und $G$ ver\"andet sich) Erh\"ohung der Staatsausgaben $G$ nach links oder nach rechts verschoben? (Halten Sie dazu $i$ fest und variieren Sie $Y$ sodass der G\"utermarkt nach der Erh\"ohung von $G$ wieder im Gleichgewicht ist.)
+	\item Wird die IS-Kurve durch eine ceteris paribus Erh\"ohung der Nettosteuern $T$ nach links oder nach rechts verschoben? (Halten Sie dazu $i$ fest und variieren Sie $Y$ sodass der G\"utermarkt nach der Erh\"ohung von $T$ wieder im Gleichgewicht ist.)
+\end{enumerate}
+
+\subsection{Beispiel - Multiplikatoren}
+
+Gehen Sie von folgendem IS-LM-Modell aus:
+\begin{align*}
+\left ( \frac{M}{P} \right )^d &= 2Y - 8000i\\
+i &= 1,75\% \\
+C &= 220 + 0,45Y_D\\
+I &= 200 - 2000i + 0,15Y\\
+%P &= 1\\
+T &= 300\\ 
+G &= 400\\
+Y_D &= Y - T\\
+\end{align*}
+
+%M^s &= 3110\\
+%Y*=1625
+
+(Hinweis: Schreiben Sie das Modell zuerst allgemein an und setzen Sie erst zum Schluss die angegeben Werte ein, da Sie u.a. zur Berechnung der verschiedenen Multiplikatoren nach der jeweiligen Variable ableiten m\"ussen. D.h., l\"osen Sie zuerst allgemein nach dem gleichgewichtigen Output $Y$.)
+
+\begin{enumerate}[(a)]
+\item Berechnen Sie den Staatsausgabenmultiplikator sowie den Steuermultiplikator.
+\item Wie ver\"andert sich $Y$ wenn sich $i$ (marginal) ver\"andert?
+\item Der Staat entschlie\ss t sich, die Staatsausgaben auf 500 Einheiten zu erh\"ohen. Wie muss die Zentralbank darauf reagieren, wenn sie den Output konstant halten m\"ochte?
+\item Berechnen Sie das Einkommen und die Geldmenge im Gleichgewicht vor und nach der Ver\"anderung.
+\end{enumerate}
+
+
+%\bibliographystyle{elsarticle-harv}
+%    \bibliography{citations}
+\end{document}

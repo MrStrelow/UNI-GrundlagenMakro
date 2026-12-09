@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbeitsmarkt und Phillipskurve</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>Arbeitsmarkt und Phillipskurve</h1><span class="lektion">L07 · Blanchard Kap. 7–8 · Übung 7</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Lohnsetzung und Preissetzung</h2>
+  <p class="frage">Wie entsteht die natürliche Arbeitslosenquote \(u_n\)?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(W = P^e\,F(u, z)\), \(\;F_u < 0,\; F_z > 0\)<span class="warum">Lohnsetzung: Hohe Arbeitslosigkeit schwächt die Verhandlungsmacht. \(z\): Sammelvariable, z. B. Dauer des Arbeitslosengeldes.</span></li>
+        <li data-s="1">\(P = (1 + m)\,W\)<span class="warum">Preissetzung: Aufschlag \(m\) (Mark-up) auf die Lohnkosten.</span></li>
+        <li data-s="2">\(\dfrac{W}{P} = \dfrac{1}{1 + m}\)<span class="warum">PS-Kurve: Der Reallohn, den die Firmen zahlen.</span></li>
+        <li data-s="3">\(F(u_n, z) = \dfrac{1}{1 + m}\)<span class="warum">Mittlere Frist: \(P^e = P\). Beide Reallöhne müssen gleich sein.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"u","y":"W/P","elemente":[
+        {"typ":"funktion","f":"9-1.2*x","von":0,"bis":7.5,"farbe":"is","label":"WS"},
+        {"typ":"linie","p":[[0,4.2],[10,4.2]],"farbe":"lm","label":"PS","labelbei":[9.2,4.2],"s":2},
+        {"typ":"punkt","p":[4,4.2],"farbe":"akzent","label":"A","lot":true,"xl":"u_n","s":3}]}'></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Was verändert \(u_n\)?</h2>
+  <p class="frage">Die Firmen senken den Mark-up von 15 % auf 10 %.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"u","y":"W/P","elemente":[
+        {"typ":"funktion","f":"9-1.2*x","von":0,"bis":7.5,"farbe":"is","label":"WS"},
+        {"typ":"linie","p":[[0,4.2],[10,4.2]],"farbe":"lm","label":"PS (m=15 %)","labelbei":[7.4,4.2]},
+        {"typ":"punkt","p":[4,4.2],"farbe":"akzent","label":"A","lot":true,"xl":"u_n"},
+        {"typ":"linie","p":[[0,5.4],[10,5.4]],"farbe":"z","label":"PS′ (m=10 %)","labelbei":[7.4,5.4],"s":1},
+        {"typ":"punkt","p":[3,5.4],"farbe":"z","label":"B","lot":true,"xl":"u_n′","s":2},
+        {"typ":"funktion","f":"10.2-1.2*x","von":0,"bis":8.5,"farbe":"leise","label":"WS′ (z↑)","gestrichelt":true,"s":3}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Rechnung">
+      <ol class="herleitung">
+        <li>\(\frac{W}{P} = 1{,}05 - 2u\)</li>
+        <li data-s="1">\(m = 0{,}15\): \(1{,}05 - 2u_n = \frac{1}{1{,}15} = 0{,}87\) → \(u_n \approx 9{,}02\,\%\)</li>
+        <li data-s="2">\(m = 0{,}10\): \(1{,}05 - 2u_n = \frac{1}{1{,}10} = 0{,}91\) → \(u_n \approx 7{,}05\,\%\)<span class="warum">Mehr Wettbewerb → höherer Reallohn → niedrigere natürliche Arbeitslosigkeit.</span></li>
+        <li data-s="3">\(z\uparrow\): WS nach oben → \(u_n\uparrow\)<span class="warum">Bessere Absicherung stärkt die Lohnforderungen.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Die Phillipskurve herleiten</h2>
+  <p class="frage">Von der Lohnsetzung zur Beziehung zwischen Inflation und Arbeitslosigkeit.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(P = P^e (1 + m)\,F(u, z)\)<span class="warum">Lohnsetzung in die Preissetzung einsetzen.</span></li>
+        <li data-s="1">\(F(u, z) = 1 - \alpha u + z\)<span class="warum">Lineare Form.</span></li>
+        <li data-s="2">\(\pi_t = \pi^e_t + (m + z) - \alpha u_t\)<span class="warum">In Wachstumsraten (Näherung): Phillipskurve.</span></li>
+        <li data-s="3">\(u_n = \dfrac{m + z}{\alpha}\)<span class="warum">Bei \(\pi = \pi^e\).</span></li>
+        <li data-s="4">\(\pi_t - \pi^e_t = -\alpha\,(u_t - u_n)\)<span class="warum">Liegt \(u\) unter \(u_n\), ist die Inflation höher als erwartet.</span></li>
+      </ol>
+      <div class="ergebnis" data-s="5">\(u_n\) sinkt nur, wenn \(m\) oder \(z\) sinken oder \(\alpha\) steigt. Die laufende oder erwartete Inflation ändert \(u_n\) nicht.</div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"u","y":"π","elemente":[
+        {"typ":"funktion","f":"9-1.25*x","von":0,"bis":7.2,"farbe":"is","label":"PC (π^e)"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"leise","label":"π = π^e","labelbei":[8,4],"gestrichelt":true},
+        {"typ":"punkt","p":[4,4],"farbe":"akzent","lot":true,"xl":"u_n","s":3}]}'></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Erwartungen: verankert oder adaptiv?</h2>
+  <p class="frage">\(\pi_t = \pi^e_t + 0{,}1 - 2u_t\), bisher \(u = 5\,\%\), \(\pi = 0\). Ziel: \(u = 3\,\%\).</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Rechnung">
+      <ol class="herleitung">
+        <li>\(u_n = \frac{0{,}1}{2} = 5\,\%\)</li>
+        <li data-s="1">Verankert: \(\pi^e_t = 0\) → \(\pi_t = 0{,}1 - 0{,}06 = 4\,\%\) in jeder Periode<span class="warum">Einmal etwas höhere Inflation reicht.</span></li>
+        <li data-s="2">Adaptiv: \(\pi^e_t = \pi_{t-1}\) → \(\pi_t - \pi_{t-1} = 4\,\%\)<span class="warum">Beschleunigende Phillipskurve.</span></li>
+        <li data-s="3">\(\pi_1 = 4\,\%,\; \pi_2 = 8\,\%,\; \pi_3 = 12\,\%\)<span class="warum">Um \(u < u_n\) zu halten, muss die Inflation immer weiter steigen.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"u","y":"π","elemente":[
+        {"typ":"funktion","f":"5-1.25*(x-4)","von":0.5,"bis":8,"farbe":"is","label":"π^e = 0"},
+        {"typ":"funktion","f":"7-1.25*(x-4)","von":2,"bis":9.5,"farbe":"lm","label":"π^e = 4 %","s":2},
+        {"typ":"funktion","f":"9-1.25*(x-4)","von":3.6,"bis":10,"farbe":"z","label":"π^e = 8 %","s":3},
+        {"typ":"punkt","p":[2.4,7],"farbe":"is","s":1},
+        {"typ":"punkt","p":[2.4,9],"farbe":"lm","s":3}]}'></div>
+      <p>Bei adaptiven Erwartungen verschiebt sich die Phillipskurve jede Periode nach oben.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

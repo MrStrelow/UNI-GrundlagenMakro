@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IS-LM erweitert</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>IS-LM erweitert: Geldmengensteuerung, Crowding-out, Realzins</h1><span class="lektion">L05 · Blanchard Kap. 5–6 · Übung 5</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Die LM-Kurve bei Geldmengensteuerung</h2>
+  <p class="frage">Jetzt ist \(M\) fix. Das Einkommen steigt von \(Y_0\) auf \(Y_1\).</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik (oben Geldmarkt, unten (Y, i)-Ebene)">
+      <div class="graph" data-spec='{"x":"M","y":"i","elemente":[
+        {"typ":"funktion","f":"8-0.8*x","von":0,"bis":10,"farbe":"lm","label":"Md(Y₀)"},
+        {"typ":"linie","p":[[5,0],[5,10]],"farbe":"akzent","label":"M̄","labelbei":[5,9.4]},
+        {"typ":"punkt","p":[5,4],"farbe":"lm","label":"A","lot":true,"yl":"i₀","s":1},
+        {"typ":"funktion","f":"10-0.8*x","von":0,"bis":10,"farbe":"is","label":"Md(Y₁)","s":2},
+        {"typ":"punkt","p":[5,6],"farbe":"is","label":"B","lot":true,"yl":"i₁","s":3}]}'></div>
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"punkt","p":[4,4],"farbe":"lm","label":"A","lot":true,"xl":"Y₀","yl":"i₀","s":4},
+        {"typ":"punkt","p":[6,6],"farbe":"is","label":"B","lot":true,"xl":"Y₁","yl":"i₁","s":4},
+        {"typ":"funktion","f":"x","von":1,"bis":9,"farbe":"lm","label":"LM","s":5}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln">
+      <ol class="herleitung">
+        <li>\(\dfrac{\bar M}{P} = d_1 Y - d_2\, i\)<span class="warum">Lineare Geldnachfrage.</span></li>
+        <li data-s="2">\(Y\uparrow \Rightarrow M^d\) nach rechts</li>
+        <li data-s="3">\(i\) steigt, bis \(M^d = \bar M\)<span class="warum">Menschen verkaufen Anleihen, um Geld zu halten → \(P_B\downarrow\), \(i\uparrow\).</span></li>
+        <li data-s="5">\(\text{LM:}\; i = \dfrac{d_1}{d_2}Y - \dfrac{\bar M}{P\,d_2}\)<span class="warum">Steigend. \(\bar M\uparrow\) verschiebt LM nach unten/rechts.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Der automatische Stabilisator</h2>
+  <p class="frage">Die IS-Kurve verschiebt sich nach rechts. Welche LM-Kurve dämpft den Effekt?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"akzent","label":"LM (ī)","labelbei":[8.6,4]},
+        {"typ":"funktion","f":"1.2*x-2.4","von":2,"bis":10,"farbe":"lm","label":"LM (M̄)"},
+        {"typ":"punkt","p":[5.33,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y₀"},
+        {"typ":"funktion","f":"15-1.5*x","von":3.4,"bis":10,"farbe":"is","label":"IS′","s":1},
+        {"typ":"punkt","p":[7.33,4],"farbe":"akzent","label":"B","lot":true,"xl":"Y_ī","s":2},
+        {"typ":"punkt","p":[6.44,5.33],"farbe":"lm","label":"C","lot":true,"xl":"Y_M","s":3}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Begründung">
+      <ol class="herleitung">
+        <li data-s="2">Zinssteuerung: B<span class="warum">\(i\) bleibt, voller Multiplikator.</span></li>
+        <li data-s="3">Geldmengensteuerung: C<span class="warum">\(Y\uparrow \Rightarrow M^d\uparrow \Rightarrow i\uparrow \Rightarrow I\downarrow\): Ein Teil des Nachfrageschubs wird gebremst.</span></li>
+        <li data-s="3">\(Y_M < Y_{\bar i}\)<span class="warum">Der steigende Zins wirkt automatisch gegen Schwankungen – ohne Entscheidung der Zentralbank.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Crowding-out algebraisch</h2>
+  <p class="frage">Wann senken höhere Staatsausgaben die Investitionen? \(\;m = \bar M/P\), \(\;A = c_0 - c_1\bar T + b_0 + \bar G\)</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(Y(1 - c_1 - b_1) = A - b_2\, i,\quad i = \dfrac{d_1 Y - m}{d_2}\)<span class="warum">IS und LM bei Geldmengensteuerung.</span></li>
+        <li data-s="1">\(Y\left(1 - c_1 - b_1 + \dfrac{b_2 d_1}{d_2}\right) = A + \dfrac{b_2}{d_2}m\)<span class="warum">LM in IS einsetzen, \(Y\) sammeln.</span></li>
+        <li data-s="2">\(\dfrac{\partial Y^*}{\partial \bar G} = \dfrac{1}{1 - c_1 - b_1 + \frac{b_2 d_1}{d_2}} =: \mu\)<span class="warum">Kleiner als bei Zinssteuerung: Der Term \(\frac{b_2 d_1}{d_2}\) ist der Zinseffekt.</span></li>
+        <li data-s="3">\(I = b_0 + \left(b_1 - \dfrac{b_2 d_1}{d_2}\right)Y + \dfrac{b_2}{d_2}m\)<span class="warum">LM in die Investitionsfunktion einsetzen.</span></li>
+        <li data-s="4">\(\dfrac{\partial I^*}{\partial \bar G} = \left(b_1 - \dfrac{b_2 d_1}{d_2}\right)\mu\)<span class="warum">Negativ, wenn \(\frac{b_2 d_1}{d_2} > b_1\).</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Interpretation">
+      <ul>
+        <li data-s="4">\(b_2\) groß: Investitionen reagieren stark auf den Zins.</li>
+        <li data-s="4">\(d_1/d_2\) groß: steile LM, \(i\) steigt stark mit \(Y\).</li>
+        <li data-s="4">\(b_1\) klein: Mehr Absatz löst kaum Investitionen aus.</li>
+      </ul>
+      <p data-s="4">Dann verdrängen Staatsausgaben private Investitionen (Crowding-out). Bei Zinssteuerung (\(d_2 \to \infty\), waagrechte LM) gibt es keines.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Realzins und Risikoprämie</h2>
+  <p class="frage">Firmen zahlen nicht den Leitzins, sondern einen realen Kreditzins mit Aufschlag.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Formeln">
+      <ol class="herleitung">
+        <li>\(r \approx i - \pi^e\)<span class="warum">Realzins (Fisher): Nominalzins minus erwartete Inflation.</span></li>
+        <li data-s="1">\(\text{IS:}\; Y = C(Y - \bar T) + I(Y, r + x) + \bar G\)<span class="warum">Investitionen hängen vom Realzins plus Risikoprämie \(x\) ab.</span></li>
+        <li data-s="2">\(\text{LM:}\; r = \bar r\)<span class="warum">Die Zentralbank wählt \(i\) so, dass der gewünschte Realzins entsteht.</span></li>
+        <li data-s="3">\(x\uparrow \Rightarrow\) IS nach links<span class="warum">Finanzkrise: Banken verlangen höhere Aufschläge, Investitionen fallen.</span></li>
+        <li data-s="4">\(i \geq 0\): Zinsuntergrenze<span class="warum">Ist \(\bar r\) schon so tief wie möglich, kann die Zentralbank nicht weiter gegensteuern.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"r","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM (r̄)","labelbei":[8.6,4]},
+        {"typ":"punkt","p":[5.33,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y₀"},
+        {"typ":"funktion","f":"9-1.5*x","von":0,"bis":6,"farbe":"z","label":"IS′ (x↑)","s":3},
+        {"typ":"punkt","p":[3.33,4],"farbe":"z","label":"B","lot":true,"xl":"Y₁","s":3},
+        {"typ":"linie","p":[[0,1],[10,1]],"farbe":"leise","label":"Untergrenze","labelbei":[7.6,1],"gestrichelt":true,"s":4}]}'></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IS-LM-Gleichgewicht</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>IS-LM: Gleichgewicht und Wirtschaftspolitik</h1><span class="lektion">L04 · Blanchard Kap. 5 · Übung 4</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Das Gleichgewicht auf beiden Märkten</h2>
+  <p class="frage">Gütermarkt (IS) und Geldmarkt (LM) gleichzeitig im Gleichgewicht.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(\text{IS:}\; Y = \dfrac{c_0 - c_1\bar T + b_0 + \bar G - b_2\, i}{1 - c_1 - b_1}\)</li>
+        <li data-s="1">\(\text{LM:}\; i = \bar i\)</li>
+        <li data-s="2">\(Y^* = \dfrac{c_0 - c_1\bar T + b_0 + \bar G - b_2\,\bar i}{1 - c_1 - b_1}\)<span class="warum">LM in IS einsetzen: rechts steht nur noch Exogenes.</span></li>
+        <li data-s="3">\(\dfrac{M^*}{P} = Y^*\,L(\bar i)\)<span class="warum">Die Geldmenge folgt aus dem Geldmarkt.</span></li>
+      </ol>
+      <div class="ergebnis" data-s="4">Beispiel Übung 4: \(Y^* = \frac{8.200 - 0{,}3\cdot 880 + 5.000 + 924 - 9.900\cdot 0{,}1}{1 - 0{,}3 - 0{,}15} = \frac{12.870}{0{,}55} = 23.400\), \(\;M^* = 0{,}5\cdot 23.400 - 90.000 \cdot 0{,}1 = 2.700\).</div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM","labelbei":[9.2,4],"s":1},
+        {"typ":"punkt","p":[5.33,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y*","yl":"ī","s":2}]}'></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Expansive Fiskalpolitik: \(\bar G\) steigt</h2>
+  <p class="frage">Wie verändern sich \(Y\), \(i\), \(I\) und \(M\)?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM","labelbei":[9.2,4]},
+        {"typ":"punkt","p":[5.33,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y₀","yl":"ī"},
+        {"typ":"funktion","f":"14.4-1.5*x","von":3,"bis":9.6,"farbe":"is","label":"IS′","s":1},
+        {"typ":"pfeil","von":[5.5,4.4],"nach":[6.9,4.4],"farbe":"is","s":2},
+        {"typ":"punkt","p":[6.93,4],"farbe":"is","label":"B","lot":true,"xl":"Y₁","s":2}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln und Wirkungskette">
+      <ol class="herleitung">
+        <li data-s="1">IS nach rechts<span class="warum">Bei jedem \(i\) ist die Nachfrage höher.</span></li>
+        <li data-s="2">\(\dfrac{\partial Y^*}{\partial \bar G} = \dfrac{1}{1 - c_1 - b_1}\)<span class="warum">Volle Multiplikatorwirkung, weil \(i\) fix bleibt.</span></li>
+        <li data-s="3">\(i = \bar i\) unverändert, \(I = b_0 + b_1 Y - b_2 \bar i\) steigt<span class="warum">Kein Crowding-out bei Zinssteuerung.</span></li>
+        <li data-s="3">\(M\) steigt<span class="warum">Die Zentralbank bedient die höhere Geldnachfrage.</span></li>
+      </ol>
+      <p class="kette" data-s="3">\(\bar G \uparrow \Rightarrow Z\uparrow \Rightarrow Y \uparrow \Rightarrow M^d \uparrow \Rightarrow M \uparrow\) (bei \(\bar i\))</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Kontraktive Fiskalpolitik: \(\bar T\) steigt</h2>
+  <p class="frage">Der Finanzminister erhöht die Steuern.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM","labelbei":[9.2,4]},
+        {"typ":"punkt","p":[5.33,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y₀","yl":"ī"},
+        {"typ":"funktion","f":"10.2-1.5*x","von":0.2,"bis":6.8,"farbe":"z","label":"IS′","s":1},
+        {"typ":"punkt","p":[4.13,4],"farbe":"z","label":"B","lot":true,"xl":"Y₁","s":2}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln">
+      <ol class="herleitung">
+        <li data-s="1">IS nach links<span class="warum">\(Y_D\) sinkt → \(C\) sinkt.</span></li>
+        <li data-s="2">\(\dfrac{\partial Y^*}{\partial \bar T} = \dfrac{-c_1}{1 - c_1 - b_1}\)<span class="warum">Schwächer als \(\bar G\): Ein Teil der Steuer wäre gespart worden.</span></li>
+        <li data-s="2">\(Y \downarrow\), \(C \downarrow\), \(I \downarrow\) (über \(b_1\)), \(i\) gleich, \(M \downarrow\)</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Expansive Geldpolitik: \(\bar i\) sinkt</h2>
+  <p class="frage">Die Zentralbank kauft Anleihen, um den Zins zu senken.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM","labelbei":[9.2,4]},
+        {"typ":"punkt","p":[5.33,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y₀","yl":"ī"},
+        {"typ":"linie","p":[[0,2.5],[10,2.5]],"farbe":"z","label":"LM′","labelbei":[9.2,2.5],"s":1},
+        {"typ":"pfeil","von":[5.6,3.8],"nach":[6.2,2.8],"farbe":"z","s":2},
+        {"typ":"punkt","p":[6.33,2.5],"farbe":"z","label":"B","lot":true,"xl":"Y₁","yl":"ī′","s":2}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln und Wirkungskette">
+      <ol class="herleitung">
+        <li data-s="1">LM nach unten<span class="warum">Neues Zinsziel \(\bar i' < \bar i\).</span></li>
+        <li data-s="2">Bewegung <b>entlang</b> der IS-Kurve<span class="warum">IS verschiebt sich nicht: \(i\) steht auf einer Achse.</span></li>
+        <li data-s="2">\(\dfrac{\partial Y^*}{\partial \bar i} = \dfrac{-b_2}{1 - c_1 - b_1}\)</li>
+      </ol>
+      <p class="kette" data-s="3">\(\bar i \downarrow \Rightarrow I \uparrow \Rightarrow Z \uparrow \Rightarrow Y \uparrow \Rightarrow C \uparrow, I \uparrow\) (Multiplikator)</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Überblick: Wer verschiebt was?</h2>
+  <p class="frage">Faustregel für die \((Y, i)\)-Ebene bei Zinssteuerung.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Tabelle">
+      <ul>
+        <li>\(\bar G\uparrow\), \(c_0\uparrow\), \(b_0\uparrow\): IS rechts → \(Y\uparrow\), \(i\) gleich, \(M\uparrow\)</li>
+        <li data-s="1">\(\bar T\uparrow\): IS links → \(Y\downarrow\), \(i\) gleich, \(M\downarrow\)</li>
+        <li data-s="2">\(\bar i\downarrow\): LM nach unten → Bewegung entlang IS → \(Y\uparrow\), \(M\uparrow\)</li>
+        <li data-s="3">\(\bar G\uparrow\) und \(\bar i\uparrow\) gemeinsam (Policy-Mix): IS rechts, LM oben → \(Y\) steigt weniger, \(I\) kann sinken</li>
+      </ul>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Prüffragen">
+      <ul>
+        <li>Steht die Größe auf einer Achse? → Bewegung entlang der Kurve.</li>
+        <li>Sonst: Welche Kurve enthält die Größe? → diese verschiebt sich.</li>
+        <li>Immer die Wirkungskette in Worten dazu sagen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{german}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{parskip}
+\usepackage{enumerate}
+
+\begin{document}
+
+\section*{Lösungen zum Aufgabenblatt 0}
+
+\subsection*{Aufgabe 1: Gleichungssysteme}
+In dieser Aufgabe suchen wir das Marktgleichgewicht, was mathematisch dem Finden eines Schnittpunkts entspricht.
+
+\begin{enumerate}[(a)]
+	\item \textbf{Das Schulbeispiel (Schnittpunkt berechnen):}\\
+	Gegeben sind die zwei Geradengleichungen:
+	\begin{align*}
+		(1) \quad y &= 20 + x \\
+		(2) \quad x &= 10 + 0.5y
+	\end{align*}
+	Wir setzen (2) in (1) ein, um zuerst nach $y$ aufzulösen:
+	\begin{align*}
+		y &= 20 + (10 + 0.5y) \\
+		y &= 30 + 0.5y \\
+		0.5y &= 30 \implies y = 60
+	\end{align*}
+	Eingesetzt in (2) erhalten wir für $x$: 
+	\[ x = 10 + 0.5(60) = 10 + 30 = 40 \]
+	Der Schnittpunkt ist $(40, 60)$.
+	
+	\item \textbf{Makroökonomik mit Zahlen:}\\
+	Gemäß der Daumenregel lösen wir das System zuerst nach der endogenen Variable $Y$ auf.
+	\begin{align*}
+		(1) \quad Y &= 20 + C \\
+		(2) \quad C &= 10 + 0.5Y
+	\end{align*}
+	Setze (2) in (1) ein:
+	\begin{align*}
+		Y &= 20 + (10 + 0.5Y) \\
+		Y &= 30 + 0.5Y \\
+		0.5Y &= 30 \implies Y = 60
+	\end{align*}
+	Den Konsum $C$ berechnen wir durch Einsetzen von $Y$: 
+	\[ C = 10 + 0.5(60) = 40 \]
+
+    \item \textbf{Makroökonomik mit Konstanten (Parametern):}
+    \begin{align*}
+        Y &= 20 + c_0 + c_1Y \\
+        Y - c_1Y &= 20 + c_0 \\
+        Y(1 - c_1) &= 20 + c_0 \implies Y = \frac{20 + c_0}{1 - c_1}
+    \end{align*}
+    Für $C$ gilt durch Einsetzen: 
+    \[ C = \left(\frac{20 + c_0}{1 - c_1}\right) - 20 = \frac{20 + c_0 - 20(1-c_1)}{1-c_1} = \frac{c_0 + 20c_1}{1 - c_1} \]
+
+    \item \textbf{Makroökonomik mit exogenen Variablen am Beispiel des Gütermarktes:}
+    Wir setzen (2) in (1) ein und lösen nach $Y$ auf, um die reduzierte Form zu finden.
+    \begin{align*}
+        Y &= [c_0 + c_1(Y - \bar{T})] + \bar{I} + \bar{G} \\
+        Y - c_1Y &= c_0 - c_1\bar{T} + \bar{I} + \bar{G} \\
+        Y &= \frac{1}{1 - c_1} (c_0 - c_1\bar{T} + \bar{I} + \bar{G})
+    \end{align*}
+    Konsum $C$ bestimmen, indem $Y$ eingesetzt wird:
+    \begin{align*}
+        C &= c_0 + c_1 \left( \frac{c_0 - c_1\bar{T} + \bar{I} + \bar{G}}{1 - c_1} - \bar{T} \right)
+    \end{align*}
+
+    \item \textbf{Das Gütermarktmodell mit dem Geldmarkt, ISLM genannt ($C, I, Y, M$):}\\
+    Zuerst setzen wir die Gleichgewichtsbedingung $Y=Z$ in die Nachfrage ein und ersetzen alle endogenen Variablen, bis nur noch $Y$ vorkommt.
+    \begin{align*}
+        Y &= Z \\
+        Y &= C + I + \bar{G} \\
+        Y &= [c_0 + c_1(Y - \bar{T})] + [b_0 + b_1Y - b_2\bar{i}] + \bar{G} \\
+        Y - c_1Y - b_1Y &= c_0 - c_1\bar{T} + b_0 - b_2\bar{i} + \bar{G} \\
+        Y(1 - c_1 - b_1) &= c_0 - c_1\bar{T} + b_0 - b_2\bar{i} + \bar{G} \\
+        Y &= \frac{1}{1 - c_1 - b_1} (c_0 - c_1\bar{T} + b_0 - b_2\bar{i} + \bar{G})
+    \end{align*}
+
+    Danach setzen wir dieses $Y$ in $C$, $I$ und $M$ ein, um diese endogenen Variablen aufzulösen. (Ein Ausmultiplizieren des Bruchs ist hier meist nicht mehr nötig).
+
+    \textbf{Konsum $C$:}
+    \begin{align*}
+        C &= c_0 + c_1(Y - \bar{T}) \\
+        C &= c_0 + c_1 \left( \frac{c_0 - c_1\bar{T} + b_0 - b_2\bar{i} + \bar{G}}{1 - c_1 - b_1} - \bar{T} \right)
+    \end{align*}
+
+    \textbf{Investitionen $I$:}
+    \begin{align*}
+        I &= b_0 + b_1Y - b_2\bar{i} \\
+        I &= b_0 + b_1 \left( \frac{c_0 - c_1\bar{T} + b_0 - b_2\bar{i} + \bar{G}}{1 - c_1 - b_1} \right) - b_2\bar{i}
+    \end{align*}
+
+    \textbf{Geldmenge $M$:}
+    \begin{align*}
+        M &= d_0 + d_1Y - d_2\bar{i} \\
+        M &= d_0 + d_1 \left( \frac{c_0 - c_1\bar{T} + b_0 - b_2\bar{i} + \bar{G}}{1 - c_1 - b_1} \right) - d_2\bar{i}
+    \end{align*}
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Ableiten, Differenzen und das Totale Differential}
+\begin{enumerate}[(a)]
+    \item \textbf{Ableitung:}
+    Leitet man $Y$ nach $\bar{G}$ ab, fallen alle additiven Terme im Klammerausdruck weg, da sie als Konstanten betrachtet werden:
+    \[ \frac{\partial Y}{\partial \bar{G}} = \frac{1}{1 - c_1} \]
+    
+    \item \textbf{Differential vs. Differenz:}
+    In linearen Modellen ist die Steigung (die Ableitung) überall konstant. Daher entspricht die infinitesimale Ableitung $\frac{\partial Y}{\partial \bar{G}}$ exakt der proportionalen Änderung für endliche, diskrete Schritte $\frac{\Delta Y}{\Delta \bar{G}}$.
+    
+    \item \textbf{Totales Differential:}
+    Das totale Differential formuliert sich aus den Summen der Einzeleffekte.
+    \begin{itemize}
+        \item Formel mit diskreten Änderungen ($\Delta$):
+        \[ \Delta Y = \frac{\partial Y}{\partial \bar{T}} \Delta \bar{T} + \frac{\partial Y}{\partial \bar{I}} \Delta \bar{I} + \frac{\partial Y}{\partial \bar{G}} \Delta \bar{G} \]
+        \item Einsetzen der konkreten partiellen Ableitungen:
+        \[ \Delta Y = \left(\frac{-c_1}{1 - c_1}\right) \Delta \bar{T} + \left(\frac{1}{1 - c_1}\right) \Delta \bar{I} + \left(\frac{1}{1 - c_1}\right) \Delta \bar{G} \]
+        \item Bedingung: Das Einkommen bleibt konstant ($\Delta Y = 0$) und die Investitionen ändern sich nicht ($\Delta \bar{I} = 0$).
+        \[ 0 = \frac{-c_1}{1 - c_1} \Delta \bar{T} + \frac{1}{1 - c_1} \Delta \bar{G} \]
+        Multiplikation mit $(1-c_1)$ liefert:
+        \[ 0 = -c_1 \Delta \bar{T} + \Delta \bar{G} \implies \Delta \bar{G} = c_1 \Delta \bar{T} \]
+        \item Nimm $c_1=0.5$ an. Dann ist der Faktor $k$ genau $0.5$ (denn $\Delta \bar{G} = 0.5 \cdot \Delta \bar{T}$).
+        \item Wenn der Staat die Steuern um $1.000.000$ EUR erhöht ($\Delta \bar{T} = 1.000.000$), müssen die Staatsausgaben um $\Delta \bar{G} = 0.5 \cdot 1.000.000 = 500.000$ EUR steigen, damit das Einkommen konstant bleibt.
+    \end{itemize}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Brüche und Geometrische Reihen}
+\begin{enumerate}[(a)]
+    \item \textbf{Brüche interpretieren:}
+    Steigt die Steuerneigung $t_1$, so wird der Ausdruck $(1-t_1)$ kleiner. Das führt dazu, dass das Produkt $c_1(1-t_1)$ ebenfalls kleiner wird. Zieht man einen kleineren Wert von 1 ab, wird der Nenner $1 - c_1(1-t_1)$ größer. Ein größerer Nenner führt dazu, dass der Wert des gesamten Bruchs (und damit der Multiplikator) \textbf{kleiner} wird.
+    
+    \item \textbf{Geometrische Reihe:}
+    
+    In einem klassischen $(Y, Z)$-Diagramm (Keynesianisches Kreuz) zeigt sich dieser Effekt als zickzack- oder treppenförmige Annäherung zwischen der Nachfragefunktion und der 45-Grad-Linie ($Y=Z$). Jeder Sprung nach oben (mehr Nachfrage) erzeugt einen Sprung nach rechts (mehr Produktion/Einkommen), wobei die Schritte aufgrund der marginalen Konsumquote $c_1 < 1$ immer kleiner werden, bis das neue Gleichgewicht erreicht ist.
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Kurven im Koordinatensystem}
+\begin{enumerate}[(a)]
+    \item \textbf{Bewegung vs. Verschiebung:}
+    Da der Zinssatz $i$ auf der vertikalen Achse aufgetragen wird, führt eine Änderung von $i$ zu einer \textbf{Bewegung entlang der Kurve}. Die autonome Nachfrage $\bar{A}$ steht nicht auf den Achsen; ändert sich $\bar{A}$, kommt es zu einer \textbf{Verschiebung der gesamten Kurve} (nach rechts oder links).
+    
+    \item \textbf{Horizontale und vertikale Linien:}
+    \begin{itemize}
+        \item Ein festes Zinsziel der Zentralbank ($i = \bar{i}$) im $(Y, i)$-Diagramm entspricht einer \textbf{horizontalen Linie} auf der Höhe von $\bar{i}$.
+        \item Ein fixes Geldangebot ($M = \bar{M}$) im $(M, i)$-Diagramm entspricht einer \textbf{vertikalen Linie} an der Stelle $\bar{M}$ auf der horizontalen Achse.
+    \end{itemize}
+\end{enumerate}
+
+\subsection*{Aufgabe 5: Potenzrechenregeln (Solow-Modell Vorbereitung)}
+\begin{enumerate}[(a)]
+    \item \textbf{Pro-Kopf-Größen:}
+    Teilen der Produktionsfunktion $Y = K^\alpha N^{1-\alpha}$ durch $N$:
+    \[ y = \frac{Y}{N} = \frac{K^\alpha N^{1-\alpha}}{N^1} = K^\alpha N^{1-\alpha-1} = K^\alpha N^{-\alpha} = \frac{K^\alpha}{N^\alpha} = \left(\frac{K}{N}\right)^\alpha \]
+    Da $k = \frac{K}{N}$, folgt daraus $y = k^\alpha$.
+    
+    \item \textbf{Ableitungen von Potenzen:}
+Starte mit $Y = K^\alpha N^{1-\alpha}$ und betrachte $N^{1-\alpha}$ als Konstante.
+    Die partielle Ableitung von $Y$ nach $K$ lautet:
+    	\[ \frac{\partial Y}{\partial K} = \alpha \underbrace{K^{\alpha-1}}_{^{(1)}} N^{1-\alpha} =  \alpha \frac{N^{1-\alpha}}{K^{1-\alpha}} = \alpha \left(\frac{N}{K}\right)^{1-\alpha}\]
+	\[^{(1)} \; K^{\alpha-1} = K^{-(1-\alpha)} = \frac{1}{K^{1-\alpha}}\]
+    Da $0 < \alpha < 1$ ist, ist der Exponent von $K$ positiv ($1 - \alpha > 0$) (also eine Wurzel funktion). Wenn $K$ (im Nenner) größer wird, wird der Bruch insgesamt kleiner. Dies spiegelt das ökonomische Prinzip des abnehmenden Grenzprodukts des Kapitals wider.
+\end{enumerate}
+
+\subsection*{Aufgabe 6: Das Konzept des Steady State}
+\begin{enumerate}[(a)]
+    \item \textbf{Gleichung für $\Delta K = 0$ im Steady State:}
+    Setze $I = sY$ und $Y = K^\alpha$ in die Akkumulationsgleichung ein:
+    \[ \Delta K = sK^\alpha - \delta K \]
+    Im Steady State gilt $\Delta K = 0$, also:
+    \[ 0 = sK^\alpha - \delta K \]
+    
+    \item \textbf{Auflösen nach $K$:}
+    \begin{align*}
+        \delta K &= sK^\alpha \\
+        \frac{K}{K^\alpha} &= \frac{s}{\delta} \\
+        K^{1-\alpha} &= \frac{s}{\delta} \\
+        K &= \left(\frac{s}{\delta}\right)^{\frac{1}{1-\alpha}}
+    \end{align*}
+\end{enumerate}
+
+\end{document}

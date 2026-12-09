@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IS- und LM-Kurve</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>IS- und LM-Kurve</h1><span class="lektion">L04 · Blanchard Kap. 5 · Übung 4</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Die IS-Kurve algebraisch</h2>
+  <p class="frage">Jetzt hängen die Investitionen vom Einkommen und vom Zins ab.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(I = b_0 + b_1 Y - b_2\, i\)<span class="warum">Mehr Absatz → mehr Investitionen (\(b_1\)). Höherer Zins → teurere Kredite → weniger Investitionen (\(b_2\)).</span></li>
+        <li data-s="1">\(Y = c_0 + c_1(Y - \bar T) + b_0 + b_1 Y - b_2 i + \bar G\)<span class="warum">\(Y = Z\) und alle Verhaltensgleichungen einsetzen.</span></li>
+        <li data-s="2">\(Y(1 - c_1 - b_1) = c_0 - c_1\bar T + b_0 + \bar G - b_2 i\)<span class="warum">Alle \(Y\) nach links, herausheben.</span></li>
+        <li data-s="3">\(\text{IS:}\quad Y(i) = \dfrac{c_0 - c_1\bar T + b_0 + \bar G - b_2\, i}{1 - c_1 - b_1}\)<span class="warum">Alle Kombinationen von \(Y\) und \(i\), bei denen der Gütermarkt im Gleichgewicht ist.</span></li>
+        <li data-s="4">\(\dfrac{\partial Y}{\partial i} = \dfrac{-b_2}{1 - c_1 - b_1} < 0\)<span class="warum">Annahme \(c_1 + b_1 < 1\): Die IS-Kurve fällt.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS","s":3}]}'></div>
+      <p>In der \((Y, i)\)-Ebene: \(Y\) waagrecht, \(i\) senkrecht. Alles außer \(Y\) und \(i\) verschiebt die Kurve.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Die IS-Kurve grafisch herleiten</h2>
+  <p class="frage">Der Zins sinkt von \(i_0\) auf \(i_1\). Was passiert am Gütermarkt?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik (oben Gütermarkt, unten (Y, i)-Ebene)">
+      <div class="graph" data-spec='{"x":"Y","y":"Z","elemente":[
+        {"typ":"linie","p":[[0,0],[10,10]],"farbe":"leise","label":"Y = Z"},
+        {"typ":"funktion","f":"2+0.5*x","von":0,"bis":10,"farbe":"z","label":"ZZ(i₀)"},
+        {"typ":"punkt","p":[4,4],"farbe":"z","label":"A","lot":true,"xl":"Y₀","s":1},
+        {"typ":"funktion","f":"3+0.5*x","von":0,"bis":10,"farbe":"is","label":"ZZ(i₁)","s":2},
+        {"typ":"punkt","p":[6,6],"farbe":"is","label":"B","lot":true,"xl":"Y₁","s":3}]}'></div>
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"punkt","p":[4,6],"farbe":"z","label":"A","lot":true,"xl":"Y₀","yl":"i₀","s":4},
+        {"typ":"punkt","p":[6,3],"farbe":"is","label":"B","lot":true,"xl":"Y₁","yl":"i₁","s":4},
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS","s":5}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Wirkungskette">
+      <ol class="herleitung">
+        <li data-s="1">Bei \(i_0\): Gleichgewicht A mit \(Y_0\).</li>
+        <li data-s="2">\(i \downarrow \Rightarrow I \uparrow \Rightarrow ZZ\) nach oben<span class="warum">Um \(b_2\,\Delta i\) – nur der Achsenabschnitt ändert sich.</span></li>
+        <li data-s="3">Multiplikator: \(Y\) steigt auf \(Y_1\)<span class="warum">\(\Delta Y = \frac{b_2}{1 - c_1 - b_1}\,|\Delta i|\).</span></li>
+        <li data-s="4">\((Y_0, i_0)\) und \((Y_1, i_1)\) nach unten übertragen.</li>
+        <li data-s="5">Verbinden: fallende IS-Kurve.</li>
+      </ol>
+      <p data-s="5">Eine Änderung von \(\bar G\) verschiebt \(ZZ\) auch, aber bei gleichem \(i\): Das verschiebt die IS-Kurve, statt sie herzuleiten.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Abseits der IS-Kurve</h2>
+  <p class="frage">Gilt links unterhalb der IS-Kurve \(Y > Z\) oder \(Y < Z\)?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"punkt","p":[4,6],"farbe":"is","label":"A (auf IS)","lot":true,"xl":"Y₀","yl":"i₀"},
+        {"typ":"punkt","p":[4,3],"farbe":"z","label":"C: Z > Y","lot":true,"yl":"i₁","s":1},
+        {"typ":"punkt","p":[6.5,6],"farbe":"lm","label":"D: Z < Y","s":2}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Begründung">
+      <ol class="herleitung">
+        <li data-s="1">C: gleiches \(Y_0\), aber \(i_1 < i_0\)<span class="warum">Niedriger Zins → mehr Investitionen → \(Z > Y_0\). Nachfrageüberhang.</span></li>
+        <li data-s="2">D: gleiches \(i_0\), aber \(Y > Y_0\)<span class="warum">Für \(Y = Z\) wäre bei \(i_0\) nur \(Y_0\) möglich. Da \(c_1 + b_1 < 1\), steigt \(Z\) schwächer als \(Y\): \(Z < Y\).</span></li>
+      </ol>
+      <p data-s="2">Links/unterhalb: \(Z > Y\). Rechts/oberhalb: \(Z < Y\).</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Die LM-Kurve bei Zinssteuerung</h2>
+  <p class="frage">Das Einkommen steigt von \(Y_0\) auf \(Y_1\). Was passiert am Geldmarkt?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik (oben Geldmarkt, unten (Y, i)-Ebene)">
+      <div class="graph" data-spec='{"x":"M","y":"i","elemente":[
+        {"typ":"funktion","f":"8-0.8*x","von":0,"bis":10,"farbe":"lm","label":"Md(Y₀)"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"akzent","label":"ī","labelbei":[9.2,4]},
+        {"typ":"punkt","p":[5,4],"farbe":"lm","label":"A","lot":true,"xl":"M₀","s":1},
+        {"typ":"funktion","f":"9.6-0.8*x","von":0,"bis":10,"farbe":"is","label":"Md(Y₁)","s":2},
+        {"typ":"punkt","p":[7,4],"farbe":"is","label":"B","lot":true,"xl":"M₁","s":3}]}'></div>
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"punkt","p":[4,4],"farbe":"lm","label":"A","lot":true,"xl":"Y₀","yl":"ī","s":4},
+        {"typ":"punkt","p":[7,4],"farbe":"is","label":"B","lot":true,"xl":"Y₁","s":4},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM","labelbei":[9.2,4],"s":5}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln">
+      <ol class="herleitung">
+        <li>\(\dfrac{M}{P} = Y\,L(i)\), \(i = \bar i\)</li>
+        <li data-s="2">\(Y \uparrow \Rightarrow M^d\) nach rechts<span class="warum">Mehr Transaktionen.</span></li>
+        <li data-s="3">Zentralbank erhöht \(M\) auf \(M_1\)<span class="warum">Sie bedient die Nachfrage, damit \(i = \bar i\) bleibt.</span></li>
+        <li data-s="5">\(\text{LM:}\; i = \bar i\)<span class="warum">Für jedes \(Y\) derselbe Zins: waagrecht. Die Geldmenge ist endogen.</span></li>
+      </ol>
+      <p data-s="5">Eine Änderung von \(i\) verschiebt hier nicht \(M^d\), sondern die LM-Kurve selbst.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

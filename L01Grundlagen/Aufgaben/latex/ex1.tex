@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{german}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{soul}
+
+
+\usepackage{url}
+\usepackage{booktabs}
+
+\usepackage{fullpage}
+
+%\usepackage{apacite}
+%\usepackage[hidelinks]{hyperref}
+%\usepackage{hyperref}
+%\hypersetup{colorlinks=true}
+
+%\usepackage[english]{babel}
+\usepackage[applemac]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+%\setlength{\parindent}{15pt}
+
+%\usepackage{tikz-qtree}
+
+%\usepackage{setspace}
+\usepackage{caption}
+%\newcommand\fnote[1]{\captionsetup{font=small}\caption*{#1}}%for  notes under figures
+%\usepackage{fmtcount}
+
+% \thesection{\Roman{section}}
+
+\usepackage{threeparttable}%for  notes under tables
+
+\usepackage{appendix}
+
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Aufgabenblatt 1\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+Mathias Cammerlander\\
+mathias.cammerlander@uibk.ac.at
+
+\section{Makro\"okonomische Grundbegriffe}
+Inhalte zum Stoff sind im Kapitel \textit{Macroeconomics - Blanchard - 7th edition} bzw. explizit als Zusatzmaterial dem Aufgabenblatt beigef\"ugt.\\
+Speziell f\"ur dieses Aufgabenblatt ist das pdf \textit{1 - Intro - chapter 1-2.pdf} zu lesen. Besonders Kapitel 2 - \textit{Eine Reise durch das Buch} bzw. \textit{A Tour of the Book} - relevante Ausz\"uge dieses Buches sind auf OLAT zu finden.\\
+Eine kompakte Version davon ist in den Slides (Thema 1), sowie in den Vidoes (Hilfestellung zu Exercise 1) zu finden.
+
+\subsection{Beispiel}
+(1 - Intro - chapter 1-2.pdf - Page 22.-23.)\\
+Berechnung des BIP in einer Modellvolkswirtschaft: In einer Volkswirtschaft gibt es in einem Jahr die folgenden wirtschaftlichen Aktivit\"aten:
+
+Ein S\"agewerk zahlt seinen Arbeitern EUR 400.000.- f\"ur die Bearbeitung von Holz. Das bearbeitete Holz wird dann um EUR 600.000.- an einen M\"obelproduzenten verkauft.
+Der M\"obelproduzent zahlt seinen Arbeitern EUR 500.000.- f\"ur die Erzeugung diverser Holzm\"obel. Diese M\"obel werden um EUR 2.000.000.- direkt an die Endverbraucher verkauft.
+
+\begin{enumerate}[(a)]
+\item Wie hoch ist das BIP in diesem Land, wenn man den Wert der produzierten Endprodukte errechnet (Entstehungsrechnung - 1)?
+\item Wie hoch ist die Wertsch\"opfung auf jeder Stufe des Produktionsprozesses? Wie hoch ist das BIP in diesem Land, wenn man die Summe der Wertsch\"opfungen bildet (Entstehungsrechnung - 2)?
+\item Wie hoch sind die gesamten L\"ohne und die gesamten Gewinne in dieser Volkswirtschaft? Wie hoch ist das BIP, wenn man die Summe dieser Einkommen bildet (Verteilungsrechnung)?
+\item Wie hoch ist die Nachfrage in dieser Volkswirtschaft? (Verwendungsrechnung)
+\end{enumerate}
+
+
+\newpage
+\subsection{Beispiel}
+(1 - Intro - chapter 1-2.pdf - Page 22.-23.)\\
+Berechnung des BIP in einer Modellvolkswirtschaft: Der Inselstaat Marinara umfasst Haushalte, einen Tomatenproduzenten, eine Pizzab\"ackerei sowie
+eine Regierung. Der Tomatenproduzent verkauft Tomaten an die Regierung (im Wert von
+$100$ Euro), an die Haushalte ($200$ Euro) und an die Pizzab\"ackerei ($300$ Euro). Er zahlt seinen
+Angestellten Geh\"alter in H\"ohe von $500$ Euro. Die Pizzab\"ackerei kauft Tomaten f\"ur $300$ Euro,
+zahlt ihren Angestellten $300$ Euro und verkauft Pizzen f\"ur $1050$ Euro an die Haushalte, wovon
+$50$ Euro als Steuer an den Staat flie\ss en.
+
+\begin{enumerate}[(a)]
+\item Stellen Sie die Produktionskonten der beiden Unternehmen dar.
+\item Berechnen Sie das BIP \"uber die Entstehungsseite (1 oder 2).
+\item Berechnen Sie das BIP \"uber die Verteilungsseite. Weisen Sie auch das Volkseinkommen
+aus.
+\item Benennen Sie die beiden Komponenten der Nachfrage und berechnen Sie das BIP \"uber
+die Verwendungsseite.
+\end{enumerate}
+
+
+\subsection{Beispiel}
+(1 - Intro - chapter 1-2.pdf - Page 24.-26.)\\
+Angenommen eine Volkswirtschaft produziert in den Jahren 2010 und 2011 die zwei G\"uter Computer und Jeans zu den in der Tabelle gegebenen Preisen P und in den angegebenen Mengen Q.
+
+\begin{table}[htbp]
+  \centering
+    \begin{tabular}{lrrrr}
+    \toprule
+          & \multicolumn{2}{c}{Jahr 2010} & \multicolumn{2}{c}{Jahr 2011} \\
+    \midrule
+          & P     & Q     & P     & Q \\
+    Computer & 1000  & 120   & 800   & 160 \\
+    Jeans & 70    & 5000  & 100   & 4000 \\
+    \bottomrule
+    \end{tabular}%
+  \label{tab:addlabel}%
+\end{table}
+\begin{enumerate}[(a)]
+\item Berechnen Sie mit Hilfe des BIP-Deflators die Inflationsrate. Verwenden Sie das Jahr 2010 als Basisjahr.
+\item Berechnen Sie mit Hilfe des Verbraucherpreisindex die Inflationsrate (Basisjahr 2010). Der Verbraucherpreisindex wird berechnet, indem man den Preis des Warenkorbes in der aktuellen Periode durch den Preis des Warenkorbes im Basisjahr dividiert.
+\item Warum unterscheiden sich die Inflationsraten?
+\end{enumerate}
+
+\newpage
+\subsection{Beispiel}
+Fur dieses Beispiel ben\"otigen Sie das Diskussionspapier der Deutschen Bundesbank \textit{Berechnung trendbereinigter Indikatoren fur Deutschland mit Hilfe von Filterverfahren}, verfasst von Stefan Stamfort (2005) und enthalten in \textit{Bsp1.3\_Stamfort2005.pdf}.
+Lesen Sie Abschnitt 2, Abschnitt 3.1, den Punkt \textit{Hodrick-Prescott-Filter} in Abschnitt 3.3, sowie Abschnitt 4.1. Beantworten Sie danach folgende Fragen:
+
+\begin{enumerate}
+	\item Erl\"autern Sie die drei Arten von Konjunkturzyklen, die sich nach Joseph Schumpeter unterscheiden lassen. Erl\"autern Sie Schaubild 1.
+	\item Wie lautet die \textit{technische Definition} einer Rezession? Wie definiert das NBER eine Rezession?
+	\item Wie definiert der Sachverst\"andigenrat Konjunkturschwankungen? Wie k\"onnen die konjukturellen Wendepunkte bestimmt werden?
+	\item Erl\"autern Sie die Grundidee der Zeitreihenanalyse, wie sie auf \"okonomische Zeitreihen angewandt wird. (Achtung! lassen Sie sich nicht von Technischen Details demotivieren! Es geht hier nur um die grobe Idee.)
+	\item Was ist die Idee hinter dem Hodrick-Prescott-Filter? Erkl\"aren Sie Formel (10). Was steuert der Parameter $\lambda$? (Achtung! lassen Sie sich nicht von Technischen Details demotivieren! Es geht hier nur um die grobe Idee. Welcher Teil der Formel hat welche Bedeutung. Grobe Erkl\"arungen reichen aus. Sie m\"ussen nicht das Optimierungsproblem im Detail verstehen bzw. L\"osen k\"onnen! Versuchen Sie zu erkennen was die einzelnen Teile machen. Was ist in der echten Welt von $y_t=g_t+c_t$ beobachtbar, was \textit{rate ich} um einen m\"oglichst kleinen Wert zu bekommen? Was z.B. passiert wenn $g_{t-1}$, $g_t$, $g_{t+1}$ nah oder weit au\ss einander liegen? Was wenn auf einer Linie? Wie h\"angt es mit dem mit $(.)^2$ zusammen und was machen hohe bzw. niedrige Werte von $\lambda$ damit? Spielen Sie ein wenig rum. Es muss nicht jede Anmerkung hier beantwortet werden.)
+\end{enumerate}
+
+\newpage
+\section{Bonus Beispiele}
+
+Diese Beispiele z\"ahlen nicht zu den Kreuzerln! Laden Sie die L\"osung dieser Beispiele hoch um Bonuskreuzerl zu bekommen.
+
+Die verwendung von Excel, google sheets oder Open Source Varianten ist vorgesehen. Falls sie die Aufgaben mit Programmiersprachen wie R, Matlab, Python, Julia, usw. absolvieren wollen ist dies nat\"urlich auch m\"oglich. \\
+Die folgenden Beispiele sollen die Existenz von FRED und der statistische Datenbank der OECD aufzeigen. Diese dienen als verl\"assliche Quelle f\"ur (makro)o\"konomische Daten der USA, sowie im internationalen Umfeld. HINWEIS! Die neue, und hoffentlich nicht so un\"ubersichtliche, Webpage der statistischen Datenbank der OECD ist \url{https://data-explorer.oecd.org/}. Diese beinhaltet jedoch noch nicht die ben\"otigten Daten.
+
+\subsection{Empirisches Beispiel}
+Gehen Sie auf die Homepage der Federal Reserve Economic Data (FRED) Datenbank der St. Louis Federal Reserve (\url{https://fred.stlouisfed.org}). Laden Sie folgende Zeitreihen von der Homepage. Verwenden Sie die Suchfunktion der Homepage und geben Sie entweder Schlagw\"orter oder den Daten-Code ein.
+
+\begin{itemize}
+\item Nominales Bruttoinlandsprodukt (Gross Domestic Product for Austria; Daten-Code: CPMNACSCAB1GQAT)
+\item BIP-Deflator (GDP Implicit Price Deflator in Austria, Daten-Code: AUTGDPDEFQISMEI))
+\item Verbraucherpreisindex (Consumer Price Index: All Items for Austria, Daten-Code: AUTCPIALLQINMEI)
+\end{itemize}
+
+Gehen Sie vom nominalen BIP aus.
+\begin{enumerate}[(a)]
+%\item auf Basis des VPI und
+\item Berechnen Sie mit Hilfe des BIP-Deflators sowie dem Verbraucherpreisindex das reale BIP (vom ersten Quartal $1996$ bis zum zweiten Quartal $2023$).
+\item Veranschaulichen Sie die Zeitreihen des realen und nominalen BIP mittels eines Diagramms (x-Achse mit Zeitwerten).
+\item Erkl\"aren Sie den Unterschied zwischen realem und nominellem BIP und interpretieren Sie die Grafik im Bezug auf nominell vs. reales BIP, sowie auf die Unterschiede der beiden realen BIPs. Was schlie\ss en sie darau\ss?  Was ist die Bedeutung des Schnittpunktes zwischen realem und nominellem BIP?
+\item Wiederholen Sie den vorigen Punkt, indem Sie den ersten Eintrag der BIP-Deflatorzeitreihe auf $100$ normieren. Dividieren Sie dazu \textbf{alle} Eintr\"age der Zeitreihe durch den ersten Wert dieser Zeitzeihe und mal $100$. 
+\end{enumerate}
+
+\newpage
+\subsection{Empirisches Beispiel}
+\st{Besuchen Sie die statistische Datenbank der OECD (https://stats.oecd.org/) und \"offnen
+Sie die Tabelle \textit{Historical GDP - expenditure approach}. Laden Sie die Zeitreihe fur \"Osterreich f\"ur die Quartale 1/1960 bis Q2/2023 herunter.}
+\begin{enumerate}
+	\item \st{\textit{National Accounts > Quarterly National Accounts > Quaterly National Accounts},}
+	\item \st{\textit{Customise > Selection > Country > Austria \& Germany}, }
+	\item \st{\textit{Customise > Selection > B1\_GE - Gross domestic product - expenditure approach},}
+	\item \st{\textit{Customise > Selection > Measure >  VPVOBARSA - US dollars, volume estimates, fixed PPPs, OECD reference year, annual levels, seasonally adjusted}}
+	\item \st{\textit{Customise > Selection > Period \& frequency}}
+	\item \st{\textit{Export > CSV}, wichtig hier ist die Spalte\textit{Value} und \textit{Time}, Erstellen Sie ein neues excel file mit diesen Spalten.}
+\end{enumerate}
+Die OECD Seite hat ein Update bekommen. Die Angabe passt dadurch nicht mehr zum OECD Data-Explorer.
+\textbf{Ihr findet die Daten zum BIP in OLAT, Angaben, Exercise 1.}
+\\
+\textbf{Sie m\"ussen also nicht diese von der OECD Seite runterladen!}
+
+Nach dieser Selektion soll nur eine Zeitreihe je Land vorhanden sein. \textit{Notiz: expenditure appraoch bedeutet, die Messung des BIPs erfolgt durch $C + I + G + NX$}
+
+Berechnen Sie aus den Daten die viertelj\"ahrlichen Wachstumsraten $g_t := \frac{X_t-X_{t-1}}{X_{t-1}}$ des \textbf{realen} BIP in Prozent
+und beantworten Sie danach folgende Fragen. Verwenden Sie dabei die Standarddefinition
+einer Rezession: Eine Rezession liegt vor, wenn das reale BIP-Wachstum in mindestens zwei
+aufeinander folgenden Quartalen negativ ist. 
+\\ \textit{Hinweis: mit dem Befehl =IF(AND($\mathbf{X_{t-1}}<0$, $\mathbf{X_t}<0$), TRUE, FALSE) kann in Excel rausgefunden werden ob eine Rezession stattgefunden hat und mit =FILTER(\textbf{Daten} ,TRUE=\textbf{Recession}) die gew\"unschten Daten $(t, X_t, g_t)$ w\"ahrend einer Rezession ausw\"ahlen. $\mathbf{X_t}$, $\mathbf{X_{t-1}}$, \textbf{Daten} und \textbf{Recession} sind hier mit den entsprechenden Zeilen in Excel auszutauschen.}
+
+\begin{enumerate}[(a)]
+	\item Wann kam es in \"Osterreich zu einer Rezession? Stellen Sie in einer Tabelle dar, wie lange jede dieser Rezessionen gedauert hat und wie hoch der maximale viertelj\"ahrliche Produktionseinbruch war. Versuchen Sie auch, die jeweiligen Ausl\"oser zu recherchieren. (Hinweis: Die Ursache der Rezessionen der 1980er Jahre ist in den USA zu finden.)
+	\item Berechnen Sie die durchschnittliche viertelj\"ahrliche BIP-Wachstumsrate, sowie deren Standardabweichung, vor der Great Moderation (Q1-1960 bis Q2-1984), vor der Gro\ss en Rezession (Q3-1983 bis Q4-2007) und danach (Q1-2010 bis Q4-2019). Was beobachten Sie? (\textit{Tipp: Stellen Sie die Entwicklung des Wachstumsrate des realen BIP grafisch dar um ein Gef\"uhl f\"ur die Berechneten Kennzahlen zu bekommen.})
+	\item Stellen Sie die Entwicklung des realen BIP (das Level $X_t$, also nicht die Wachstumsrate $g_t$) seit Q1-2005 grafisch dar. Wie lange dauerte es, bis die Produktion nach der Finanzkrise das Vorkrisenniveau wieder erreicht hat? Wie lange dauerte dies bei der Covid-Krise?
+	\item F\"uge zu \"osterreichs BIP Daten jene aus Deutschland hinzu und vergleiche diese mit \"Osterreich. Normiere dazu das BIP Deutschlands und \"Osterreichs auf $1$ und plotte beide. Was ist zu beobachten?
+\end{enumerate}
+
+%\bibliographystyle{elsarticle-harv}
+%    \bibliography{citations}
+\end{document}

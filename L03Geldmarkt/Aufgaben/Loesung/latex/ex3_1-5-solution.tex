@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel} 
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{float}
+
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{eurosym}
+\usepackage{xcolor}
+\usepackage{tikz} 
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Musterl\"osungen: Aufgabenblatt 3\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+
+\section*{1. Geldmarkt}
+
+\subsection*{1.1 Beispiel: Erh\"ohung des Nominaleinkommens}
+
+\begin{enumerate}[(a)]
+\item \textbf{Abh\"angigkeit vom Nominaleinkommen:} 
+Die Geldnachfrage ($M^d$) h\"angt positiv und proportional vom Nominaleinkommen ($PY$) ab, da Geld prim\"ar f\"ur Transaktionen gehalten wird (Transaktionsmotiv). Wenn $PY$ steigt, erh\"oht sich das Volumen der K\"aufe. Die Wirtschaftssubjekte ben\"otigen folglich mehr liquide Mittel, was die $M^d$-Kurve nach rechts oben verschiebt.
+
+\item \textbf{Zinssteuerung:}
+Die EZB gibt den Leitzins $\bar{i}$ vor. Die Geldangebotskurve ($M^s$) ist auf dem reinen Geldmarkt \textbf{vertikal}, da zu jedem exakten Zeitpunkt eine bestimmte Geldmenge im System ist und wir diese nicht genauer modellieren. Wir tun dies verbal indem wir sagen, "die Zentralbank stelle die Liquidität bereit die der Markt benötigt". Steigt $PY$, verschiebt sich $M^d_0$ nach $M^d_1$. Der Punkt in A ist somitnichtmehr stabil. Damit der Zins nicht steigt, muss die Zentralbank sofort zusätzliche Liquidität bereitstellen. Grafisch „springt“ die vertikale $M^s$-Kurve von $M^s_0$ nach $M^s_1$. Das neue Gleichgewicht (B) liegt exakt auf Höhe des alten Zinssatzes. Die Zentralbank agiert hier als kompletter Mengenanpasser.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+    \draw[->, thick] (0,0) -- (6,0) node[right] {$M$};
+    \draw[->, thick] (0,0) -- (0,4) node[above] {$i$};
+    
+    % Md Kurven
+    \draw[thick, red] (0.5,3.5) -- (3.5,0.5) node[right] {$M^d_0$};
+    \draw[thick, red, dashed] (2,3.5) -- (5,0.5) node[right] {$M^d_1(PY_1 > PY_0)$};
+    
+    % Ms Kurven (Vertikal, aber springend)
+    \draw[thick, blue] (2,0) -- (2,3.5) node[above] {$M^s_0$};
+    \draw[thick, blue, dashed] (3.5,0) -- (3.5,3.5) node[above] {$M^s_1$};
+    
+    % Zielzins-Hilfslinie
+    \draw[dashed, gray] (0,2) node[left] {$\bar{i}$} -- (3.5,2);
+    
+    % Punkte & Pfeil
+    \filldraw[black] (2,2) circle (1.5pt) node[below left] {$A$};
+    \filldraw[black] (3.5,2) circle (1.5pt) node[below right] {$B$};
+    \draw[->, gray, thick] (2.2,1.5) -- (3.3,1.5) node[midway, below] {$M^s$ springt};
+\end{tikzpicture}
+\caption{Zinssteuerung: Die vertikale $M^s$-Kurve springt nach rechts, um $\bar{i}$ zu halten.}
+\end{figure}
+
+\textbf{Link zu Aufgabe 1.5 - Auktion/Instrument:} Dieses verhalten der Zentralbank ist mit einem  \textbf{Mengentender}. Der Zinssatz ist fixiert, die nachgefragte Menge wird dem Markt vollständig zugeteilt.
+   
+\item \textbf{Geldmengensteuerung:}
+Das Geldangebot ($M^s$) ist starr fixiert (vertikale Kurve). Steigt das Nominaleinkommen $PY$, verschiebt sich die Geldnachfrage von $M^d_0$ auf $M^d_1$. Beim alten Zins $i_0$ springt die Nachfragemenge nach rechts auf Punkt $A'$. Es entsteht eine Überschussnachfrage nach Geld (die Nachfrage ist größer als das fixierte Angebot). Da die Haushalte mehr liquide Mittel für ihre Transaktionen brauchen, aber kein neues Geld geschaffen wird, beginnen sie, ihre Wertpapiere (Bonds) zu verkaufen. Das Überangebot an Wertpapieren drückt deren Kurse. Ein sinkender Wertpapierkurs bedeutet mathematisch eine steigende Rendite, der Zinssatz $i$ steigen. Der nun steigende Zins macht die Geldhaltung zunehmend teurer (steigende Opportunitätskosten). Die Haushalte reduzieren ihre überschüssige Geldnachfrage wieder. Grafisch wandern wir \textbf{entlang der neuen Kurve $M^d_1$} schrittweise von $A'$ nach oben links, bis in Punkt $B$ die nachgefragte Menge exakt wieder dem starren Angebot entspricht. Der Zins hat sich auf $i_1$ erhöht.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+    \draw[->, thick] (0,0) -- (6,0) node[right] {$M$};
+    \draw[->, thick] (0,0) -- (0,4) node[above] {$i$};
+    
+    % Fixe Ms Kurve
+    \draw[thick, blue] (2.5,0) -- (2.5,3.8) node[above] {$M^s$};
+    
+    % Md Kurven
+    \draw[thick, red] (0.5,3) -- (4.5,0.5) node[right] {$M^d_0$};
+    \draw[thick, red, dashed] (1.5,4) -- (5.5,1) node[right] {$M^d_1$};
+    
+    % Punkte
+    \filldraw[black] (2.5,1.75) circle (1.5pt) node[below left] {$A$};
+    \filldraw[black] (4.5,1.75) circle (1.5pt) node[right] {$A'$};
+    \filldraw[black] (2.5,3.25) circle (1.5pt) node[left] {$B$};
+    
+    % Hilfslinien
+    \draw[dashed, gray] (0,1.75) node[left] {$i_0$} -- (4.5,1.75);
+    \draw[dashed, gray] (0,3.25) node[left] {$i_1$} -- (2.5,3.25);
+    
+    % Pfeile für die Schritte
+    \draw[->, orange, thick] (2.7,1.75) -- (4.3,1.75) node[midway, below] {1. PY $\uparrow$};
+    \draw[->, orange, thick] (4.4,1.85) -- (2.6,3.15) node[midway, right] {2. Anpassung entlang $M^d_1$};
+\end{tikzpicture}
+\caption{Geldmengensteuerung: Sprung ins Ungleichgewicht ($A'$) und Anpassung entlang $M^d_1$.}
+\end{figure}
+\end{enumerate}
+
+\textbf{Link zu Aufgabe 1.5 - Auktion/Instrument:} Die Zentralbank nutzt einen \textbf{Zinstender}. Die Geldmenge ist von der Zentralbank strikt fixiert, die Banken müssen um die Zuteilung dieser festen Menge bieten, wodurch sich der Zins am Markt frei bildet. Dieses Mittel ist seit Juli 2007 nicht mehr im Einsatz der EZB und wurde durch einen \textbf{Mengentender} ersetzt.
+
+\subsection*{1.2 Beispiel: Berechnung der Geld- und Bondnachfrage}
+Gegeben: Verm\"ogen $W = 1000$, Nominaleinkommen $PY = 500$, $M^d = PY(0,3 - i)$.
+
+\begin{enumerate}[(a)]
+\item \textbf{Zinssatz von 10\% ($i = 0,10$):}
+$M^d = 500 \cdot (0,3 - 0,10) = 100$. $B^d = W - M^d = 1000 - 100 = 900$.
+
+\item \textbf{Zinssenkung auf 5\% ($i = 0,05$):}
+$M^d = 500 \cdot (0,3 - 0,05) = 125$. $B^d = 1000 - 125 = 875$.
+Da die Opportunit\"atskosten der Geldhaltung sinken, wird mehr Liquidit\"at gehalten. Die Zentralbank muss, um diese Zinsen zu realisieren, die Geldmenge $M^s$ entsprechend vertikal setzen.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+    \draw[->, thick] (0,0) -- (6,0) node[right] {$M$};
+    \draw[->, thick] (0,0) -- (0,4) node[above] {$i$};
+    
+    % Md Kurve
+    \draw[thick, red] (0.5,3.5) -- (5,0.5) node[right] {$M^d$};
+    
+    % Vertikale Ms Kurven
+    \draw[thick, blue] (2,0) node[below] {$100$} -- (2,3.5) node[above] {$M^s_0$};
+    \draw[thick, blue, dashed] (3.5,0) node[below] {$125$} -- (3.5,3.5) node[above] {$M^s_1$};
+    
+    % Zinslinien
+    \draw[dashed, gray] (0,2.5) node[left] {$10\%$} -- (2,2.5);
+    \draw[dashed, gray] (0,1.5) node[left] {$5\%$} -- (3.5,1.5);
+    
+    \filldraw[black] (2,2.5) circle (1.5pt);
+    \filldraw[black] (3.5,1.5) circle (1.5pt);
+\end{tikzpicture}
+\caption{Zinsabh\"angigkeit der Geldnachfrage mit vertikalen $M^s$-Kurven}
+\end{figure}
+
+\item \textbf{Verm\"ogensanstieg auf 2000 GE (bei $i=0,10$):}
+$M^d$ bleibt 100, da die Geldnachfrage im Basismodell unabh\"angig von $W$ ist. $B^d = 2000 - 100 = 1900$. Der zus\"atzliche Reichtum flie\ss{}t vollst\"andig in zinstragende Bonds.
+\end{enumerate}
+
+
+\subsection*{1.3 Beispiel: Gleichgewicht am Geldmarkt}
+
+\begin{enumerate}[(a)]
+	\item \textbf{Gleichgewicht bei Zinssteuerung:}
+	Senkung von $i$: Die Zentralbank verwendet z.B. einen Mengentender mit einem niedrigeren Zinssatz $\bar{i}_1$. Die Zentralbank setzt dadurch für uns vereinfacht den neuen, exogenen Zielzins $\bar{i}_1$ den sie wünscht durch (ohne auf den Interestrate Passthrough einzugehen). Danach springt die vertikale $M^s$-Kurve durch den verringerten Zins und der dadurch nachgefragten Geldmenge nach rechts. Wir bilden das im Modell durch einen exogenen Zins ab. Dadurch stellt sich die Geldmenge $M$ endogen in Abh\"angigkeit von Zins und Einkommen ein. Die Funktion dafür lautet: \textbf{$M = M(\bar{i}, Y)$} und weiters für das ISLM Modell (nächste Einheit) umgeformt $\bar{i}=i$ dar.
+	
+	\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.1]
+	    \draw[->, thick] (0,0) -- (6,0) node[right] {$M$};
+	    \draw[->, thick] (0,0) -- (0,3.5) node[above] {$i$};
+	    
+	    \draw[thick, red] (1,3) -- (4,0.5) node[right] {$M^d$};
+	    
+	    % Vertikale Ms Kurven
+	    \draw[thick, blue] (1.6,0) node[below] {$M_0$} -- (1.6,3) node[above] {$M^s_0$};
+	    \draw[thick, blue, dashed] (2.8,0) node[below] {$M_1$} -- (2.8,3) node[above] {$M^s_1$};
+	    
+	    % Exogene Zinsen (mit Querstrich)
+	    \draw[dashed, gray] (0,2.5) node[left] {$\bar{i}_0$} -- (1.6,2.5);
+	    \draw[dashed, gray] (0,1.5) node[left] {$\bar{i}_1$} -- (2.8,1.5);
+	    
+	    \filldraw[black] (1.6,2.5) circle (1.5pt);
+	    \filldraw[black] (2.8,1.5) circle (1.5pt);
+	    
+	    % Infobox Endogenit\"at
+	    \node[anchor=west, align=left, fill=gray!10, rounded corners, draw=gray!50] at (3.5, 2.5) {\textbf{Endogenes M:}\\$M = M(\bar{i}, Y)$};
+	\end{tikzpicture}
+	\caption{Zinssteuerung: Exogener Zins $\bar{i}$, endogenes $M$.}
+	\end{figure}
+	
+	\item \textbf{Gleichgewicht bei Geldmengensteuerung:}
+	Erh\"ohung Geldangebot: Die Zentralbank legt eine neue, h\"ohere exogene Geldmenge $\bar{M}_1$ mit z.B. einem Zinstender fest. Durch dieses Verfahren wird eine fixe Geldmenge ausgehend von der Zentzralbank $M^s$ nach rechts verschoben. Der Zins sinkt durch die Bewegung entlang der $M^d$-Kurve. Das ist durch die Verringerung des Wertes von Geld passiert, denn es gibt auf einmal mehr von einem Gut, der Preise (Zinsen) sinken.  Wir bilden das im Modell durch eine exogene Geldmenge ab. Es stellt sich der Zinssatz $i$ am Markt \textbf{endogen} ein, um das Gleichgewicht herzustellen. Die resultierende inverse Geldnachfragefunktion lautet: \textbf{$i = i(\bar{M}, Y)$}.
+	
+	\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.1]
+	    \draw[->, thick] (0,0) -- (6,0) node[right] {$M$};
+	    \draw[->, thick] (0,0) -- (0,3.5) node[above] {$i$};
+	    
+	    \draw[thick, red] (1,3) -- (5,0.5) node[right] {$M^d$};
+	    
+	    % Exogene Geldmengen (mit Querstrich)
+	    \draw[thick, blue] (2.5,0) node[below] {$\bar{M}_0$} -- (2.5,3) node[above] {$M^s_0$};
+	    \draw[thick, blue, dashed] (4,0) node[below] {$\bar{M}_1$} -- (4,3) node[above] {$M^s_1$};
+	    
+	    \draw[dashed, gray] (0,2) node[left] {$i_0$} -- (2.5,2);
+	    \draw[dashed, gray] (0,1.1) node[left] {$i_1$} -- (4,1.1);
+	    
+	    \filldraw[black] (2.5,2) circle (1.5pt);
+	    \filldraw[black] (4,1.1) circle (1.5pt);
+	    
+	    % Infobox Endogenit\"at
+	    \node[anchor=west, align=left, fill=gray!10, rounded corners, draw=gray!50] at (4.5, 2.5) {\textbf{Endogenes i:}\\$i = i(\bar{M}, Y)$};
+	\end{tikzpicture}
+	\caption{Geldmengensteuerung: Exogene Menge $\bar{M}$, endogener Zins $i$.}
+	\end{figure}
+	
+	\item \textbf{Die Liquidit\"atsfalle:} 
+	Bei nominalen Zinsen nahe null ($i \approx 0$) sind Haushalte indifferent zwischen Geld und Bonds. Die Geldnachfrage ist dort vollkommen elastisch (horizontal). Geldmengensteigerungen haben dann keinen zinssenkenden Effekt mehr (Geldmengensteuerung) bzw. Zinssenkungen ins negative finden keine Nachfrage mehr (Zinssteuerung).
+	
+	\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.1]
+	    \draw[->, thick] (0,0) -- (6,0) node[right] {$M$};
+	    \draw[->, thick] (0,0) -- (0,3.5) node[above] {$i$};
+	    
+	    % Nullzinsgrenze
+	    \draw[dashed, gray] (0,0.5) node[left] {$i = 0\%$} -- (5.5,0.5);
+   	    \draw[dashed, gray] (0,-0.5) node[left] {$i = -0.5\%$} -- (5.5,-0.5);
+	    
+	    \draw[thick, red] (0.5,3) to[out=-80,in=178] (2,0.5) -- (5.5,0.5) node[right] {$M^d$};
+	    
+	    \draw[thick, blue] (2.5,0) node[below] {$M^s_0$} -- (2.5,3);
+	    \draw[thick, blue, dashed] (4,0) node[below] {$M^s_1$} -- (4,3);
+	    
+	    \filldraw[black] (2.5,0.5) circle (1.5pt) node[above left] {$0$};
+	    \filldraw[black] (4,0.5) circle (1.5pt) node[above right] {$1$};
+	    \draw[->, gray, thick] (2.7,1.5) -- (3.8,1.5);
+ 	    \draw[->, gray, thick] (0.5,0.4) -- (0.5,-0.4);
+	\end{tikzpicture}
+	\caption{Liquidit\"atsfalle: Geldmengenwachstum ohne Zinseffekt am Nullpunkt.}
+	\end{figure}
+
+\item \textbf{Zusatz: Effekte von Geldmengensteuerung und Zinssteueurng auf den Güter oder Geldmarkt:}
+\begin{itemize}
+    \item \textbf{Schocks auf dem Geldmarkt (z.\,B. autonome \"Anderung der Liquidit\"atspr\"aferenz):}
+    \begin{itemize}
+        \item \textbf{Bei Geldmengensteuerung:} Wenn die Geldnachfrage $M^d$ (z.\,B. aus Panik am Finanzmarkt) ansteigt, die Zentralbank die Menge $M^s$ aber starr h\"alt, schie\ss{}t der Zins $i$ in die H\"ohe. Dieser Zinsanstieg verteuert Kredite, w\"urgt die realen Investitionen $I$ ab und st\"ort somit den G\"utermarkt. Das Rauschen des Finanzmarktes schl\"agt voll auf die Realwirtschaft durch.
+        \item \textbf{Bei Zinssteuerung (hier \"uberlegen):} Steigt $M^d$, stellt die Zentralbank sofort mehr Liquidit\"at zur Verf\"ugung ($M^s$ passt sich endogen an), um den Zins $i$ exakt auf dem Zielniveau zu halten. Die Investitionen bleiben unber\"uhrt, der G\"utermarkt wird komplett isoliert und sp\"urt keine realen Effekte.
+    \end{itemize}
+\end{itemize}
+\end{enumerate}
+
+\subsection*{1.4 Beispiel: Geldmenge und Inflation}
+
+\begin{enumerate}[(a)]
+	\item \textbf{Buchhalterische Quantit\"atsgleichung:}
+	\begin{itemize}
+	    \item $M_1 = 50$\,\euro
+	    \item $T = 5 \text{ (Haare)} + 95 \text{ (Brote)} + 1 \text{ (Schere)} + 1 \text{ (Aktie)} = 102 \text{ Transaktionen}$
+	    \item Gesamtwert $= (5 \cdot 25) + (95 \cdot 2,50) + 37,50 + 100 = 500$\,\euro
+	    \item $P_T = 500 / 102 \approx 4,90$\,\euro
+	    \item $V_T$: Aus $50 \cdot V_T = 500$ folgt $V_T = 10$.
+	\end{itemize}
+	Jeder physische Euro muss im Schnitt 10-mal den Besitzer gewechselt haben. Die Identit\"at ($\equiv$) gilt per Definition, da der monet\"are Wert aller get\"atigten Transaktionen zwingend der Menge des geflossenen Geldes entsprechen muss (Kauf = Verkauf).
+
+	\item \textbf{Makro\"okonomische Quantit\"atsgleichung:}
+	\begin{enumerate}[(i)]
+	    \item \textbf{Reales BIP ($Y$):} Bewertung zu Basispreisen ($20$\,\euro{} Haarschnitt, $2$\,\euro{} Brot). Schere und Aktie entfallen! \\
+	    $Y = (5 \cdot 20) + (95 \cdot 2) = 100 + 190 = 290$\,\euro.
+	    \item \textbf{BIP-Deflator ($P$):} Nominales BIP / Reales BIP.\\
+	    Nominales BIP $= (5 \cdot 25) + (95 \cdot 2,50) = 362,50$\,\euro.\\
+	    $P = 362,50 / 290 = 1,25$.
+	    \item \textbf{Einkommenskreislaufgeschwindigkeit ($V$):} \\
+	    $M_1 \cdot V = P \cdot Y \implies 50 \cdot V = 362,50 \implies V = 7,25$.
+	    \item \textbf{Nominales BIP:} $362,50$\,\euro. Nein, der Umweg \"uber $P$ und $Y$ war f\"ur das nominale BIP nicht zwingend n\"otig, es entspricht den aktuellen K\"aufen zu aktuellen Preisen.
+	\end{enumerate}
+	
+	\item \textbf{Vergleich:} 
+	$V_T$ (10) ist h\"oher als $V$ (7,25). Die Einkommenskreislaufgeschwindigkeit $V$ ist niedriger, da sie das rein finanzielle ''Rauschen'' (Aktien, Gebrauchtwaren) herausfiltert und nur die finanzierung der \textit{neuen realen Wertsch\"opfung} misst.
+	
+	\item \textbf{Warum $\approx$ statt $\equiv$?} 
+	W\"ahrend (a) eine l\"uckenlose buchhalterische Erfassung darstellt, sind $P$ und $Y$ auf aggregierter Ebene statische Sch\"atzungen (basierend auf Stichproben und Warenk\"orben). Durch Messfehler, Schwarzarbeit etc. geht die makro\"okonomische Gleichung in der Realit\"at nie auf die letzte Kommastelle exakt auf.
+
+	\item \textbf{Monetaristische Implikation:} 
+	Wenn $\bar{V}$ und $\bar{Y}$ exogen und konstant sind, entl\"adt sich eine Verdopplung der Geldmenge $\bar{M_1}$ direkt und vollst\"andig in einer Verdopplung des Preisniveaus $P$ (100\% Inflation). Das Geld zirkuliert gleich schnell, trifft aber auf eine starr begrenzte G\"utermenge.
+
+	\item \textbf{Keynesianische Makro\"okonomie:}
+	\begin{enumerate}[(i)]
+	    \item \textbf{Aufl\"osen nach $V$:} \\
+	    Einsetzen von $M_1 = P \cdot Y \cdot L(i)$ in die Quantit\"atsgleichung: \\
+	    $[P \cdot Y \cdot L(i)] \cdot V = P \cdot Y$ \\
+	    Teilen durch $P \cdot Y$ liefert: $L(i) \cdot V = 1 \implies V = \frac{1}{L(i)}$.
+	    \item \textbf{Zinssenkung bei Zinssteuerung:} \\
+	    \textbf{Ablauf:} Die Zentralbank verringert den Zielzins $\bar{i}$. Dadurch steigen $L(i)$ und die Geldnachfrage an, wodurch die Umlaufgeschwindigkeit $V$ sinkt ($V = 1/L(i)$). Um den Zins am Markt tats\"achlich auf das tiefere Niveau zu dr\"ucken, muss die Zentralbank die Geldmenge $M_1$ \textit{massiv} erh\"ohen. \\
+	    \textbf{Effekt auf $P$ / Eindeutigkeit:} Wir betrachten $M_1 \cdot V = P \cdot \bar{Y}$. Zwar sinkt $V$, aber um den Zins expansiv zu senken, muss der Anstieg von $M_1$ diesen R\"uckgang \"uberkompensieren. Das Produkt $M_1 \cdot V$ steigt also. Da die Produktion $\bar{Y}$ in diesem Beispiel exogen fixiert ist, f\"uhrt die Zinssenkung zwingend zu einem h\"oheren Preisniveau $P$ (Inflation). Das Ergebnis ist eindeutig, aber der Inflationsdruck f\"allt wegen des d\"ampfenden R\"uckgangs von $V$ geringer aus als im starren monetaristischen Modell.
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{1.5 Beispiel: EZB Offenmarktgesch\"afte}
+Das primäre Ziel ist die Bereitstellung von Liquidität durch Zentralbankgeld. Geschäftsbanken betreiben Fristentransformation: Ihre Passiva (Kundeneinlagen) sind extrem kurzfristig abrufbar, während ihre Aktiva (ausgegebene Kredite) langfristig gebunden sind. Um bei Abhebungen zahlungsfähig zu bleiben und Mindestreserven zu erfüllen, brauchen Banken Liquidität. Die Zentralbank tauscht bei Offenmarktgeschäften sichere, aber illiquide Staatsanleihen (als Pfand) der Banken gegen frisches, hochliquides Zentralbankgeld ein, was das System stabil hält.
+\begin{enumerate}[(a)]
+	\item \textbf{Konventionelle Offenmarktgesch\"afte (Hauptrefinanzierungsgesch\"afte - MRO):}
+	Sie bilden das wichtigste Instrument der EZB zur Steuerung der Zinsen und der Liquidit\"at am Geldmarkt. Sie werden meist w\"ochentlich durchgef\"uhrt. Es ist eine Auktion für den Tausch langfristiger Aktive zu kurzfirstiger Passiva - Liquidität. Haben meist eine Laufzeit von einer Woche (Tenderverfahren, gedeckt durch Staatsanleihen). Das Vorhaben geht von de EZB aus, es kann also keine Bank anfragen ob es eine neue Auktion gibt, falls das die EZB nicht will. 
+	\item \textbf{Zus\"atzliche Gesch\"afte (Unkonventionelle Maßnahmen:):}
+	\begin{itemize}
+	\item L\"angerfristige Refinanzierungsgesch\"afte (LTROs/TLTROs): ähnliches Ziel MRO nur für langfristig. Ist unkonventionell durch "flexiblen Pfand" (riskantere Staatsanleihen welche schlechter Bewertungen haben, etc.) und durch den langfristige Tausch + Anreize jetzt diese ''Liquidität'' zu verwenden um neu, billige Kredite zu schaffen (Liquidität ist in Anführungszeichen, da dies als Eingriff in die Geldnachachfrage der Banken gesehen werden kann). Das Ziel war die Realwirtschaft durch diese anzukurbeln. Viel dieser Gelder sind jedoch zwischen 2010 und 2016 im Bankensystem geblieben (\href{https://data.ecb.europa.eu/data/datasets/BSI/BSI.M.U2.N.R.LRE.X.1.A1.3000.Z01.E}{Excess reserves}). 
+	\item Feinsteuerungsoperationen: um unerwartete Liquidit\"atsschwankungen zu gl\"atten für z.B. ausgewählte Banken zu speziellen Konditionen.
+	\item  \textbf{Eingriffe in Märkte} Wenn die Wirtschaft in der Liquiditätsfalle ($i=0$) steckt, wirken konventionelle Mengentender nicht mehr. Die EZB kann zusätzlich zu den LTROs/TLTROs und Feinsteuerungen durch Käufe von Anleihen am Sekundärmarkt in dessen Preise eingreifen (APP, PEPP - Quantitative Easing, Laufzeiten über Jahre - umstritten - kann als Finanzierung des Staatshaushaltes verwendet werden - Problem in z.B. Argentinien und gefährlich für langfristige Inflation und den Vertrauensverlust in Insititutionen.).
+	\end{itemize}
+	\textbf{Abgrenzung von konventionell und unkonventionell:} Diese unkonventionellen Aufkäufe dienen offiziell der Stabilisierung des Preisniveaus durch Schaffung von Liquidität und der Senkung langfristiger Zinsen, nicht der direkten Finanzierung von Staatshaushalten. Monetäre Staatsfinanzierung (der direkte Kauf von Staatsanleihen vom Staat mit dem Hintergrund dessen z.B. Pensionssystem zu finanzieren) ist der EZB rechtlich strengst untersagt, da dies unkontrollierbare Inflation auslösen könnte. Offenmarktgeschäfte dienen der Liquidität, nicht der Staatsverschuldung. Wenn diese aber gezielt, begrenzt und mit einem Vertrauen in Institutionen einhergeht, ist die Gefahr nicht gegeben. Es ist jedoch ein schmaler Pfad, den wir so scheint es geschafft haben von 2008 bis 2016 und 2020-2022 zu gehen.
+	\item \textbf{Key Interest Rates \& ständige Fazilit\"aten:}
+	\begin{itemize}
+	    \item \textbf{Key Interest Rates:} Der Hauptrefinanzierungssatz ist der Zinssatz f\"ur die Hauptrefinanzierungsgesch\"afte. Kommt bei der w\"ochentlichen Standard-Liquidit\"atsbereitstellung zur Anwendung. Die Höhe des Zinssatzes liegt zwischen den ständigen Fazilitäten. Diese sind die Spitzenrefinanzierungsfazilität und die Einlagefazilität. Diese 3 Zinssätze werden Key Interest Rates genannt. Alle dienen zur Liquiditätsverdorgung des Bankensystems jedoch für unterschiedliche Zeithorizonte und ''Art'' von Zinsen (frontend or backend of the Yield Curve).
+	    \item \textbf{Zinskorridor:} Wird gebildet aus der \textbf{Spitzenrefinanzierungsfazilit\"at} (Obergrenze: Banken leihen sich \textit{über Nacht} Geld bei der EZB) und der \textbf{Einlagefazilität} (Untergrenze: Banken parken \"ubersch\"ussiges Geld \textit{über Nacht} bei der EZB). Im Gegensatz zu Tendern geht \textit{die Initiative bei den ständigen Fazilitäten immer von den Banken aus}. Sie decken den kurzfristigsten Liquiditätsbedarf.
+	\end{itemize}
+	\item \textbf{Verlauf der Zinss\"atze (Abb. 4.9):}
+	Der Marktzins (Tagesgeldzins wie €STR / EONIA), zu dem sich Gesch\"aftsbanken untereinander Geld leihen, schwankt stets innerhalb des Korridors. Er kann nicht unter den Einlagesatz fallen und nicht \"uber den Spitzenrefinanzierungssatz steigen. Die absoluten aktuellen Werte sind stetigen Anpassungen unterworfen und k\"onnen \href{https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html}{hier} abgerufen werden.
+\end{enumerate}
+	
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+    % Achsen
+    \draw[->, thick] (0,0) -- (8,0) node[right] {Zeit};
+    \draw[->, thick] (0,0) -- (0,5) node[above] {Zins $i$};
+    
+    % Fazilitäten (Korridor-Grenzen)
+    \draw[thick, dashed, red] (0,4) node[left, text=black] {$i_{Spitzen}$} -- (7.5,4);
+    \draw[thick, dashed, blue] (0,1) node[left, text=black] {$i_{Einlage}$} -- (7.5,1);
+    
+    % Hauptrefinanzierungssatz (MRO)
+    \draw[thick, dotted, gray] (0,2.5) node[left, text=black] {$i_{MRO}$} -- (7.5,2.5);
+    
+    % Marktzins (€STR) - Zackige Linie innerhalb des Korridors
+    \draw[thick, green!60!black] (0,2.5) -- (0.5, 3.2) -- (1, 1.8) -- (1.5, 2.7) -- (2, 2.1) -- (2.5, 3.8) -- (3, 1.2) -- (3.5, 2.9) -- (4, 1.5) -- (4.5, 2.4) -- (5, 3.6) -- (5.5, 1.4) -- (6, 2.8) -- (6.5, 2.2) -- (7, 2.6);
+    
+    % Beschriftungen
+    \node[anchor=west, text width=4.5cm, align=left] at (0.2, 4.5) {\footnotesize \textbf{Obergrenze:} EZB als\\Lender of Last Resort};
+    \node[anchor=west, text width=4.5cm, align=left] at (0.2, 0.4) {\footnotesize \textbf{Untergrenze:} Sichere\\Parkmöglichkeit bei EZB};
+    
+    \node[text=green!60!black, fill=white, inner sep=1pt] at (6.5, 3.1) {\textbf{€STR (Marktzins)}};
+    
+\end{tikzpicture}
+\caption{Der Zinskorridor: Der Marktzins fluktuiert innerhalb der durch die Fazilitäten gesetzten Grenzen.}
+\end{figure}
+
+\end{document}

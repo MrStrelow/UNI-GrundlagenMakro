@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{hyperref}
+\usepackage{german}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{eurosym}
+
+\usepackage{url}
+\usepackage{booktabs}
+
+\usepackage{fullpage}
+
+%\usepackage{apacite}
+%\usepackage[hidelinks]{hyperref}
+%\usepackage{hyperref}
+%\hypersetup{colorlinks=true}
+
+%\usepackage[english]{babel}
+\usepackage[applemac]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+%\setlength{\parindent}{15pt}
+
+%\usepackage{tikz-qtree}
+
+%\usepackage{setspace}
+\usepackage{caption}
+%\newcommand\fnote[1]{\captionsetup{font=small}\caption*{#1}}%for  notes under figures
+%\usepackage{fmtcount}
+
+% \thesection{\Roman{section}}
+
+\usepackage{threeparttable}%for  notes under tables
+
+\usepackage{appendix}
+
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Aufgabenblatt 2\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+Mathias Cammerlander\\
+mathias.cammerlander@uibk.ac.at \\
+
+
+\section{G\"utermarkt}
+Inhalte zum Stoff sind im Kapitel \textit{Macroeconomics - Blanchard - 7th edition} bzw. explizit als Zusatzmaterial dem Aufgabenblatt beigef\"ugt.\\
+Speziell f\"ur dieses Aufgabenblatt ist im pdf \textit{2 - short run - chapter 3-6.pdf} das Kapitel $3$ zu lesen - relevante Ausz\"uge dieses Buches sind auf OLAT zu finden.\\
+
+\subsection{Beispiel}
+(2 - short run - chapter 3-6.pdf - Page 48.- 54.)\\
+Eine Volkswirtschaft sei durch die folgenden Verhaltensgleichungen beschrieben:
+\begin{align*}
+C &= 100 + 0,5Y_D \\
+I &= 100 \\
+G &= 100 \\
+T &= 50 \\
+\end{align*}
+
+\begin{enumerate}[(a)]
+\item Bestimmen Sie folgende Gr\"o\ss en im G\"utermarktgleichgewicht: das gleichgewichtige BIP ($Y$), das verf\"ugbare Einkommen ($Y_D$) und die Konsumausgaben ($C$)
+\item Stellen Sie das angegebene G\"utermarktmodell graphisch dar!
+\item Zur Stimulation der Konjunktur erh\"oht die Regierung die Staatsaufgaben auf $G=200$. Zeige die Folgen rechnerisch sowie grafisch und interpretiere die Ergebnisse!
+\item Aufgrund positiver Zukunftsaussichten erh\"ohen Konsumenten ihre marginalen Konsumneigung auf $0.8$. Zeige die Folgen rechnerisch sowie grafisch und interpretiere die Ergebnisse!
+\end{enumerate}
+
+\newpage
+\subsection{Beispiel}
+(2 - short run - chapter 3-6.pdf - Page 60. - 62)\\
+In einer Volkswirtschaft gibt ein repr\"asentativer Konsument 80\% seines verf\"ugbaren Einkommens f\"ur Konsumg\"uter aus. Weiters geben Konsumenten zus\"atzlich dazu und unabh\"angig von ihrem Einkommen weitere 100 Geldeinheiten f\"ur Konsum aus. Die Investitionen seien $I =100$, die Staatsausgaben $G = 50$ und die Steuern $T = 50$. \par
+\begin{enumerate}[(a)]
+\item Bestimmen Sie die Konsumfunktion sowie die Sparfunktion! %
+\item Bestimmen Sie das Gleichgewichtseinkommen und die H\"ohe der Ersparnis! Benutzen Sie dabei das Ergebnis aus (a) sowie die Definition $S=I$ (Sparen=Investitionen), die in einer geschlossenen Volkswirtschaft gilt.
+\item Nehmen Sie an, dass die einkommensunabh\"angige (autonome) Ersparnis um 20 Geldeinheiten sinkt. Wie lautet nun die Sparfunktion? Berechnen Sie das Gleichgewichtseinkommen und die H\"ohe der Ersparnis. Was \"andert sich im Vergleich zu Teilaufgabe (b)? 
+\item Nehmen Sie an, dass die marginale Sparneigung auf $s=1-c_1=0.45$ steigt (ansonsten gelten die Werte aus Teilaufgabe (a)). Wie ver\"andert sich die gesamtwirtschaftliche Ersparnis? Interpretieren Sie die Ergebnisse! %
+\end{enumerate}
+
+\newpage
+(Infos f\"ur die folgenden Beispiele - 2 - short run - chapter 3-6.pdf - Page 56. - 57, und \href{https://fgeerolf.com/econ102/multiplier.html}{hier (click me!)}.)\\
+Einige Begrifflichkeiten (Deutsch vs. Englisch):\\
+\begin{center}
+	\begin{tabular}{cccc} 
+		 \hline
+		 Deutsch & Englisch & Math & Beduetung \tiny (Welchen Effekt hat eine Erh\"ohung ...) \\ [0.5ex] 
+		 \hline\hline
+		 marginal propensity to consume & marginale Konsumneigung & $\frac{\partial C}{\partial Y^D}$ & \tiny des verf\"ugbaren Einkommens auf den Konsum?\\ 
+		 \hline
+		 marginal propensity to spend & marginale Ausgabenneigung & $\frac{\partial Z}{\partial Y}$ &\tiny des nationalen Einkommens auf die Nachfrage?  \\ 
+		 \hline
+		 tax multiplier & Steuer Multiplikator &  $\frac{\partial Y}{\partial T} $ & \tiny der Steuern auf den Output im Gleichgewicht?\\
+		 \hline
+		 investment multiplier & Investitions Multiplikator &  $\frac{\partial Y}{\partial I}$ & \tiny der Investitionen auf den Output im Gleichgewicht?\\
+		 \hline
+	\end{tabular}
+\end{center}
+
+Die (teils sehr genauen) Unterschiede zwischen $Y^D, Y$ und $Z$ werde ich im 2. Video (Modelle als Graphen) Erkl\"aren. Falls Sie es schon wissen, Super! 
+\subsection{Beispiel}
+\textbf{Fiskalpolitik:}\\
+Betrachten Sie das Basismodell des Gutermarktes f\"ur eine geschlossene Volkswirtschaft mit exogenen Investitionen $\bar{I}$, exogenen Nettosteuern $\bar{T}$, exogenen Staatsausgaben $\bar{G}$ und linearer Konsumfunktion $C(Y_D) = c_0 + c_1 Y_D$,
+wobei $c_0 > 0$ und $0 < c_1 < 1$.
+\begin{enumerate}[(a)]
+	\item  Berechnen Sie das gleichgewichtige Produktionsniveau $Y$.
+	\item  Berechnen Sie den Steuermultiplikator algebraisch und motivieren Sie dessen Wert grafisch in der $(Y,Z)$ Ebene des G\"utermarkts anhand einer geeigneten (quasidynamischen) \"Uberlegung (geometric series/Geometrische Reihe).
+	\item  Angenommen, eine Erh\"ohung der Staatsausgaben um $1$ Mrd. \euro f\"uhrt gem\"a\ss  Ihres Modells zu einer Ausweitung der Produktion um $1,5$ Mrd. \euro. In welchem Ausma\ss m\"ussten die Nettosteuern ge\"andert werden, um denselben Effekt auf die Produktion zu erzielen? (Hinweis: Sie m\"ussen aus den Informationen zun\"achst den Wert von $c_1$ ermitteln.)
+\end{enumerate}
+
+
+\subsection{Beispiel}
+\textbf{Einkommensabh\"angige Steuern:}\\
+Betrachten Sie eine Erweiterung des Basismodells des G\"utermarktes f\"ur eine geschlossene Volkswirtschaft. Die Nettosteuern $\bar{T}$ sind nicht l\"anger exogen, sondern bestimmt durch $T = \tau_0 + \tau_1 Y$ , wobei $0 < \tau_1 < 1$.
+\begin{enumerate}[(a)]
+	\item Berechnen Sie die marginale Ausgabenneigung $\frac{\partial Z}{\partial Y}$ und interpretieren Sie dieses Ergebnis\"okonomisch.
+	\item  Berechnen Sie den Investitionsmultiplikator. Wie wirkt sich eine Erh\"ohung von $\tau_1$ auf die Gr\"o\ss e des Multiplikators aus?
+	\item  Argumentieren Sie \"okonomisch, warum einkommensabh\"angige Nettosteuern kontrazyklisch wirken, d.h. warum die durch Schwankungen der autonomen Ausgaben ausgel\"osten Konjunkturwellen ged\"ampft werden.
+\end{enumerate}
+
+\newpage
+\subsection{Beispiel}
+Einkommensabh\"angige Steuern und ausgeglichenes Budget:\\
+Betrachten Sie eine Erweiterung des Basismodells des G\"utermarktes f\"ur eine geschlossene Volkswirtschaft. Wie im vorherigen Beispiel sind die Nettosteuern endogen bestimmt durch $T = \tau_0 + \tau_1 Y$ , wobei $0 < \tau_1 < 1$. Zus\"atzlich sei
+das staatliche Budget stets ausgeglichen, d.h. $G = T$.
+\begin{enumerate}[(a)]
+	\item  Berechnen Sie die marginale Ausgabenneigung  $\frac{\partial Z}{\partial Y}$ und interpretieren Sie dieses Ergebnis \"okonomisch. Vergleichen Ihr Ergebnis mit Beispiel 1.5 (a) (sofern gekreuzt).
+	\item  Berechnen Sie den Investitionsmultiplikator und vergleichen Sie ihn mit dem Modell aus Beispiel 1.5 (sofern gekreuzt) sowie mit dem in den im Buch angegebenen Investitionsmultiplikator des Basismodells. Stellen Sie eine Ungleichung auf, in welcher Sie die drei Multiplikatoren miteinander vergleichen.
+	\item  Argumentieren Sie \"okonomisch, warum eine Politik des stets ausgeglichenen Budgets prozyklisch wirkt, d.h. warum die durch Schwankungen der autonomen Ausgaben ausgel\"osten
+	Konjunkturwellen verst\"arkt werden.
+\end{enumerate}
+
+\subsection{Beispiel}
+Steuerfinanzierte Transferleistungen:
+Gehe von folgender Erweiterung der Basisvariante des G\"utermarkt Modells f\"ur eine geschlossene Volkswirtschaft aus. Wir erweitern die Konsumfunktion $C$ um Transferleistungen $Q$ des Staates $C(Y,\bar{T}) = c_0 + c_1 \, (Y - \bar{T} + \bar{Q})$. Politische versprechen f\"uhren zus\"atzliche Transferleistungen $\Delta \bar{Q}$ ein, welche vollst\"andig  durch eine Steuererh\"ohung  $\Delta \bar{T} = \Delta Q$ finanziert werden.
+\begin{enumerate}[(a)]
+	\item Berechnen Sie das gleichgewichtige Produktionsniveau $Y$.
+	\item Bestimmen Sie folgende Multiplikatoren: $\frac{\partial Y}{\bar{T}}$, $\frac{\partial Y}{\bar{I}}$, $\frac{\partial Y}{\bar{G}}$, $\frac{\partial Y}{\bar{Q}}$.
+	\item Verwende das totale Differential  (siehe \"Ubungsblatt 0) $\Delta Y = \frac{\partial Y}{\partial \bar{T}} \Delta \bar{T} + \frac{\partial Y}{\partial \bar{I}} \Delta \bar{I} + \frac{\partial Y}{\partial \bar{G}} \Delta \bar{G} + \frac{\partial Y}{\partial \bar{Q}} \Delta \bar{Q}$ um den oben genannten Sachverhalt darzustellen.  \\ { \textit{\footnotesize \textbf{Hinweis}: Setze dazu $\Delta \bar{T} = \Delta \bar{Q}$ und ersetze $\Delta \bar{Q}$ durch $\Delta \bar{T}$. Setze $\Delta \bar{I} = 0$. Vereinfache $\Delta Y$ solange es geht.}}
+	\item Erkl\"are mit \"oknomischen Argumenten warum es trotz einer Erh\"ohung der Transfers $\Delta Q > 0$ es zu $\Delta Y = 0$ kommt.
+\end{enumerate}
+
+\subsection{Beispiel}
+Haavelmo-Effekt:\\
+Gehe von der Basisvariante des G\"utermarkt Modells f\"ur eine geschlossene Volkswirtschaft aus. Wie wirkt sich eine Erh\"ohung der Staatsausgaben $G$, die zur G\"anze durch eine Erh\"ohung der Nettosteuern $T$ finanziert wird ($\Delta T = \Delta G > 0$),
+auf den gleichgewichtigen Wert von $Y$ und die gleichgewichtigen Werte der anderen endogenen Variablen aus?
+\begin{enumerate}[(a)]
+	\item Berechnen Sie das gleichgewichtige Produktionsniveau $Y$.
+	\item Bestimmen Sie folgende Multiplikatoren: $\frac{\partial Y}{\bar{T}}$, $\frac{\partial Y}{\bar{I}}$, $\frac{\partial Y}{\bar{G}}$.
+	\item Verwende das totale Differential  (siehe \"Ubungsblatt 0) $\Delta Y = \frac{\partial Y}{\partial \bar{T}} \Delta \bar{T} + \frac{\partial Y}{\partial \bar{I}} \Delta \bar{I} + \frac{\partial Y}{\partial \bar{G}} \Delta \bar{G}$ um den oben genannten Sachverhalt darzustellen. \\ { \textit{\footnotesize \textbf{Hinweis}: Setze dazu $\Delta \bar{T} = \Delta \bar{G}$ und ersetze $\Delta \bar{T}$ durch $\Delta \bar{G}$. Setze $\Delta \bar{I} = 0$. Vereinfache $\Delta Y$ solange es geht.}}
+	\item Erkl\"are mit \"oknomischen Argumenten warum es trotz einer Erh\"ohung der Nettosteuern $\Delta T > 0$ zu $\Delta Y > 0$ kommt. \\ { \textit{\footnotesize \textbf{Hinweis}: Wie wirkt $\Delta  \bar{G}$ auf $\Delta Y$ und wie wirkt $\Delta \bar{T}$ auf $\Delta Y$?}}
+	\item Betrachte das verf\"ugbaren Einkommen der Haushalte $Y^D  = Y - \bar{T}$. Danach setze das Ergebnis aus (a) $Y = \frac{1}{1 - c_1} (c_0 - c_1\bar{T} + \bar{I} + \bar{G})$ ein. Bilde das totale Differential $\Delta Y^D = \frac{\partial Y^D}{\partial \bar{T}} \Delta \bar{T} + \frac{\partial Y^D}{\partial \bar{I}} \Delta \bar{I} + \frac{\partial Y^D}{\partial \bar{G}} \Delta \bar{G}$. \\ { \textit{\footnotesize \textbf{Hinweis}: Setze $\Delta \bar{I} = 0$ und verwende $\Delta \bar{T} = \Delta G$.}}
+	\item Erkl\"are mit \"oknomischen Argumenten warum es trotz einer Erh\"ohung des gleichgewichtigen Produktionsniveaus $\Delta Y = \Delta \bar{G} > 0$ zu $\Delta Y^D = 0$ kommt? \\ { \textit{\footnotesize \textbf{Hinweis}: Wie wirkt $\Delta \bar{T}$ auf $\Delta Y^D$ und wie wirkt $\Delta \bar{G}$ auf $\Delta Y$?}}
+	\item Betrachte den privaten Konsum der Haushalte $C  = c_0 + c_1 \, Y^D$. Danach setze $Y^D  = Y - \bar{T}$ und das Ergebnis aus (a) $Y = \frac{1}{1 - c_1} (c_0 - c_1\bar{T} + \bar{I} + \bar{G})$ ein. Bilde das totale Differential $\Delta C = \frac{\partial C}{\partial \bar{T}} \Delta \bar{T} + \frac{\partial C}{\partial \bar{I}} \Delta \bar{I} + \frac{\partial C}{\partial \bar{G}} \Delta \bar{G}$. \\ { \textit{\footnotesize \textbf{Hinweis}: Setze $\Delta \bar{I} = 0$ und verwende $\Delta \bar{T} = \Delta G$.}}
+	\item Erkl\"are mit \"oknomischen Argumenten warum es trotz einer Erh\"ohung des gleichgewichtigen Produktionsniveaus $\Delta Y = \Delta \bar{G} > 0$ zu $\Delta C = 0$ kommt? \\ { \textit{\footnotesize \textbf{Hinweis}: Was ist dem Konsum $C$ wichtig? $Y$ oder $Y^D$?}}
+	\item W\"are es besser die Investitionen $\bar{I}$ in diesem Modell statt die Staatsausgaben $\bar{G}$ mit Steuergeld $\bar{T}$ zu subventionieren? 
+\end{enumerate}
+
+\subsection{Beispiel}
+Gleichgewichtsbedingung ''Investitionen gleich Ersparnis'' und das Sparaparadoxon:\\
+Gehen Sie von der Basisvariante des G\"utermarktmodells f\"ur eine geschlossene Volkswirtschaft aus. 
+
+\begin{enumerate}[(a)]
+	\item Leite die Gleichgewichtsbedingung $\bar{I^{pr}} + \bar{I^{g}} = S^{pr} + S^{g}$ her, wobei $(.)^{pr}$ eine Gr\"o\ss e der privaten Haushalte ist, und $(.)^g$ eine G\"o\ss e des \"offentlichen Sektors ist. Verwende dazu die Definition der privaten Ersparnis $S^{pr} \equiv Y^D - C^{pr}$, des verf\"ugbaren Einkommens $Y^D = Y - T$ und forme auf $Y=...$ um. Setze es dann mit $Y = C^{pr} + \bar{I^{pr}} + G$, wobei $G \equiv C^{g} + \bar{I^{g}}$ ist, gleich.  Forme auf $\bar{I^{pr}} + \bar{I^{g}} = ...$ um und \textbf{finde} $S^{pr}$ und \textbf{erfinde} $S^{g}$ auf der rechten Seite von $\bar{I^{pr}} + \bar{I^{g}} = ...$.  \\ { \textit{\footnotesize \textbf{Hinweis}: $S^{pr}$ ist bereits als $Y - T - C^{pr}$ definiert. Kann der Rest der Variablen von $\bar{I^{pr}} + \bar{I^{g}} = S^{pr} + ...$ als die Ersparnis des \"offentlichen Sektors verwendet werden?}}
+	\item Leite die Sparfunktion der privaten Haushalte aus $S^{pr} \equiv Y^D - C^{pr}$ her. Setze dazu in $C^{pr}$ die Verhaltensfunktion ein und finde eine neue lineare Verhaltensfunktion $S^{pr}(Y^D)$ welche wir Sparfunktion der privaten Haushalte nennen.
+	\item Wir schr\"anken uns auf eine Volkswirtschaft ein, in der $G$ nur der \"offentliche Konsum ist $G \equiv C^g$ und daduch keine Investitionen vom Staat get\"atigt werden $\bar{I^g} = 0$.  \"Offentliche Konsum ist z.B. Geh\"alter der \"offentlichen Bediensteten, oder der Kauf von Polizeiautos. Die Gleichgewichtsbedingung ist also $\bar{I^{pr}} = S^{pr} + S^{g}$ mit $S^g \equiv \bar{T} - \bar{G}$ und $S^{pr} = Y - \bar{T} - C$. Wir schreiben in Zukunft statt $\bar{I^{pr}}$ einfach $\bar{I}$, statt $S^{pr}$ einfach $S$ und schreiben $S^g$ aus, also $\bar{T} - \bar{G}$. Dadurch sind wir bei der neuen Gleichgewichtsbedingung $\bar{I} = S + \bar{T} - \bar{G}$ angekommen. \textbf{Verwende die Sparfunktion aus (b) und die neue Gleichgewichtsbedingung um das gleichgewichtige Produktionsniveau $Y=...$ (die reduzierte Form der Volkswirtschaft) herzuleiten.}
+	\item Nehmen Sie nun an, dass der private Sektor bei jedem gegebenen Einkommen mehr sparen m\"ochte. Dies dr\"uckt sich durch ein Sinken des autonomen Konsums ($\Delta c_0 < 0$) bei gleichbleibender marginaler Konsumquote ($c_1$) aus.
+	\begin{enumerate}[(i)]
+		\item Was passiert mit $\Delta Y$ wenn $\Delta c_0 < 0$? Berechnen Sie das totale Differential der reduzierten Form, jedoch inklusive $\Delta c_0$, $\Delta Y = \frac{\partial Y}{\partial \bar{T}} \Delta \bar{T} + \frac{\partial Y}{\partial \bar{I}} \Delta \bar{I} + \frac{\partial Y}{\partial \bar{G}} \Delta \bar{G} + \frac{\partial Y}{\partial \bar{c_0}} \Delta \bar{c_0}$. Lass alle Variablen wegfallen, welche $\Delta (.) = 0$ sind, also nicht ver\"andert werden.
+		\item  Was passiert mit $\Delta S$ wenn $\Delta c_0 < 0$? Berechnen Sie das totale Differential der Sparfunktion, jedoch inklusive $\Delta c_0$, $\Delta S = \frac{\partial S}{\partial Y} \Delta Y + \frac{\partial S}{\partial \bar{T}} \Delta \bar{T} + \frac{\partial S}{\partial \bar{c_0}} \Delta \bar{c_0}$. \textbf{Wichtig! Setze f\"ur $\Delta Y$ das Ergebnis aus (i) ein.} Lass alle Variablen wegfallen, welche $\Delta (.) = 0$ sind, also nicht ver\"andert werden.
+	\end{enumerate}
+	\item Erkl\"aren Sie das Sparparadoxon mit \"okonomischen Argumenten. Ist es m\"oglich auf ''einem' Blick'' zu sehen, dass im Gleichgewicht $\Delta S = 0$ ist? Denken Sie an $\bar{I} = S + (\bar{G} - \bar{T})$ und was $\bar{I}$ f\"ur ein Typ von Variable ist.
+\end{enumerate}
+
+\newpage
+\section{Bonus Beispiele}
+
+Diese Beispiele z\"ahlen nicht zu den Kreuzerln! Laden Sie die L\"osung dieser Beispiele hoch um Bonuskreuzerl zu bekommen.
+
+Die verwendung von Excel, google sheets oder Open Source Varianten ist vorgesehen. Falls sie die Aufgaben mit Programmiersprachen wie R, Matlab, Python, Julia, usw. absolvieren wollen ist dies nat\"urlich auch m\"oglich. \\
+
+\subsection{Beispiel}
+Gem\"a\ss dem Beispiel von \"Ubungsblatt 1 Beispiel 1.3,  l\"asst sich eine \"okonomische Zeitreihe $x_t$ additiv in eine Trendkomponente $g_t$, eine Konjunkturkomponente $c_t$ und eine saisonale Komponente $s_t$ zerlegen.
+F\"uhren Sie diese Zerlegung nun f\"ur die \"osterreichische Arbeitslosenquote durch. Sie finden die Daten auf OLAT.
+%Suchen Sie zun\"achst im OECD data-explorer (https://data-explorer.oecd.org/)  nach \textit{Monthly Unemployment Rates}. Laden Sie die folgenden %monatlichen Zeitreihen f\"ur \"Osterreich (Gesamt, M\"anner, Frauen) von J\"anner 1994 bis zum August 2024 herunter.\\
+%W\"ahlen sie dazu im Filter links:
+
+%\begin{enumerate}
+%	\item Frequency of Observation and Time Period: \textit{Monthly frequency, start year: $1993$ Jan., end year: $2024$ Aug.},
+%	\item Reference Area: \textit{Austria}, 
+%	\item Adjustment: \textit{Neither seasonaly adjusted nor calendar adjusted (das wollen wir rausfiltern!)}
+%	\item Sex: \textit{Female, Male, Total}
+%	\item Age: \textit{25 years and over}
+%\end{enumerate}	
+
+%Danach download -> Table in Excel. Hier machen Sie aus den Zeilen Spalten.
+%\\(Achtung! wenn sie die CSV datei runter laden bekommem Sie eine long Version der Daten. Das bedeutet alles in einer Spalte. Das muss dann in mehrere aufgeteilt werden. Verwenden Sie dazu den Power Query Editor von Excel - see Google/ChatGPT oder das Video Tipps f\"er das Arbeitsblatt im OLAT Kurs bei der Hilfestellung. Sie bekommen eine Microsoft Office 360 Version von der Uni gratis.).
+
+Sie mussen die Berechnung des HP Filters nicht selbst implementieren! F\"ur Microsoft Excel gibt es unter \url{https://web-reg.de/webreg-hodrick-prescott-filter/} ein kostenloses Add-In \textbf{(Achtung! Da die Seite gereade nicht verf\"ugbar ist, finden Sie die Addon Daten im OLAT Kurs)}. Alternativ steht Ihnen ein Online-Tool unter \url{https://dge.repec.org/cgi-bin/hpfilter.cgi} zur Verf\"ugung.
+
+Falls Sie Excel verwenden wollen, m\"ussen Sie zuerst den HP filter als add-in registrieren. Gehen Sie dazu auf \textit{file > options > Add-ins > unten bei Manage: Excel Add-ins auf Go > Browse > HPFilter.xla w\"ahlen > OK}. Nun sollte der Befehl =HP(daten, $\lambda$) in Excel funktionieren.
+
+F\"uhren Sie damit folgende Analysen durch:
+\begin{enumerate}[(a)]
+	\item Berechnen Sie die saisonale Komponente $s_t$ (wir haben $x_t$ und $x_t-s_t$ im Excel f\"ur jeweils M\"anner, Frauen und Zusammen). Berechnen Sie daraus fur jeden Kalendermonat den Mittelwert von M\"annern und Frauen. \\
+Sie k\"onnen dazu wieder den Power Query Editor verwenden und diesmal unter \textit{Home > Group By > Group By: Month, Operation: Average, Column: eine $s_t$ Datenreihe, New Column Name: z.B. females\_st\_average\_for\_each\_month}. Duplizieren Sie nun die Queries links 3 mal und passen Sie die Daten f\"ur M\"anner, Frauen und Zusammen an. (verwenden Sie z.B. ChatGPT als hilfsmittel)\\
+In welchen Monaten ist die Arbeitslosenquote saisonbedingt am h\"ochsten? Welche Branchen k\"onnten dafur verantwortlich sein? Sind Unterschiede zwischen M\"annern und Frauen erkennbar wenn diese getrennt betrachtet werden? 
+	\item Berechnen Sie die Trendkomponente $g_t$, indem Sie auf die saisonbereinigten Daten $x_t - s_t$ einen Hodrick-Prescott-Filter mit $\lambda = 14400$ anwenden. Berechnen Sie nun die Trendabweichung $c_t := (x_t - s_t) - g_t$ (und damit auch die Konjunkturkomponente!) und stellen Sie diese grafisch dar.
+	\item In den saisonbereinigten Daten ($x_t-s_t$) fallen drei Phasen mit steigender Arbeitslosenquote auf: $2008-2009$, $2012-2016$ und $2020-2021$. Stellen Sie anhand ihrer Zerlegung fest, ob es sich dabei jeweils um einen Konjunktureffekt oder eine Ver\"anderung des Trends handelt.
+\end{enumerate}
+
+%\bibliographystyle{elsarticle-harv}
+%    \bibliography{citations}
+\end{document}

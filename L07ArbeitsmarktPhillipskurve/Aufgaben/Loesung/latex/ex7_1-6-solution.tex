@@ -1,0 +1,701 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{tikz} 
+\usetikzlibrary{arrows,calc,intersections}
+
+\usepackage{float}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Musterlösung: Aufgabenblatt 7}\\
+PS Einführung in die Makroökonomik}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+
+\section*{Einführung: Der Arbeitsmarkt und die Phillipskurve}
+
+Eine kurze Einführung woher die Kurven kommen und ein paar Diskussionen zu den Begriffen.
+
+\subsection*{Kurzfristige vs. Mittelfristige (natürliche) Arbeitslosigkeit}
+In der Makroökonomik unterscheiden wir strikt zwischen der \textbf{kurzen} und der \textbf{mittleren Frist}:
+\begin{itemize}
+    \item \textbf{Kurzfristige Arbeitslosigkeit ($u_t$):} Diese Quote schwankt mit dem aktuellen Konjunkturzyklus. Sie ist abhängig davon, wie viel Nachfrage in der Wirtschaft aktuell existiert und wie stark die Kapazitäten ausgelastet sind.
+    \item \textbf{Mittelfristige / natürliche Arbeitslosigkeit ($u_n$):} Dies ist die strukturelle Arbeitslosenquote, zu der die Wirtschaft mittelfristig immer wieder zurückkehrt. Warum das sein sollte, sehen wir im nächsten Arbeitsblatt. Sie wird \textit{nicht} durch Konjunkturschwankungen (z.B. der gesamtwirtschaftliche Nachfrage nach Produkten und Dienstleistungen $Z$) bestimmt, sondern in unserem Modell ausschließlich durch strukturelle Größen am Arbeits- und Gütermarkt (Institutionen und Gesetze $z$, Marktmacht $m$). 
+\end{itemize}
+
+Wir definieren zuerst ein paar Größen. Um den Zusammenhang zwischen der Arbeitslosigkeit, den Erwerbstätigen und der Gesamtbevölkerung zu verstehen, muss man die Bevölkerung in weiter Größen unterteilen. Ausgehend von der gesamten \textbf{Bevölkerungsanzahl} betrachtet die Makroökonomik zunächst die Bevölkerung im erwerbsfähigen Alter $\bar{B}$. 
+
+Diese Gruppe teilt sich weiter auf in:
+\begin{itemize}
+    \item \textbf{Erwerbspersonen} $\bar{L}$ (das gesamte Arbeitsangebot, im Englischen oft als \textit{Labor Force} bezeichnet).
+    \item \textbf{Nicht-Erwerbspersonen} $\bar{B} - \bar{L}$ (wie beispielsweise Vollzeitstudenten oder Rentner, die dem Arbeitsmarkt nicht zur Verfügung stehen)
+\end{itemize}
+
+Die Erwerbspersonen $\bar{L}$ umfassen wiederum exakt die Summe aus den \textbf{Erwerbstätigen} $N$ (den Beschäftigten) und den \textbf{Arbeitslosen} $U$ (die keine Arbeit haben, \textbf{aber aktiv suchen}. Ansonsten sind diese außerhalb der Labor force $L$ bei den nicht-Erwärbstätigen $\bar{B}-\bar{L}$. Wie sehen dass die Nicht-Erwerbstätigen keine eigene Variable in den Modellen haben und deshalb nicht relevant für analysen sind. Es ist jedoch aber wichtig Arbeitslose, suchen aktiv Arbeit und zeigen ein Problem des Arbeitsangebotes, und den Nicht-Erwärbstätigen gedanklich zu unterscheiden. Dort befinden sich nicht nur Säuglinge und Pensionisten, sondern auch Personen welche vollzeit Eltern sind und nicht erwärbstätig sind und langzeit Arbeitslose welche aufgegeben haben zu suchen. Ein Staat welcher $60\%$ nicht Erwärbstätige hat, und $0\%$ Arbeitslosigkeit deutet auf ein massives langzeit Arbeitslosigkeitsproblem hin. Wir gehen aber nicht auf solche Fälle ein un behandeln die wichtigen Standardfälle. Auch gehen wir hier nicht auf die verschiedenen Definitionen und Zählweisen der Arbeitslosen ein, denn diese sind/waren auch nochmal unterschiedlich z.B. in Österreich und der EU.).
+
+Wir stellen foglende Identität auf:
+$$ \bar{L} \equiv N + U $$
+
+Setzt man nun die Anzahl der Arbeitslosen $U$ ins Verhältnis zur gesamten Zahl der Erwerbspersonen $\bar{L}$, erhält man die \textbf{Arbeitslosenquote} $u$:
+$$ u = \frac{U}{L} $$
+
+\textbf{Anmerkung für technisch Genaue!} Technisch gesehen ist der Ausdruck der Arbeitslosen\textbf{rate} nicht korrekt. 
+
+Kurfassung der folgenden Diskussion: TLDR; Kann ich sagen "Größe \textbf{pro Zeitspanne}" ist es eine Rate. Kann ich sagen "Größe \textbf{während} einem \textbf{Zeitpunkt}" ist es eine Quote. Arbeitslosen\textbf{quote} ist deshalb der Korrekte Begriff.
+
+\begin{itemize}
+    \item \textbf{Quote (Bestandsgröße bezogen auf Bestandsgröße):} Setzt eine Teilmenge in ein Verhältnis zu ihrer Grundgesamtheit ($U_t \subseteq L_t$). Die Arbeitslosenquote misst einen statischen Anteil zu exakt einem Stichtag $t$:
+    $$ u_t = \frac{U_t}{L_t} $$
+    Wir vergleichen hier nicht unterschiedliche Zeitpunkte $ \left[\frac{\text{Personen}}{\text{Personen}}\right] = \% $
+    Das Ergebnis ist dimensionslos und kann als $\%$ interpretiert werden.
+    
+    \item \textbf{Rate (Stromgröße bezogen auf Bestandsgröße und Zeit):} Misst Ereignisse oder eine Veränderung pro Zeiteinheit. Bei einer echten Rate steht die verstreichende Zeit ($\Delta t$) zwingend als Einheit im Nenner. Eine klassische Rate (wie z.\,B. die Jobverlustrate $s_t$) berechnet sich als $\frac{\Delta U_t}{N_{t-1} \cdot \Delta t}$. Also $ \left[\frac{\text{Personen}}{\text{Personen} \cdot \text{Zeitspanne}}\right] = \left[\frac{\%}{\text{Zeitspanne}}\right] $
+    Das Ergebnis hat eine zeitliche Dimension (z.\,B. $\%$ \textit{pro Monat} oder $\%$ \textit{pro Jahr}). Da bei der Berechnung von $u_t$ die Zeitspanne $\Delta t$ im Nenner fehlt und keine "Ereignisse pro Zeit" gemessen werden, ist es keine Rate.
+\end{itemize}
+
+Diese Erwerbspersonen umfassen exakt die Summe aus den \textbf{Erwerbstätigen} ($N$), also den Menschen, die aktuell einer bezahlten Arbeit nachgehen, und den \textbf{Arbeitslosen} ($U$), die keine Arbeit haben, aber aktiv danach suchen. Es gilt also die Identität:
+$$ \bar{L} = N + U $$
+Setzt man nun die Zahl der Arbeitslosen ins Verhältnis zur gesamten Zahl der Erwerbspersonen, erhält man die \textbf{Arbeitslosenquote}:
+$$ u = \frac{U}{\bar{L}} $$
+Dies verdeutlicht, dass die Arbeitslosigkeit immer nur als Anteil derjenigen gemessen wird, die durch ihre Erwerbstätigkeit oder aktive Suche tatsächlich Teil des Arbeitsmarktes der Gesamtbevölkerung sind. Wir können nun auch einen Zusammenhang zwischen den \textbf{Erwerbstätigen} $N$ und der Arbeitslosenquote $u$ finden. Diese ist 
+$$u = \frac{U}{\bar{L}} \implies u = \frac{\bar{L}-N}{\bar{L}}  \equiv u = 1-\frac{N}{\bar{L}}$$. Wir sehen also ein Anstieg der Erwärbsttigen $N$ verringert die Arbeitslosigkeit $u$ und umgekehrt. Wir behanlten uns diese Verbindung im Kopf, denn wir drücken die Produktion in er kurzen Frist (Konjunktur) nun mit einer Produktionsfunktion aus welche von den Erwärbstätigen $N$ abhängig ist.
+
+\subsection*{Produktionsfunktion}
+Kurzfristig wird die Produktion $Y$ von der gesamtwirtschaftlichen Güternachfrage $Z$ bestimmt ($Y=Z$). Wenn wir eine vereinfachte lineare Produktionsfunktion annehmen, bei der Arbeit $N$ der einzige Produktionsfaktor ist und ein Arbeiter genau eine Gütereinheit produziert, gilt:
+$$ Y = [\Tilde{F}(N) = N] = Z $$
+\textbf{Die Logik dahinter:} Wenn sich kurzfristig die Nachfrage $Z$ ändert (z.\,B. durch eine Erhöhung der Staatsausgaben), passen die Unternehmen ihre Produktion $Y$ an. Dafür müssen sie exakt $N$ Arbeitskräfte einstellen. Da die Arbeitslosenquote $u$ direkt von der Beschäftigung $N$ abhängt $u=1-\frac{N}{\bar{L}}$, ändert sich kurzfristig die Arbeitslosenquote $u_t$. 
+\textbf{Wichtig:} Die nun als nächses definierte natürliche Arbeitslosenquote $u_n$ ändert sich durch Nachfrageschwankungen ($Z$) \textbf{nicht}! $u_n$ hängt isoliert von den Konstanten des Arbeitsmarktes ($m$ und $z$) ab.
+
+\subsection*{Verschieben und Bewegen der WS- und PS-Kurve}
+Das Gleichgewicht am Arbeitsmarkt ergibt sich aus dem Zusammenspiel von Arbeitnehmer:innen (WS) und Unternehmen (PS):
+\begin{itemize}
+    \item \textbf{Lohnsetzungsgleichung (WS):} $\frac{W}{P^e} = F(u, z)$. Sie beschreibt den geforderten Reallohn der Arbeitnehmer:innen.
+    \item \textbf{Preissetzungsgleichung (PS):} $\frac{W}{P} = \frac{1}{1+m}$. Sie beschreibt den Reallohn, den Unternehmen zu zahlen bereit sind, nachdem sie ihren Gewinnaufschlag (Mark-up) verlangt haben.
+\end{itemize}
+\textbf{Achtung!} $F(N)$ aus der WS Gleichung hat nichts mit $\Tilde{F}(N)$ mit der Produktionsfunktion aus dem Gütermarkt zu tun.
+
+\begin{figure}[H] 
+\centering
+\begin{tikzpicture}[scale=0.9]
+    % Achsen
+    \draw[<->, thick] (0,5.5) node[above] {Reallohn $\frac{W}{P}$} -- (0,0) -- (7,0) node[right] {Arbeitslosenquote $u$};
+    
+    % PS Kurve
+    \draw[red, thick] (0,3) node[left] {$PS$} -- (6.5,3) node[right] {$\frac{1}{1+m}$};
+    
+    % WS Kurve
+    \draw[blue, thick] (0,5) -- (6,1) node[right] {$WS(z)$};
+    
+    % Gleichgewicht
+    \coordinate (E) at (3.27,3);
+    \draw[dotted, thick] (E) -- (3.27,0) node[below] {$u_n$};
+    
+    \fill (E) circle (2pt) node[above right] {A ($P=P^e$)};
+    
+    \node at (3.5, -0.6) {\textbf{Das WS-PS-Gleichgewicht am Arbeitsmarkt}};
+\end{tikzpicture}
+\end{figure}
+
+Wir erhalten einen Schnittpunkt im Diagramm, wenn wir $P^e=P$ haben. Das bedeutet die Prognose der Gewerktschaften ist auch jene die eingetreten ist. Diesen Punkt ist jener der natürlichen Arbeitslosigkeit, denn in dieser gibt es keinen Druck auf die Inflation bzw. auf das Preisniveau. Wir betrachen dies näher in der nächsten Sektion. Da die Unternehmen sehr pragmatisch mit dem Preisnivau umgehen (egal was für Lohniveau herrscht wir schalgen einfach was drauf $m$ und erhöhen die Preise) sind die Gewekrschaften an dem Preisniveau der Zukunft interessiert und nicht die Unternehmen. Wenn sich die exogenen Konstanten ändern, verschieben sich die Kurven und wir bewegen uns \textit{entlang} der jeweils anderen Kurve in ein neues Gleichgewicht ($u_n$):
+\begin{itemize}
+    \item \textbf{Ändert sich $z$:} Die WS-Kurve verschiebt sich. Wir wandern \textbf{auf der horizontalen PS-Kurve} nach links oder rechts. Der gleichgewichtige Reallohn bleibt gleich, aber $u_n$ passt sich an.
+    \item \textbf{Ändert sich $m$:} Die PS-Kurve verschiebt sich nach oben oder unten. Wir wandern \textbf{entlang der fallenden WS-Kurve}. Sowohl der Reallohn als auch $u_n$ ändern sich.
+\end{itemize}
+
+\subsection*{Die natürliche/strukturelle Arbeitslosenquote}
+Wir schauen uns zwei Herangehensweisen, um die natürliche Arbeitslosenquote ($u_n$) zu definieren. Beide Konzepte führen jedoch zum selben analytischen Ergebnis.
+
+\textbf{Variante 1: Verteilungskampf ($W/P$ vs. $W/P^e$)}\\
+Die natürliche Arbeitslosenquote ist jenes Niveau der Arbeitslosigkeit, bei dem der von den Arbeitnehmer:innen (bzw. Gewerkschaften) \textbf{erwarteten} Reallohn ($W/P^e$) exakt dem von den Unternehmen \textbf{tatsächlichen} Reallohn ($W/P$) entspricht. Die Bedingung lautet somit: $W/P^e = W/P \iff F(u, z) = \frac{1}{1 + m} \iff \text{WS schneidet PS}$. Diese Perspektive verdeutlicht den Verteilungskampf zwischen Arbeitnehmer:innen und Arbeitgebern. Arbeitgeber wollen wenn Sie startk sind so viel es geht an Reallohn $W/P$ erhalten und Unternehmen erhöhen die Preise in diesem Fall. Unternehmen werden in dieser Interpretation als pragmatisch und reaktiv angenommen (keine Erwartungen der Preise) und Arbeitnehmer:innen als fordernd und aktiv angenommen (haben Erwartungen der Preise). Bei $u_n$ herrscht eine Art instabiler Ruhephase in der beide haben keine Gründe die Löhne bzw. Preise anzupassen.
+
+\vspace{0.5cm}
+\textbf{Variante 2: Preiserwartungen ($P$ vs. $P^e$)}\\
+Die natürliche Arbeitslosenquote wird nicht als Verteilungskamp sonder als jenen Zustand, in dem das \textit{tatsächliche} Preisniveau ($P$) mit dem von den Lohnsetzern \textit{erwarteten} Preisniveau ($P^e$) übereinstimmt. Eine Art Konsens. $W/P^e = W/P \iff P = P^e \iff \text{WS schneidet PS}$
+
+Was passiert nun bei Abweichungen von der natürlichen Arbeitslosenquote? Grafisch wird $u_n$ durch den Schnittpunkt der Lohnsetzungs- (WS) und Preissetzungskurve (PS) bestimmt. Weicht die tatsächliche Arbeitslosenquote ($u$) von diesem Niveau ab passiet folgendes.
+
+\subsubsection*{Arbeitslosigkeit unter dem natürlichen Niveau ($u < u_n$)}
+Befindet sich die Wirtschaft links vom Schnittpunkt, gilt $W/P^e > W/P \iff P^e < P$. Die Logik dahinter ist ...
+
+\begin{itemize}
+    \item Aufgrund der geringen Arbeitslosigkeit ist die Verhandlungsposition der Arbeitnehmer:innen stark (,,zu gut``). Sie setzen hohe Nominallöhne $W$ durch.
+    \item Die Unternehmen wälzen diese gestiegenen Lohnkosten über ihren Gewinnaufschlag in die Preise über.
+    \item Im Ergebnis ist das Preisniveau ($P$) höher als ursprünglich erwartet ($P^e$). Folglich liegt der tatsächlich realisierte Reallohn ($W/P$) unter dem, was die Arbeitnehmer:innen bei Vertragsabschluss angestrebt hatten ($W/P^e$).
+    \item Bei der nächsten Lohnrunde werden die Arbeitnehmer:innen ihre Inflationserwartungen ($P^e$) nach oben anpassen und noch höhere Nominallöhne $W$ fordern, was wiederum die Preise $P$ treibt -- eine \textbf{Lohn-Preis-Spirale} entsteht. Dieser Prozess endet erst, wenn die Verhandlungsmacht der Arbeitnehmer:innen schwindet. 
+\end{itemize}
+
+Wir werden den Arbeitsmarkt später mit den Gütermarkt und em Geldmarkt in zukünftigen Arbeitsblättern verbinden. Auch hier 2 Variatnen, Im AS-AD-Modell (wird nicht mehr unterrichtet) geschieht eine Schwächung der Arbeitnehmer endogen. Die stetig steigenden Preise dämpfen die gesamtwirtschaftliche Nachfrage, wodurch die Arbeitslosigkeit steigt, bis sie wieder das Gleichgewichtsniveau $u_n$ erreicht hat. Im ISLM-PC-Modell (nächstes Arbeitsblatt) wird dies aber nicht endogen über die Dämpfung der gesamtwirtschaftlichen Nachfrage (im Gegenteil diese Steigt bei $u^N>u_t \iff \pi_t > \pi^e$, sondern über die endogene Reaktion der Zentralbank. Wir haben also wieder eine "Markt passt sich selbständig an, Geldpoltik ist nicht notwendig" vs. eine "Geldpolitik lenkt in ein Ziel, wenn diese nicht reagiert gibts Probleme" Erklärung, wie bei der Geldmengen vs. Zinssteuerung.
+
+\subsubsection*{Arbeitslosigkeit über dem natürlichen Niveau ($u > u_n$)}
+Befindet sich die Wirtschaft rechts vom Schnittpunkt, gilt die umgekehrte Situation $W/P^e < W/P \iff P^e > P$. Die Logik dahinter ist ...
+
+\begin{itemize}
+    \item Die hohe Arbeitslosigkeit schwächt die Verhandlungsposition der Arbeitnehmer:innen (,,zu schlecht``). Sie müssen niedrige Nominallöhne $W$ akzeptieren.
+    \item Aufgrund der gesunkenen Lohnkosten können die Unternehmen (gemäß ihrer Aufschlagskalkulation $P = (1+m)\cdot W$) das Preisniveau $P$ senken.
+    \item Das tatsächliche Preisniveau ($P$) fällt niedriger aus als das erwartet Preisniveau der Arbeitnehmer:innen ($P^e$). \textbf{Achtung!} Dadurch ist der tatsächliche Reallohn ($W/P$) der Beschäftigten dadurch höher als der bei den Verhandlungen erwartete $W/P^e < W/P$), denn das Preisniveau $P$ sinkt ist stärker gesunken als erwartet $P^e$. 
+    \item In den folgenden Lohnverhandlungen werden die Preiserwartungen ($P^e$) nach unten korrigiert. Dies führt zu weiter sinkenden Nominallöhnen $W$ und in der Folge zu weiter sinkenden Preisen $P$. Diese Abwärtsspirale aus sinkenden Löhnen und Preisen stoppt erst, wenn die Arbeitslosigkeit $u$ sinkt und sich die Verhandlungsposition der Arbeitnehmer:innen wieder stärkt. 
+\end{itemize}
+
+Im AS-AD-Modell (wird nicht mehr unterrichtet) sorgt das sinkende Preisniveau für eine Ausweitung der gesamtwirtschaftlichen Nachfrage, was die Produktion ankurbelt und die Arbeitslosigkeit Schritt für Schritt zurück in Richtung $u^N$ drückt. Im ISLM-PC-Modell (nächstes Arbeitsblatt) erzeugt dies eine Deflationäre Erwartung wenn wir sich anpassene Erwartungen der Haushalte zulassen. Diese erhöht den Reazins und begibt die Zentralbank in ein Dilemma der immer näher rückenden realen Zinsuntergrenze. Diese verhindert ein ankurbeln der Nachfrage über die Investitionen druch niedrigere Realzinsen, welche wenn nicht aufgepasst wird immer steigen und nicht mehr einzufangen sind durch konventionelle Geldpolitik. Eine Rückkehr zu $u^N$ ist nicht mehr möglich (mit konventioneller Geldpolitik).
+
+\subsection*{Angebotsschocks ($m$)}
+Der Parameter $m$ (Mark-up) steht für die Marktmacht der Unternehmen. Wenn exogene Faktoren die Produktionskosten drastisch erhöhen (z.\,B. Ölpreiskrisen, Lieferkettenengpässe), wälzen Unternehmen diese Kosten auf die Preise ab. Im Modell wird dies als fiktiver Anstieg des Gewinnaufschlags $m \uparrow$ dargestellt. Dies nennt man einen \textbf{Supply Side Shock} (Angebotsschock). Die PS-Kurve verschiebt sich nach unten, die Reallöhne sinken und $u_n$ steigt.
+
+\textit{Exkurs zur Modellierung:} Solche reinen Angebotsschocks können im \textbf{IS-LM Modell} schwer dargestellt werden, da dieses Modell primär die \textbf{Nachfrageseite} (Güter- und Geldmarkt) abbildet. Ein Angebotsschock verändert nicht direkt die IS-Kurve. In der Theorie wird die Angebotsseite explizit im \textbf{AS-AD Modell} (Aggregate Supply / Aggregate Demand) behandelt, welches wir hier nicht besprechen. Wir werden diese Schocks später elegant im erweiterten \textbf{IS-LM-PC Modell} integrieren, indem wir die Phillipskurve (PC) als Bindeglied nutzen um mittelfristige angebotsseitige Schocks in dem Gütermarkt einzubauen zu können.
+
+\subsection*{Schocks auf Arbeitnehmerseite ($z$)}
+Die Sammelvariable $z$ fasst alle strukturellen Faktoren zusammen, die die Verhandlungsmacht der Arbeitnehmer:innen stärken. Neben der klassischen Dauer und Höhe des Arbeitslosengeldes gehören dazu:
+\begin{itemize}
+    \item \textbf{Starker Kündigungsschutz:} Wenn es für Unternehmen schwer ist, Leute zu entlassen, haben die bestehenden Arbeitnehmer:innen weniger Angst vor Arbeitslosigkeit und fordern höhere Löhne.
+    \item \textbf{Gewerkschaftsmacht:} Eine hohe Tarifbindung oder starke Gewerkschaften setzen höhere Löhne durch.
+    \item \textbf{Mindestlöhne:} Ein hoher gesetzlicher Mindestlohn treibt das generelle Lohnniveau nach unten ab.
+\end{itemize}
+\textbf{Grundregel:} Alles, was $z$ erhöht ($z \uparrow$), führt dazu, dass Arbeitnehmer:innen bei gleicher Arbeitslosigkeit höhere Nominallöhne fordern ($W \uparrow$). Die WS-Kurve verschiebt sich nach oben.
+
+\textbf{Der Potenzialoutput  bzw. natürliches Produktionsniveau $Y_n$:}\\
+Wenn die Arbeitslosigkeit auf ihrem mittelfristigen, natürlichen Niveau ($u_n$) liegt, entspricht auch die Produktion ihrem sogenannten \textbf{potenziellen Output} ($Y_n$). Setzen wir $u_n$ in unsere Gleichung ein, erhalten wir $ Y_n = L(1 - u_n) $ bzw. $u_n = 1-\frac{Y}{L}$. Da $Y_n$ direkt an $u_n$ gekoppelt ist, wird der Potenzialoutput von exakt denselben strukturellen Faktoren determiniert wie die natürliche Arbeitslosenquote. Er hängt ab von:
+\begin{itemize}
+    \item \textbf{Der Marktmacht der Unternehmen ($m$):} Ein höherer Mark-up senkt den Reallohn, erhöht $u_n$ und senkt somit den Potenzialoutput $Y_n$.
+    \item \textbf{Den Arbeitsmarktinstitutionen ($z$):} Mehr Verhandlungsmacht der Arbeitnehmer:innen (z.\,B. durch höheres Arbeitslosengeld) erhöht $u_n$ und senkt $Y_n$.
+    \item \textbf{Der Größe der Erwerbsbevölkerung ($\bar{L}$):} Je mehr Menschen dem Arbeitsmarkt grundsätzlich zur Verfügung stehen, desto höher ist das Produktionspotenzial der Wirtschaft.
+\end{itemize}
+
+Der Potenzialoutput $Y_n$ ist also jene Menge an Gütern, die eine Volkswirtschaft mittelfristig "strukturell" herstellen kann, ohne dass die Inflation steigt oder fällt. Wenn die tatsächliche Nachfrage $Y$ vom Potenzialoutput $Y_n$ abweicht, spricht man von einer \textbf{Outputlücke} (Output Gap), welche direkt an die Überschussarbeitslosigkeit ($u - u_n$) gekoppelt ist.
+
+\subsection*{Arbeitsmarkt zur Phillipskurve als NAIRU interpretiert}
+Der Arbeitsmarkt liefert uns das Fundament für die Phillipskurve. Wenn wir die WS-Gleichung in die PS-Gleichung einsetzen und mathematisch linearisieren (siehe Skriptum), erhalten wir die Phillipskurve:
+$$ \pi_t = \pi_t^e + (m + z) - \alpha u_t $$
+Ersetzen wir hier $m+z$ durch $u_n = \frac{m+z}{\alpha} \implies (m+z) = u_n \cdot \alpha $, lässt sich die Formel umschreiben zu:
+$$ \pi_t - \pi_t^e = -\alpha(u_t - u_n) $$
+Hier wird das Konzept der \textbf{NAIRU} (Non-Accelerating Inflation ----- Sprechpause ----- Rate of Unemployment) sichbar: $u_n$ ist exakt die Arbeitslosenquote, bei der die tatsächliche Inflation den Erwartungen entspricht ($\pi_t = \pi_t^e$) und sich die Inflation somit nicht beschleunigt.
+
+\begin{itemize}
+    \item \textbf{Boom ($u_t < u_n$):} Die Wirtschaft ist überausgelastet. Die Verhandlungsmacht der Arbeiter ist hoch, Löhne steigen, Unternehmen erhöhen Preise $\implies$ \textbf{Inflation steigt} ($\pi_t > \pi_t^e$).
+    \item \textbf{Rezession ($u_t > u_n$):} Die Wirtschaft ist unterausgelastet. Die Verhandlungsmacht der Arbeiter ist niedrig, Löhne sinken, Unternehmen verringern Preise $\implies$ \textbf{Inflation sinkt} ($\pi_t < \pi_t^e$).
+\end{itemize}
+
+Inflationdruck entsteht also durch Abweichungen der natürlichen Größen. 
+
+Um $Y$ hier einzubauen verwenden wir die oben hergeleitete Verbindung von $u_t=1-\frac{Y_t}{L_t}$ und $u^N=1-\frac{Y^N}{L_t}$
+
+\begin{align*}
+\pi_t-\pi_t^e &= -\alpha(u_t-u^N) \\
+\pi_t-\pi_t^e &= \alpha(u^N-u_t) \\
+\pi_t-\pi_t^e &= \alpha\left[ \left(1-\frac{Y^N}{L_t}\right) - \left(1-\frac{Y_t}{L_t}\right) \right] \\
+\pi_t - \pi_t^e &= \alpha \left[ 1 - \frac{Y^N}{L_t} - 1 + \frac{Y_t}{L_t} \right] \\
+\pi_t - \pi_t^e &= \alpha \left[ - \frac{Y^N}{L_t} + \frac{Y_t}{L_t} \right] \\
+\pi_t - \pi_t^e &= \alpha \left[ \frac{Y_t - Y^N}{L_t} \right] \\
+\pi_t - \pi_t^e &= \frac{\alpha}{L_t} (Y_t - Y^N) \\
+\pi_t - \pi_t^e &= \hat{\alpha} (Y_t - Y^N)
+\end{align*}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    % --- Panel 1: PC als NAIRU im u-Raum ---
+    \begin{scope}[xshift=0cm]
+        % Y-Achse (Abweichung der Inflation)
+        \draw[<->, thick] (0,6) node[above] {$\pi_t - \pi^e_t$} -- (0,0);
+        
+        % X-Achse (Nulllinie, bei y=3)
+        \draw[->, thick] (0,3) node[left] {$0$} -- (6.5,3) node[right] {$u_t$};
+        
+        % PC Kurve (fallend)
+        \draw[blue, thick] (0.5,5.5) -- (5.5,0.5) node[right] {$PC$};
+        
+        % Natürliches Niveau (Schnittpunkt mit der Nulllinie)
+        \coordinate (E1) at (3,3);
+        \draw[dotted, thick] (E1) -- (3,0) node[below] {$u_n$};
+        \fill (E1) circle (2pt) node[above right] {Bei 0 ist $u_n$ (A)};
+        
+        % Beschriftungen Boom / Rezession
+        \node[align=center, text=red] at (1.5, 4.8) {\textbf{Boom}\\$u_t < u_n$\\$\pi_t > \pi^e_t$};
+        \node[align=center, text=green!50!black] at (4.5, 1.2) {\textbf{Rezession}\\$u_t > u_n$\\$\pi_t < \pi^e_t$};
+        
+        \node at (3, -1.5) {\textbf{Phillipskurve in der $(\pi-\pi^e,u)$}};
+    \end{scope}
+
+    % --- Panel 2: PC als NAIRU im Y-Raum ---
+    \begin{scope}[xshift=9cm]
+        % Y-Achse (Abweichung der Inflation)
+        \draw[<->, thick] (0,6) node[above] {$\pi_t - \pi^e_t$} -- (0,0);
+        
+        % X-Achse (Nulllinie, bei y=3)
+        \draw[->, thick] (0,3) node[left] {$0$} -- (6.5,3) node[right] {$Y_t$};
+        
+        % PC Kurve (steigend)
+        \draw[blue, thick] (0.5,0.5) -- (5.5,5.5) node[right] {$PC$};
+        
+        % Natürliches Niveau (Schnittpunkt mit der Nulllinie)
+        \coordinate (E2) at (3,3);
+        \draw[dotted, thick] (E2) -- (3,0) node[below] {$Y_n$};
+        \fill (E2) circle (2pt) node[above left] {(A) Bei 0 ist $Y_n$};
+        
+        % Beschriftungen Boom / Rezession
+        \node[align=center, text=green!50!black] at (1.5, 1.2) {\textbf{Rezession}\\$Y_t < Y_n$\\$\pi_t < \pi^e_t$};
+        \node[align=center, text=red] at (4.5, 4.8) {\textbf{Boom}\\$Y_t > Y_n$\\$\pi_t > \pi^e_t$};
+        
+        \node at (3, -1.5) {\textbf{Phillipskurve in der $(\pi-\pi^e,Y)$ Ebene)}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+\textbf{Anmerkung!} Wenn sich die Inflationserwartungen ändern ist folgendes diagramm besser geeignet. Wir haben hier nicht die Abweichung der Inflation zur Erwartung dargestellt auf der y-Achse sondern nur das Niveau der Inflation. Algebraisch einfach aus $\pi_t - \pi_t^e = -\alpha(u_t - u_n)$ wurde $\pi_t = \underbrace{\pi_t^e - \alpha \cdot u_n}_{d} \underbrace{- \alpha u_t}_{-k \cdot x}$.
+Welche man wählt, hängt davon ab, wie man die \textbf{Inflationserwartungen ($\pi^e_t$)} analysieren möchte.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    % --- Panel 1: PC im u-Raum ---
+    \begin{scope}[xshift=0cm]
+        % Achsen
+        \draw[<->, thick] (0,5.5) node[above] {$\pi_t$} -- (0,0) -- (6,0) node[right] {$u_t$};
+        
+        % PC Kurve (fallend)
+        \draw[blue, thick] (1,5) -- (5,1) node[right] {$PC$};
+        
+        % Erwartete Inflation
+        \draw[dotted, thick] (0,3) node[left] {$\pi^e_t$} -- (5.5,3);
+        
+        % Natürliches Niveau
+        \coordinate (E1) at (3,3);
+        \draw[dotted, thick] (E1) -- (3,0) node[below] {$u_n$};
+        
+        \fill (E1) circle (2pt) node[above right] {A};
+        
+        \node at (3, -1.5) {\textbf{Phillipskurve im $u$-Raum}};
+    \end{scope}
+
+    % --- Panel 2: PC im Y-Raum ---
+    \begin{scope}[xshift=9cm]
+        % Achsen
+        \draw[<->, thick] (0,5.5) node[above] {$\pi_t$} -- (0,0) -- (6,0) node[right] {$Y_t$};
+        
+        % PC Kurve (steigend)
+        \draw[blue, thick] (1,1) -- (5,5) node[right] {$PC$};
+        
+        % Erwartete Inflation
+        \draw[dotted, thick] (0,3) node[left] {$\pi^e_t$} -- (5.5,3);
+        
+        % Natürliches Niveau
+        \coordinate (E2) at (3,3);
+        \draw[dotted, thick] (E2) -- (3,0) node[below] {$Y_n$};
+        
+        \fill (E2) circle (2pt) node[above left] {A};
+        
+        \node at (3, -1.5) {\textbf{Phillipskurve im $Y$-Raum}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+Die Darstellung mit $\pi_t$ auf der y-Achse ($\pi_t$ in Abhängigkeit von $u_t$) nutzen wir, wenn wir das \textbf{absolute Niveau} der Inflation betrachten und einen spezifischen, fixen Wert für die Erwartungen (z.\,B. verankerte Erwartungen bei $\bar{\pi}^e = 2\%$) annehmen. Wir verwenden diese Grafik, um zu zeigen, was passiert, wenn sich die Erwartungen \textbf{ändern}. Steigt die Inflationserwartung $\pi^e_t$ der Haushalte plötzlich an, verschiebt sich die \textit{gesamte} PC-Kurve im Diagramm nach oben (für denselben Wert von $u_t$ wird nun eine höhere Inflation $\pi_t$ realisiert). Jede gezeichnete Kurve im Diagramm steht also für ein spezifisches Erwartungsniveau. Die Darstellung mit $\pi_t - \pi^e_t$ auf der y-Achse (NAIRU) nutzen wir, wenn wir vom absoluten Niveau abstrahieren und uns nur für die \textbf{Beschleunigung bzw. den Inflationsdruck} interessieren. Hier verschiebt sich bei einer Änderung der Erwartungen \textit{keine} Kurve, da die Erwartungen bereits in der y-Achse mathematisch "herausgerechnet" wurden. Diese Darstellung ist ideal, um rein strukturelle Konzepte wie die NAIRU, die Outputlücke oder das Opferverhältnis (Sacrifice Ratio) zu analysieren. Die Nulllinie ($0$ auf der y-Achse) markiert hierbei immer exakt das natürliche Gleichgewicht ($u_n$ bzw. $Y_n$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % =========================================================
+    % Panel 1: Absolute Inflation (Verschiebung der Kurve)
+    % =========================================================
+    \begin{scope}[xshift=0cm]
+        % Achsen
+        \draw[<->, thick] (0,6) node[above] {$\pi_t$} -- (0,0) -- (6.5,0) node[right] {$u_t$};
+        
+        % PC Kurven (für verschiedene Erwartungen)
+        \draw[blue, thick] (0.5,3.5) -- (5.5,0.5) node[right] {$PC_0 (\pi^e_0 = 2\%)$};
+        \draw[blue, thick, dashed] (0.5,5.5) -- (5.5,2.5) node[right] {$PC_1 (\pi^e_1 = 4\%)$};
+        
+        % Natürliches Niveau
+        \draw[dotted, thick] (3,0) node[below] {$u_n$} -- (3,6);
+        
+        % Erwartungen auf y-Achse
+        \draw[dotted, thick] (0,1.7) node[left] {$2\%$} -- (3,1.7);
+        \draw[dotted, thick] (0,3.7) node[left] {$4\%$} -- (3,3.7);
+        
+        % Schnittpunkte A und B
+        \fill (3,1.7) circle (2pt) node[below left] {A};
+        \fill (3,3.7) circle (2pt) node[above right] {B};
+        
+        % Verschiebungspfeil
+        \draw[->, thick, red] (1.5, 2.9) -- (1.5, 4.9);
+        \node[red, right] at (1.5, 3.9) {$\pi^e_t \uparrow$};
+        
+        \node at (3, -1.5) {\textbf{1. Erwartungserweiterte PC}};
+    \end{scope}
+
+    % =========================================================
+    % Panel 2: NAIRU-Darstellung (Keine Verschiebung)
+    % =========================================================
+    \begin{scope}[xshift=9cm]
+        % Y-Achse (Abweichung / Inflationsdruck)
+        \draw[<->, thick] (0,6) node[above] {$\pi_t - \pi^e_t$} -- (0,0);
+        
+        % X-Achse (Nulllinie, bei y=3)
+        \draw[->, thick] (0,3) node[left] {$0$} -- (6.5,3) node[right] {$u_t$};
+        
+        % PC Kurve (nur EINE Kurve für alle Erwartungsniveaus!)
+        \draw[blue, thick] (0.5,5.5) -- (5.5,0.5) node[right] {$PC$};
+        
+        % Natürliches Niveau (Schnittpunkt mit der Nulllinie)
+        \draw[dotted, thick] (3,0) node[below] {$u_n$} -- (3,3);
+        
+        % Schnittpunkt A und B sind hier identisch!
+        \fill (3,3) circle (2pt) node[above right] {A, B};
+        
+        % Textbox zur Erklärung
+        \node[draw, align=left, fill=gray!10] at (3, 9) {
+            Egal ob $\pi^e_t = 2\%$ oder $4\%$,\\
+            die Kurve bleibt identisch.\\
+            Die Erwartungen sind hier in\\
+            der y-Achse "herausgerechnet".
+        };
+        
+        \node at (3, -1.5) {\textbf{2. PC als NAIRU}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Warum ändert eine Steuerreform ($T$) nicht die strukturelle Arbeitslosigkeit?}
+Steuern $T$ beeinflussen das verfügbare Einkommen der Haushalte ($Y-T$). Eine Steuersenkung kurbelt den Konsum an, die Güternachfrage $Z$ steigt. Gemäß $Y=Z=N$ steigt kurzfristig die Beschäftigung, und die aktuelle Arbeitslosigkeit $u_t$ sinkt.
+Aber: Das strukturelle Gleichgewicht $u_n$ wird \textbf{ausschließlich} durch den Schnittpunkt von WS- und PS-Kurve bestimmt. Weder die Marktmacht der Unternehmen ($m$) noch die Arbeitsmarktinstitutionen ($z$) ändern sich durch eine Einkommensteuerreform. Die natürliche Arbeitslosigkeit bleibt somit völlig unberührt. Die Wirtschaft kehrt mittelfristig immer wieder zu $u_n$ zurück, jedoch bei einem höheren Zins- oder Preisniveau. Das Problem ist also, dass die neue Nachfrage nur die Preise erhöht und nicht nachhaltig die Produktion. Wir produzieren also über dem sogenannten Produktionspotential, was kurzfristig geht, aber mittelfristig zu überproportionalen Preiserhöhungen in unserem Modell in der Form einer Lohnpreis Spirale, das zukünftige Zinsnieveau erhöht und somit Nachfrage wieder zerstört. Wir kehren zu dem natürlichen Gleichgewicht beim Produktionspotential wieder zurück. \textbf{Anmekrung!} Es ist nicht so einfach in der echten Welt bei Unterauslastung (z.B. Deutschland seit 2020) wieder zum Prodkutionspotential zu kommen. Dieses ist in der echten Welt nämlich endogen bestimmt und nicht exogen durch rein strukturelle Parameter. Dieses kann sich auch durch z.B. fehlende Investitionen langfristig verringen.
+
+\newpage
+\section{Arbeitsmarkt}
+\subsection{Beispiel}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $W, P, u$.\\
+\textbf{Exogen:} $z, m, \bar{P}^e$.
+
+\textbf{Algebraische Vorüberlegung WS-PS-Modell:}\\
+Die Lohnsetzungsgleichung (WS-Kurve) ist gegeben durch $W = \bar{P}^e F(u, z)$. Teilen wir durch das erwartete Preisniveau, erhalten wir den erwarteten Reallohn:
+$$ \frac{W}{\bar{P}^e} = F(u, z) $$
+Die Preissetzungsgleichung (PS-Kurve) lautet $P = (1+m)W$. Umgeformt auf den Reallohn ergibt dies:
+$$ \frac{W}{P} = \frac{1}{1+m} $$
+Im mittelfristigen Gleichgewicht entsprechen die Preiserwartungen dem tatsächlichen Preisniveau ($P = \bar{P}^e$). Gleichsetzen liefert die \textbf{natürliche Arbeitslosenquote} $u_n$:
+$$ F(u_n, z) = \frac{1}{1+m} $$
+
+Welche der Möglichkeiten treffen zu?
+\begin{enumerate}[(a)]
+	\item \textbf{Falsch.} Wenn die Arbeitslosenquote $u$ steigt, sinkt die Verhandlungsmacht der Arbeitnehmer:innen. Sie akzeptieren niedrigere Löhne, um ihren Arbeitsplatz zu behalten. Daher erwarten wir, dass die Nominallöhne $W$ \textit{sinken}, nicht steigen (die WS-Kurve ist negativ geneigt).
+	\item \textbf{Falsch.} Die Variable $z$ (z.B. Arbeitslosengeld) verschiebt die Lohnsetzungsgleichung $F(u, z)$. Eine Änderung von $z$ führt zu einem neuen Schnittpunkt mit der PS-Kurve und verändert somit die natürliche Arbeitslosenquote $u_n$ sehr wohl.
+	\item \textbf{Wahr.} Wenn $z$ sinkt (kürzere Anspruchsdauer), sinkt die Verhandlungsmacht bzw. der Reservationslohn der Arbeitnehmer:innen. Die WS-Kurve verschiebt sich nach unten/links. Bei gegebenem Mark-up $m$ führt dies zu einer geringeren natürlichen Arbeitslosenquote $u_n$.
+	\item \textbf{Falsch.} Die PS-Kurve zeigt genau diese Beziehung: Der Reallohn ist $\frac{W}{P} = \frac{1}{1+m}$. Je höher der Mark-up $m$, desto niedriger ist der Reallohn, den die Unternehmen zu zahlen bereit sind.
+	\item \textbf{Falsch.} Eine Erhöhung von $z$ erhöht die Verhandlungsmacht der Arbeitnehmer:innen (höherer Reservationslohn). Die WS-Kurve verschiebt sich nach oben/rechts. Um das Gleichgewicht wiederherzustellen, muss die natürliche Arbeitslosigkeit $u_n$ \textit{steigen}, nicht sinken.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Achsen
+    \draw[<->, thick] (0,6) node[above] {$\frac{W}{P}$} -- (0,0) -- (7,0) node[right] {$u$};
+    
+    % PS Kurve
+    \draw[red, thick] (0,3) node[left] {$PS_0 = \frac{1}{1+m}$} -- (6.5,3);
+    
+    % WS Kurven
+    \draw[blue, thick] (0.5,5) -- (5.5,1) node[right] {$WS_0 (z_0)$};
+    \draw[blue, thick, dashed] (0.5,3.5) -- (4,0.7) node[below right] {$WS_1 (z_1 < z_0)$};
+    
+    % Gleichgewichte
+    \coordinate (A) at (3,3);
+    \coordinate (B) at (1.43,3);
+    
+    \draw[dotted, thick] (A) -- (3,0) node[below] {$u_{n0}$};
+    \draw[dotted, thick] (B) -- (1.43,0) node[below] {$u_{n1}$};
+    
+    \fill (A) circle (2pt) node[above right] {A};
+    \fill (B) circle (2pt) node[above left] {B};
+    
+    \draw[->, thick, gray] (2.8,4) -- (1.5,2.7);
+    
+    % Kausalkette Box für (c)
+    \node[draw, align=left, fill=gray!10] at (10, 4) {
+        \textbf{Kausalkette zu (c):}\\
+        $z \downarrow \implies WS \text{ nach unten}$\\
+        $\implies W \downarrow \text{ bei jedem } u$\\
+        Da $\frac{W}{P}$ durch PS fixiert ist:\\
+        $\implies u_n \downarrow$ (Bewegung auf PS)
+    };
+\end{tikzpicture}
+\end{center}
+
+
+\subsection{Beispiel}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $W, P, u_n$.\\
+\textbf{Exogen:} $z$ (implizit in $1,05$), $m$.
+
+\textbf{Algebraische Lösung:}\\
+Gegeben ist die Lohnsetzungsgleichung (WS): $\frac{W}{P} = 1,05 - 2u$ und die Preissetzung (PS): $P = (1+m)W \implies \frac{W}{P} = \frac{1}{1+m}$.
+
+\textbf{Situation 1: $m_0 = 15\% = 0,15$}
+\begin{align*}
+    1,05 - 2u_{n0} &= \frac{1}{1 + 0,15} = \frac{1}{1,15} \approx 0,8696 \\
+    2u_{n0} &= 1,05 - 0,8696 = 0,1804 \\
+    u_{n0} &= 0,0902 \quad \implies \quad \textbf{9,02\%}
+\end{align*}
+
+\textbf{Situation 2: $m_1 = 10\% = 0,10$}
+\begin{align*}
+    1,05 - 2u_{n1} &= \frac{1}{1 + 0,10} = \frac{1}{1,10} \approx 0,9091 \\
+    2u_{n1} &= 1,05 - 0,9091 = 0,1409 \\
+    u_{n1} &= 0,07045 \quad \implies \quad \textbf{7,05\%}
+\end{align*}
+
+\textbf{Diskussion:}\\
+Ein geringerer Mark-up $m$ bedeutet, dass die Unternehmen weniger Marktmacht haben und ihre Preise näher an den Grenzkosten setzen. Dadurch steigt der Reallohn $\frac{W}{P}$, der in der Wirtschaft gezahlt wird, an (die PS-Kurve verschiebt sich nach oben). Ein höherer Reallohn motiviert mehr Arbeitskräfte bzw. erfordert ein niedrigeres Arbeitslosigkeitsniveau, um die Lohnforderungen mit dem neuen, höheren Preisniveau-bereinigten Lohn in Einklang zu bringen. Die natürliche Arbeitslosenquote sinkt.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Achsen
+    \draw[<->, thick] (0,6) node[above] {$\frac{W}{P}$} -- (0,0) -- (7,0) node[right] {$u$};
+    
+    % WS Kurve
+    \draw[blue, thick] (0.5,5) -- (5.5,1) node[right] {$WS$};
+    
+    % PS Kurven
+    \draw[red, thick] (0,2.5) node[left] {$PS_0 (m_0=15\%)$} -- (6.5,2.5);
+    \draw[red, thick, dashed] (0,3.5) node[left] {$PS_1 (m_1=10\%)$} -- (6.5,3.5);
+    
+    % Gleichgewichte
+    \coordinate (A) at (3.62,2.5);
+    \coordinate (B) at (2.37,3.5);
+    
+    \draw[dotted, thick] (A) -- (3.62,0) node[below] {$9,02\%$};
+    \draw[dotted, thick] (B) -- (2.37,0) node[below] {$7,05\%$};
+    
+    \fill (A) circle (2pt) node[above right] {A};
+    \fill (B) circle (2pt) node[above right] {B};
+    
+    \draw[->, thick, gray] (4.5,2.7) -- (4.5,3.3);
+    
+    \node[draw, align=left, fill=gray!10] at (10, 3) {
+        \textbf{Kausalkette:}\\
+        $m \downarrow \implies P \downarrow \implies \frac{W}{P} \uparrow$\\
+        PS-Kurve verschiebt sich nach oben.\\
+        Bewegung entlang der WS-Kurve.\\
+        $\implies u_n \downarrow$
+    };
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section{Die Phillipskurve und Inflationserwartungen}
+
+\subsection{Beispiel}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $\pi_t, u_t, u_n$.\\
+\textbf{Exogen:} $m, z, \alpha, \bar{\pi}^e_t$.
+
+\textbf{Algebraische Herleitung der natürlichen Arbeitslosenquote $u_n$:}\\
+Die natürliche Arbeitslosenquote ist jenes Niveau, bei dem die tatsächliche Inflation den Erwartungen entspricht ($\pi_t = \bar{\pi}^e_t$).
+\begin{align*}
+    \bar{\pi}^e_t &= \bar{\pi}^e_t + (m+z) - \alpha u_n \\
+    0 &= (m+z) - \alpha u_n \\
+    u_n &= \frac{m+z}{\alpha}
+\end{align*}
+
+Welches Ereignis führt zu einer \textbf{niedrigeren} natürlichen Rate $u_n$?
+\begin{enumerate}[(i)]
+    \item \textbf{Nein.} Ein höherer mark-up $m \uparrow$ erhöht den Zähler, $u_n$ steigt.
+    \item \textbf{Nein.} $\pi_t$ ist endogen. Eine Veränderung der aktuellen Inflation ändert $u_n$ nicht, sondern resultiert aus einer Abweichung von $u_n$.
+    \item \textbf{Nein.} Ein höheres $z \uparrow$ (z.B. Arbeitslosengeld) erhöht den Zähler, $u_n$ steigt.
+    \item \textbf{Nein.} Die Inflationserwartung $\bar{\pi}^e_t$ kürzt sich bei der Berechnung von $u_n$ heraus, sie verschiebt nur die kurzfristige Phillipskurve.
+    \item \textbf{Ja.} Ein höherer Wert für die Reagibilität $\alpha \uparrow$ vergrößert den Nenner, folglich \textbf{sinkt} die natürliche Arbeitslosenquote $u_n$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Achsen
+    \draw[<->, thick] (0,6) node[above] {$\pi_t$} -- (0,0) -- (7,0) node[right] {$u_t$};
+    
+    % PC Kurven
+    \draw[blue, thick] (1,5) -- (5,1) node[right] {$PC_0 (\alpha_0)$};
+    \draw[blue, thick, dashed] (1,4) -- (3,0) node[right] {$PC_1 (\alpha_1 > \alpha_0)$};
+    
+    % Erwartete Inflation
+    \draw[dotted, thick] (0,3) node[left] {$\bar{\pi}^e_t$} -- (6,3);
+    
+    % Natürliche Arbeitslosigkeit
+    \coordinate (A) at (3,3);
+    \coordinate (B) at (1.5,3);
+    
+    \draw[dotted, thick] (A) -- (3,0) node[below] {$u_{n0}$};
+    \draw[dotted, thick] (B) -- (1.5,0) node[below] {$u_{n1}$};
+    
+    \fill (A) circle (2pt) node[above right] {A};
+    \fill (B) circle (2pt) node[above right] {B};
+    
+    \node[draw, align=left, fill=gray!10] at (10, 3) {
+        \textbf{Kausalkette (v):}\\
+        $\alpha \uparrow \implies$ PC wird steiler.\\
+        Löhne reagieren stärker auf $u$.\\
+        Schnittpunkt mit $\pi_t = \bar{\pi}^e_t$ wandert\\
+        nach links $\implies u_n \downarrow$
+    };
+\end{tikzpicture}
+\end{center}
+
+\subsection{Beispiel}
+
+Gegeben: $\pi_t = \bar{\pi}^e_t + 0,1 - 2u_t$.
+
+\textbf{(a) Wie hoch ist die natürliche Arbeitslosenquote?}
+Wir setzen im mittelfristigen Gleichgewicht $\pi_t = \bar{\pi}^e_t$:
+\begin{align*}
+    0 &= 0,1 - 2u_n \\
+    2u_n &= 0,1 \\
+    u_n &= 0,05 \quad \implies \quad \textbf{5\%}
+\end{align*}
+Die Phillipskurve lässt sich also umschreiben als: $\pi_t - \bar{\pi}^e_t = -2(u_t - u_n)$.
+
+\textbf{(b) Inflation berechnen ($t=1,2,3$) für $u_t = 3\% = 0,03$}
+\textbf{(i) Verankerte Erwartungen ($\bar{\pi}^e_t = 0$):}
+Die Phillipskurve ist $\pi_t = 0 + 0,1 - 2(0,03) = 0,1 - 0,06 = 0,04 = 4\%$.
+Da die Erwartungen bei $0\%$ bleiben, ergibt sich für alle Perioden:
+$\pi_1 = 4\%$, $\pi_2 = 4\%$, $\pi_3 = 4\%$.
+
+\textbf{(ii) Statische Erwartungen ($\bar{\pi}^e_t = \pi_{t-1}$):}
+Die Phillipskurve ist in Veränderungen formuliert: $\pi_t - \pi_{t-1} = -2(0,03 - 0,05) = -2(-0,02) = +0,04 = 4\%$.
+Die Inflation steigt also in jeder Periode um 4 Prozentpunkte.
+\begin{itemize}
+    \item $t=1$: $\pi_1 = \pi_0 + 4\% = 0\% + 4\% = \textbf{4\%}$
+    \item $t=2$: $\pi_2 = \pi_1 + 4\% = 4\% + 4\% = \textbf{8\%}$
+    \item $t=3$: $\pi_3 = \pi_2 + 4\% = 8\% + 4\% = \textbf{12\%}$
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Achsen
+    \draw[<->, thick] (0,6) node[above] {$\pi_t$} -- (0,0) -- (7,0) node[right] {$u_t$};
+    
+    % PC Kurven
+    \draw[blue, thick] (1,4) -- (5,0) node[right] {$PC_{t=1} (\bar{\pi}^e=0\%)$};
+    \draw[blue, thick, dashed] (1,5) -- (6,0) node[right] {$PC_{t=2} (\bar{\pi}^e=4\%)$};
+    
+    % Markierungen (u_n und Ziel-u)
+    \draw[dotted, thick] (3,0) node[below] {$u_n=5\%$} -- (3,6);
+    \draw[dotted, thick] (1.5,0) node[below] {$u_t=3\%$} -- (1.5,6);
+    
+    % Inflation auf y-Achse
+    \draw[dotted, thick] (0,1.5) node[left] {$4\%$} -- (1.5,1.5);
+    \draw[dotted, thick] (0,3.5) node[left] {$8\%$} -- (1.5,3.5);
+    
+    \fill (3,0) circle (2pt) node[above right] {$t=0$};
+    \fill (1.5,1.5) circle (2pt) node[above right] {$t=1$};
+    \fill (1.5,3.5) circle (2pt) node[above right] {$t=2$};
+    
+    \draw[->, thick, red] (1.5, 1.7) -- (1.5, 3.3);
+    
+    \node[draw, align=left, fill=gray!10] at (10, 3) {
+        \textbf{Kausalkette (Szenario ii):}\\
+        $u_t < u_n \implies$ Löhne steigen.\\
+        Unternehmen wälzen Kosten ab $\implies \pi \uparrow$\\
+        Da Erwartungen statisch sind ($\pi^e_t = \pi_{t-1}$),\\
+        verschiebt sich die PC-Kurve jede Periode\\
+        weiter nach oben. Die Inflation beschleunigt sich.
+    };
+\end{tikzpicture}
+\end{center}
+
+\subsection{Beispiel}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $u_t$.\\
+\textbf{Exogen:} $\bar{u}_n = 5\%$. Zielvorgabe: $\Delta\pi_{gesamt} = -5\%$.
+
+\textbf{Algebraische Analyse: Opferverhältnis (Sacrifice Ratio)}\\
+Die Phillipskurve lautet: $\pi_t - \pi_{t-1} = -0,3(u_t - u_n)$.
+Die Zentralbank möchte die Inflation innerhalb von 5 Jahren um $5\%$ senken, und zwar in \textbf{gleichmäßigen Schritten}.
+Das bedeutet pro Jahr: $\Delta \pi = \pi_t - \pi_{t-1} = \frac{-5\%}{5} = -1\%$.
+
+Wir setzen diese jährliche Reduktion in die Phillipskurve ein:
+\begin{align*}
+    -1\% &= -0,3(u_t - 5\%) \\
+    \frac{-1\%}{-0,3} &= u_t - 5\% \\
+    3,33\% &= u_t - \bar{u}_n \quad \implies \quad u_t = 8,33\%
+\end{align*}
+Der Term $(u_t - u_n)$ entspricht der \textbf{Überschussarbeitslosigkeit} (excess unemployment).
+Die Volkswirtschaft muss jährlich \textbf{3,33 Prozentpunkte} an Überschussarbeitslosigkeit verkraften. 
+In Summe über 5 Jahre sind das $5 \times 3,33 = 16,67$ "Punkt-Jahre" an Arbeitslosigkeit (das Opferverhältnis ist hier $\frac{1}{0,3} \approx 3,33$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Achsen
+    \draw[<->, thick] (0,6) node[above] {$\pi - \pi^e$} -- (0,0) -- (7,0) node[right] {$u_t$};
+    
+    % PC Kurve (in Veräderungen)
+    \draw[blue, thick] (0.5,5) -- (6.5,1) node[right] {$PC$};
+    
+    % Nulllinie (u_n)
+    \draw[dotted, thick] (0,3) node[left] {$0\%$} -- (7,3);
+    \draw[dotted, thick] (3.5,0) node[below] {$u_n=5\%$} -- (3.5,3);
+    \fill (3.5,3) circle (2pt);
+    
+    % Disinflation
+    \draw[dotted, thick] (0,1.5) node[left] {$-1\%$} -- (5.75,1.5);
+    \draw[dotted, thick] (5.75,0) node[below] {$u_t=8,33\%$} -- (5.75,1.5);
+    \fill (5.75,1.5) circle (2pt) node[above right] {Kosten der Deflation};
+    
+    \draw[<->, thick, red] (3.5, 0.5) -- (5.75, 0.5);
+    \node[red, above] at (4.6, 0.5) {$+3,33\%$};
+    
+    \node[draw, align=left, fill=gray!10] at (13, 5) {
+        \textbf{Kausalkette (Disinflation):}\\
+        Ziel: $\Delta \pi < 0 \implies \pi_t < \pi_{t-1}$\\
+        Zentralbank muss restriktive Geldpolitik\\
+        betreiben ($M^s \downarrow \implies i \uparrow \implies Y \downarrow$).\\
+        $\implies$ Outputlücke wird negativ.\\
+        $\implies u_t > u_n$ (Opferverhältnis).
+    };
+\end{tikzpicture}
+\end{center}
+
+\subsection{Beispiel}
+Lesen Sie den Artikel \textit{Was die EZB gegen die Inflation machen kann} aus der Frankfurter Allgemeine Zeitung (FAZ) vom 14.9.2022.
+
+\textbf{(a) Warum kann die Zentralbank der derzeitigen Inflation nicht ausreichend bzw. nicht effektiv entgegenwirken?}\\
+Laut dem Artikel (unter Bezugnahme auf den Ökonomen Marcel Fratzscher) gibt es dafür zwei Hauptgründe:
+\begin{itemize}
+    \item \textbf{Angebotsgetriebene Inflation:} Die Hauptursache der hohen Inflation ist die Preissteigerung bei importierten Gütern (vor allem Energie). Diese exogenen Faktoren liegen außerhalb der Kontrolle der EZB.
+    \item \textbf{Zeitliche Verzögerung (Lags):} Geldpolitische Schritte der EZB wirken immer erst mit einer Zeitverzögerung. Ihre volle Wirksamkeit entfalten Zinserhöhungen erst nach etwa anderthalb Jahren, weshalb sie kurzfristig wenig gegen die aktuelle Teuerung ausrichten können.
+\end{itemize}
+
+\textbf{(b) Wie kann die EZB die künftige Entwicklung der Inflation steuern? Über welche Kanäle beeinflusst eine Zinserhöhung die Inflation? Welche Rolle spielen Inflationserwartungen?}\\
+Der Ökonom Volker Wieland skizziert im Artikel, dass die EZB für die künftige Entwicklung sehr wohl gegensteuern kann. Eine Zinserhöhung wirkt dabei über mehrere Kanäle:
+\begin{itemize}
+    \item \textbf{Output Gap (Produktionslücke):} Der traditionelle Kanal. Zinserhöhungen verteuern Kredite für Unternehmen und Haushalte. Dies bremst die gesamtwirtschaftliche Nachfrage, drosselt das Wirtschaftswachstum und drückt so die Inflation.
+    \item \textbf{Wechselkurskanal:} Steigen die Zinsen im Euroraum relativ zum Dollarraum, wertet der Euro auf. Ein stärkerer Euro macht Importgüter, die in Dollar gehandelt werden (wie Öl), günstiger, was die Inflation dämpft.
+    \item \textbf{Vermögenspreise:} Steigende Zinsen dämpfen die Preisentwicklung bei Vermögenswerten (z.B. Immobilien), was ebenfalls inflationshemmend wirkt.
+    \item \textbf{Inflationserwartungen:} Dies ist ein Kanal, der sehr schnell wirkt. Wenn die EZB glaubwürdig einen strafferen Kurs ankündigt, verhindert sie einen Anstieg der Inflationserwartungen. Bleiben die Erwartungen stabil, verhindert dies selbstverstärkende Effekte wie eine Lohn-Preis-Spirale (Arbeitnehmer:innen fordern höhere Löhne) oder generelle Preisspiralen (Unternehmen erhöhen präventiv die Preise).
+\end{itemize}
+
+\textbf{(c) Wie wird sich die Inflation entwickeln, sobald die Rezession kommt?}\\
+Einige Marktbeobachter argumentieren, die Inflation würde aufgrund der einsetzenden Rezession von selbst sinken, da die Nachfrage einbricht. Im Artikel wird dieser Sichtweise jedoch (wiederum durch Volker Wieland) widersprochen. 
+
+Mit Verweis auf historische Erfahrungen (z.B. in den USA der 70er-Jahre) wird gewarnt, dass die Inflation in einer Rezession zwar etwas nachgeben, aber dennoch auf einem hohen Niveau verharren kann (Gefahr der Stagflation). Ein "Aussitzen" der Inflation in der Hoffnung auf eine automatische Korrektur durch die Rezession sei kein kluger Weg; aktives Eingreifen der EZB bleibt unerlässlich.
+
+\end{document}

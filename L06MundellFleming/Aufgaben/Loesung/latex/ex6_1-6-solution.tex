@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{tikz} 
+\usetikzlibrary{arrows,calc,intersections}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Musterlösung: Aufgabenblatt 6}\\
+PS Einführung in die Makroökonomik}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+
+\section{Mundell-Fleming Modell}
+
+\subsection{Beispiel: Handelsbilanz}
+
+\begin{enumerate}[(a)]
+\item \textbf{Was spiegelt die Handelsbilanz wider?}
+Die Handelsbilanz (Trade Balance) spiegelt die Nettoexporte ($NX$) einer Volkswirtschaft wider. Sie ist die Differenz zwischen den Exporten ($EX$) und den Importen ($IM$) von Waren und Dienstleistungen in einem bestimmten Zeitraum. 
+\begin{itemize}
+    \item $NX = 0$: Handelsbilanzausgleich.
+    \item $NX > 0$: Handelsbilanzüberschuss (Exporte $>$ Importe).
+    \item $NX < 0$: Handelsbilanzdefizit (Importe $>$ Exporte).
+\end{itemize}
+
+\item \textbf{Grafische Herleitung der Handelsbilanz:}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    % --- Oberes Panel: DD, AA, ZZ ---
+    \begin{scope}[xshift=0cm, yshift=6cm]
+        \draw[<->, thick] (0,6) node[above] {Nachfrage} -- (0,0) -- (8,0);
+        \draw[thick, dashed] (0,0) -- (6,6) node[right] {$45^\circ$};
+        
+        % DD Kurve
+        \draw[blue, thick] (0,2.5) -- (7,6) node[right] {$DD = C+I+G$};
+        % AA Kurve (DD - IM, flacher)
+        \draw[red, thick] (0,2) -- (7,4.5) node[right] {$AA = DD - IM$};
+        % ZZ Kurve (AA + EX, parallel nach oben verschoben)
+        \draw[green!60!black, thick] (0,3) -- (7,5.5) node[right] {$ZZ = AA + EX$};
+        
+        % Schnittpunkte und Markierungen
+        \coordinate (Ytb) at (3.5, 3.5); % Wo ZZ = DD -> NX = 0
+        \coordinate (Yeq) at (4.28, 4.28); % Wo ZZ = 45 Grad
+        
+        \draw[dotted, thick] (3.5, 0) -- (3.5, 4.25);
+        \draw[dotted, thick] (4.65, 0) -- (4.65, 4.65);
+        
+        \node[below] at (3.5, 0) {$Y_{TB}$};
+        \node[below] at (4.65, 0) {$Y^*$};
+        
+        \node at (4, -1) {\textbf{Panel (a): Nachfragekomponenten}};
+    \end{scope}
+
+    % --- Unteres Panel: NX ---
+    \begin{scope}[xshift=0cm, yshift=0cm]
+        \draw[<->, thick] (0,4) node[above] {$NX$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[thick] (0,2) -- (8,2) node[right] {$0$}; % Nulllinie für NX
+        
+        % NX Kurve
+        \draw[purple, thick] (0,3.5) -- (7,0.5) node[right] {$NX = EX - IM$};
+        
+        % Projektionen
+        \draw[dotted, thick] (3.5, 4) -- (3.5, 2);
+        \draw[dotted, thick] (4.65, 4) -- (4.65, 1.65);
+        
+        \fill (3.5, 2) circle (2pt);
+        \fill (4.65, 1.62) circle (2pt);
+        
+        \node[below left] at (3.5, 2) {$Y_{TB}$};
+        \node[below left] at (4.7, 1.5) {$Y^*$};
+        
+        \node at (4, -1.5) {\textbf{Panel (b): Nettoexporte}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{Unterschied zwischen "heimischer Nachfrage" und "Nachfrage nach heimischen Gütern":}
+\begin{itemize}
+    \item \textbf{Heimische Nachfrage ($DD = C + I + G$):} Dies ist die Summe der Ausgaben von Inländern (Haushalte, Unternehmen, Staat), unabhängig davon, wo die Güter produziert wurden. Sie enthält also auch Importe.
+    \item \textbf{Nachfrage nach heimischen Gütern ($ZZ = C + I + G - IM + EX$):} Dies ist die Gesamtnachfrage nach Gütern, die tatsächlich im Inland produziert wurden. Um von $DD$ auf $ZZ$ zu kommen, müssen wir die Importe ($IM$) abziehen (da diese im Ausland produziert wurden) und die Exporte ($EX$) addieren (da diese im Inland produziert und vom Ausland nachgefragt werden).
+\end{itemize}
+
+\item \textbf{Berechnung des Leistungsbilanzsaldos:}
+Die Leistungsbilanz (Current Account, $CA$) setzt sich zusammen aus:
+\begin{align*}
+    CA &= \text{Handelsbilanz} + \text{Dienstleistungsbilanz} + \text{Primäreinkommen} + \text{Sekundäreinkommen} \\
+    CA &= 100 - 35 - 17 + 15 = 63 \text{ Euro}
+\end{align*}
+\textit{Achtung beim Faktoreinkommen:} Ausländer erwirtschafteten 17 Euro \textit{in dieser} Volkswirtschaft. Dieses Geld fließt ab und ist somit ein Minusposten für das Inland (-17).
+
+\textbf{Interpretation \& Vor-/Nachteile:}
+Die Leistungsbilanz ist positiv (+63). Das Land ist ein Nettokreditgeber gegenüber dem Ausland (es baut Auslandsvermögen auf). 
+\begin{itemize}
+    \item \textit{Vorteile eines Überschusses:} Aufbau von Forderungen gegenüber dem Ausland, Zeichen von hoher Wettbewerbsfähigkeit, Unabhängigkeit von ausländischen Kapitalgebern.
+    \item \textit{Nachteile eines Überschusses:} Möglicher Konsumverzicht im Inland, Abhängigkeit von der globalen Nachfrage, Gefahr von Aufwertungsdruck der eigenen Währung, was zukünftige Exporte erschwert.
+\end{itemize}
+\end{enumerate}
+
+\subsection{Beispiel: Zinsparität}
+\begin{enumerate}[(a)]
+\item \textbf{Erwartete Aufwertung:}
+Die ungedeckte Zinsparität (UIP) besagt approximativ, dass der inländische Zins gleich dem ausländischen Zins abzüglich der erwarteten Aufwertung der heimischen Währung sein muss:
+\begin{align*}
+    i_{EU} &\approx i_{US} - \frac{E^e - E}{E} \\
+    1\% &\approx 5\% - \text{erwartete Aufwertung des Euro} \\
+    \implies \text{erwartete Aufwertung} &\approx 4\%
+\end{align*}
+\textit{Exakte Berechnung:} $(1+i) = (1+i^f) \frac{E}{E^e} \implies \frac{E^e}{E} = \frac{1,05}{1,01} \approx 1,0396$. Der Euro muss also um ca. 3,96\% aufwerten.
+
+\item \textbf{Ungedeckte vs. Gedeckte Zinsparität:}
+\begin{itemize}
+    \item \textbf{Ungedeckte Zinsparität (UIP):} Bezieht sich auf den \textit{erwarteten} zukünftigen Wechselkurs ($E^e$). Das Wechselkursrisiko wird vom Anleger getragen.
+    \item \textbf{Gedeckte Zinsparität (CIP):} Bezieht sich auf den \textit{Terminwechselkurs} (Forward Rate). Das Wechselkursrisiko wird durch ein Devisentermingeschäft vollständig abgesichert ("gedeckt"). Es existiert kein Risiko.
+\end{itemize}
+\end{enumerate}
+
+\newpage
+\subsection{Beispiel: Flexibler und Fixer Wechselkurs}
+
+\subsubsection{Flexibler Wechselkurs}
+\begin{enumerate}[(a)]
+\item \textbf{Berechnung von $E, Y, NX, \frac{M}{P}$:}
+1. \textit{Wechselkurs (über Zinsparität):} Da $i = 0,0476$ und $i^f = 0,07$ sowie $E^e = 2$ gegeben sind, folgt aus der UIP:
+\begin{align*}
+    1 + i &= (1 + i^f) \frac{E}{E^e} \\
+    1,0476 &= 1,07 \cdot \frac{E}{2} \implies E = \frac{1,0476 \cdot 2}{1,07} \approx 1,958
+\end{align*}
+
+2. \textit{Output ($Y$) über die IS-Gleichung:}
+\begin{align*}
+    Y &= C + I + G + NX \\
+    Y &= 10 + 0,8(Y - 20) + 12 + 0,02Y - 100(0,0476) + 20 - 0,1Y + 0,1(100) - 2(1,958) \\
+    Y &= 10 + 0,8Y - 16 + 12 + 0,02Y - 4,76 + 20 - 0,1Y + 10 - 3,916 \\
+    Y - 0,8Y - 0,02Y + 0,1Y &= 31,24 - 3,916 \\
+    0,28 Y &= 27,324 \implies \mathbf{Y \approx 97,59}
+\end{align*}
+
+3. \textit{Nettoexporte ($NX$):}
+\begin{align*}
+    NX &= -0,1(97,59) + 10 - 2(1,958) \\
+    NX &= -9,759 + 10 - 3,916 \implies \mathbf{NX \approx -3,67}
+\end{align*}
+
+4. \textit{Geldmenge ($\frac{M}{P}$):}
+\begin{align*}
+    \left( \frac{M}{P} \right)^d &= 2(97,59) - 2000(0,0476) \\
+    &= 195,18 - 95,2 \implies \mathbf{\frac{M}{P} \approx 99,98} \quad \text{(bzw. genau 100, wenn ungerundet)}
+\end{align*}
+
+\item \textbf{Zinsparitätsbedingung nicht erfüllt $(1+i) < \frac{(1+i^f)E}{E^e}$:}
+In diesem Fall ist die Gesamtrendite ausländischer Wertpapiere (inkl. Wechselkurserwartungen) größer als die Rendite inländischer Papiere. Es kommt zu einem Kapitalabfluss. Anleger verkaufen heimische Währung, um ausländische zu kaufen. Bei flexiblen Wechselkursen führt dieses Überangebot an heimischer Währung zu einer sofortigen \textbf{Abwertung (E sinkt)}, bis die Zinsparitätsgleichung wieder im Gleichgewicht ist.
+\end{enumerate}
+
+\subsubsection{Fester Wechselkurs}
+\begin{enumerate}[(a)]
+\item \textbf{Berechnung der neuen Größen (bei $E = 2$):}
+Da der Wechselkurs fixiert ist und wir einen glaubwürdigen Fixkurs annehmen ($E = E^e = 2$), muss der heimische Zins dem ausländischen Zins entsprechen, damit kein massiver Kapitalabfluss/-zufluss stattfindet:
+\begin{align*}
+    i = i^f = 0,07
+\end{align*}
+
+1. \textit{Output ($Y$):}
+\begin{align*}
+    Y &= 10 + 0,8(Y - 20) + 12 + 0,02Y - 100(0,07) + 20 - 0,1Y + 0,1(100) - 2(2) \\
+    Y &= 10 + 0,8Y - 16 + 12 + 0,02Y - 7 + 20 - 0,1Y + 10 - 4 \\
+    0,28 Y &= 25 \implies \mathbf{Y \approx 89,29}
+\end{align*}
+
+2. \textit{Nettoexporte ($NX$):}
+\begin{align*}
+    NX &= -0,1(89,29) + 10 - 4 \implies \mathbf{NX \approx -2,93}
+\end{align*}
+
+3. \textit{Geldmenge ($\frac{M}{P}$):}
+Die Zentralbank muss die Geldmenge endogen anpassen, um den Zins bei $0,07$ zu halten:
+\begin{align*}
+    \left( \frac{M}{P} \right) &= 2(89,29) - 2000(0,07) = 178,58 - 140 \implies \mathbf{\frac{M}{P} \approx 38,58}
+\end{align*}
+
+\item \textbf{Zinsparität bei festem Wechselkurs:}
+Ist $(1+i) < \frac{(1+i^f)E}{E^e}$, fließt wieder Kapital ab. Um den Wechselkurs ($E$) jedoch konstant zu halten, muss die Zentralbank auf dem Devisenmarkt intervenieren: Sie verkauft ausländische Devisenreserven und kauft heimische Währung auf. Dadurch sinkt die heimische Geldmenge, was den inländischen Zinssatz $i$ nach oben treibt, bis $i = i^f$ wieder erfüllt ist. 
+\textit{Unterschied $E$ und $E^e$:} Unter einem vollkommen glaubwürdigen Fixkurs gilt $E = E^e$. Erwarten die Märkte jedoch eine Abwertung (z.B. weil die Devisenreserven der Zentralbank schwinden), wird $E^e < E$, was eine Risikoprämie erzwingt und die Zinsen im Inland drastisch steigen lässt.
+\end{enumerate}
+
+\subsection{Beispiel: J-Kurve}
+\textbf{Richtige Antwort: (c)} Die Handelsbilanz verschlechtert sich kurzfristig und verbessert sich dann.
+
+\textbf{Erläuterung \& Grafik:}
+Nach einer realen Abwertung verbilligen sich zwar inländische Exporte und Importe verteuern sich. Kurzfristig reagieren die Mengen (Volumina) an Im- und Exporten jedoch noch kaum, da Verträge feststehen und Gewohnheiten träge sind (\textbf{Preiseffekt dominiert}). Da wir nun mehr für die gleiche Menge an Importen zahlen, verschlechtert sich die Handelsbilanz zunächst.
+Mittelfristig passen sich die Mengen an: Exporte nehmen stark zu, Importe sinken (\textbf{Mengeneffekt dominiert}). Ab dem Zeitpunkt, an dem die Marshall-Lerner-Bedingung erfüllt ist, verbessert sich die Handelsbilanz über das Ausgangsniveau hinaus.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \draw[<->, thick] (0,5) node[above] {$NX$} -- (0,0) -- (8,0) node[right] {Zeit ($t$)};
+    \draw[thick, dashed] (0,2.5) -- (8,2.5) node[right] {$NX = 0$};
+    
+    \draw[dotted, thick] (2,5) -- (2,0) node[below] {$t_{Abwertung}$};
+    
+    % J-Kurve
+    \draw[red, thick] (0,2.5) -- (2,2.5) to[out=-60, in=180] (3,1) to[out=0, in=200] (7,4.5) node[right] {J-Kurve};
+    
+    \node[align=left, text=red] at (5, 1.5) {\footnotesize \textbf{Kurzfristig:} Preiseffekt $>$ Mengeneffekt \\ \footnotesize \textbf{Mittelfristig:} Mengeneffekt $>$ Preiseffekt};
+\end{tikzpicture}
+\end{center}
+
+
+\subsection{Beispiel: Politikmaßnahmen im Mundell-Fleming Modell}
+
+In diesem Modell gehen wir von einer modernen Zentralbank aus, die eine \textbf{Zinssteuerung} betreibt. Die LM-Kurve verläuft im $(Y,i)$-Diagramm daher \textbf{horizontal} beim gewählten Zielzinssatz.
+
+\textbf{(a) Wie wirkt sich expansive Fiskalpolitik bei flexiblen Wechselkursen aus?}
+\begin{itemize}
+    \item \textbf{Mechanismus:} Höhere Staatsausgaben ($G \uparrow$) verschieben die IS-Kurve nach rechts ($IS_0 \to IS_1$). Da die Zentralbank den Zinssatz $i$ bei einer flachen LM-Kurve starr bei $i^*$ hält, kommt es zu \textbf{keinem Zinsanstieg}. 
+    \item Da sich der Zins nicht ändert ($i = i^*$), bleibt die Volkswirtschaft im Zinsparitäten-Diagramm exakt auf dem ursprünglichen Niveau. Es entsteht kein Aufwertungsdruck.
+    \item \textbf{Fazit:} Es gibt keine Aufwertung und somit keine Verdrängung der Nettoexporte ($NX$ bleiben konstant). Das Einkommen $Y$ steigt maximal um den vollen Multiplikatoreffekt.
+\end{itemize}
+
+\textbf{(b) Wie wirkt sich expansive Fiskalpolitik bei festen Wechselkursen aus?}
+\begin{itemize}
+    \item \textbf{Mechanismus:} Exakt identisch zum Fall flexibler Wechselkurse. Um den Wechselkurs festzuhalten, muss die Zentralbank ohnehin garantieren, dass $i = i^*$ gilt. Da die LM-Kurve horizontal auf diesem Zinsniveau verläuft, bedarf es keiner endogenen Geldmengenanpassung zur Zinskorrektur. 
+    \item \textbf{Fazit:} Die IS-Kurve verschiebt sich nach rechts, der Output $Y$ steigt maximal an. Der Wechselkurs verharre stabil bei $E_0$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65, every node/.style={font=\small}]
+    % --- PANEL (a): IS-LM-EBENE ---
+    \begin{scope}[xshift=0cm]
+        \draw[<->, thick] (0,5.5) node[above] {$i$} -- (0,0) -- (6.5,0) node[right] {$Y$};
+        \draw[red, ultra thick] (0,2.5) node[left, black] {$i^*$} -- (6,2.5) node[right] {$LM$};
+        \draw[blue, thick] (0.8,4.5) -- (4.3,1) node[right] {$IS_0$};
+        \draw[blue, thick, dashed] (2.8,4.5) -- (6.3,1) node[right] {$IS_1 (G \uparrow)$};
+        
+        \fill (2.55,2.5) circle (2pt) node[below left] {A};
+        \fill (4.55,2.5) circle (2pt) node[below right] {B};
+        
+        \draw[->, thick, gray] (2.9, 2.7) -- (4.1, 2.7);
+        \draw[dotted, thick] (2.55,0) node[below] {$Y_0$} -- (2.55,2.5);
+        \draw[dotted, thick] (4.55,0) node[below] {$Y_1$} -- (4.55,2.5);
+        \node at (3.25, -1.2) {\textbf{Panel (a): IS-LM-Ebene}};
+    \end{scope}
+
+    % --- PANEL (b): ZINSPARITÄT (UIP) ---
+    \begin{scope}[xshift=8.5cm]
+        \draw[<->, thick] (0,5.5) node[above] {$i$} -- (0,0) -- (6.5,0) node[right] {$E$};
+        \draw[green!60!black, ultra thick] (1,1) -- (5,5) node[right] {$UIP$};
+        \draw[dotted, thick] (0,2.5) node[left, black] {$i^*$} -- (2.5,2.5) -- (2.5,0) node[below] {$E_0 = E_1$};
+        \fill (2.5,2.5) circle (2pt) node[above left] {A,B};
+        \node at (3.25, -1.2) {\textbf{Panel (b): Zinsparität (UIP)}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\vspace{2em}
+
+\textbf{(c) Wie wirkt sich expansive Geldpolitik bei flexiblen Wechselkursen aus?}
+\begin{itemize}
+    \item \textbf{Mechanismus:} Die Zentralbank senkt den Zielzinssatz ($i_0 \to i_1$). Die flache LM-Kurve verschiebt sich nach unten ($LM_0 \to LM_1$). 
+    \item Im Devisenmarkt führt das Sinken des Zinses zu einer Bewegung entlang der steigenden UIP-Kurve nach links unten: Kapital fließt ab, die heimische Währung wertet nominal ab ($E_0 \to E_1$).
+    \item Die Abwertung verbilligt inländische Güter relativ zum Ausland. Die Nettoexporte steigen ($NX \uparrow$), wodurch sich die IS-Kurve nach rechts verschiebt ($IS_0 \to ... \to IS_1$).
+    \item \textbf{Fazit:} Das Einkommen $Y$ steigt deutlich an, da sowohl die niedrigeren Zinsen (Investitionskanal) als auch der schwächere Wechselkurs (Exportkanal) die Gesamtnachfrage stimulieren.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65, every node/.style={font=\small}]
+    % --- PANEL (a): IS-LM-EBENE ---
+    \begin{scope}[xshift=0cm]
+        \draw[<->, thick] (0,5.5) node[above] {$i$} -- (0,0) -- (6.5,0) node[right] {$Y$};
+        \draw[red, thick] (0,4) node[left, black] {$i_0$} -- (6,4) node[right] {$LM_0$};
+        \draw[red, ultra thick, dashed] (0,2) node[left, black] {$i_1$} -- (6,2) node[right] {$LM_1 (i \downarrow)$};
+        
+        \draw[blue, thick] (0.8,4.8) -- (4.3,1.3) node[below] {$IS_0$};
+        \draw[blue, thick, dashed] (2.3,4.8) -- (5.8,1.3) node[right] {$IS_1 (NX \uparrow)$};
+        
+        \fill (1.7,4) circle (2pt) node[above right] {A};
+        \fill (3.5,2) circle (2pt) node[below left] {B'};
+        \fill (4.9,2) circle (2pt) node[above right] {B};
+        
+        \draw[->, thick, gray] (1.9, 3.8) -- (3.3, 2.2);
+        \draw[->, thick, gray] (3.8, 2) -- (4.6, 2);
+        
+        \draw[dotted, thick] (1.7,0) node[below] {$Y_0$} -- (1.7,4);
+        \draw[dotted, thick] (4.9,0) node[below] {$Y_1$} -- (4.9,2);
+        \node at (3.25, -1.2) {\textbf{Panel (a): IS-LM-Ebene}};
+    \end{scope}
+
+    % --- PANEL (b): ZINSPARITÄT (UIP) ---
+    \begin{scope}[xshift=8.5cm]
+        \draw[<->, thick] (0,5.5) node[above] {$i$} -- (0,0) -- (6.5,0) node[right] {$E$};
+        \draw[green!60!black, ultra thick] (1,1) -- (5,5) node[right] {$UIP$};
+        
+        \draw[dotted, thick] (0,4) node[left, black] {$i_0$} -- (4,4) -- (4,0) node[below] {$E_0$};
+        \draw[dotted, thick] (0,2) node[left, black] {$i_1$} -- (2,2) -- (2,0) node[below] {$E_1$};
+        
+        \fill (4,4) circle (2pt) node[above left] {A};
+        \fill (2,2) circle (2pt) node[above left] {B};
+        
+        \draw[->, >=stealth, thick, gray] (3.6,3.6) -- (2.4,2.4);
+        \node at (3.25, -1.2) {\textbf{Panel (b): Zinsparität (UIP)}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\vspace{1em}
+
+\textbf{(d) Wie wirkt sich expansive Geldpolitik bei festen Wechselkursen aus?}
+\begin{itemize}
+    \item \textbf{Mechanismus:} Unter festen Wechselkursen muss die Zentralbank zwingend garantieren, dass der inländische Zins dem Weltzins entspricht ($i = i^*$), um den vertraglichen Wechselkurs $E_0$ in Panel (b) abzusichern.
+    \item Eine autonome Senkung des Zinssatzes (Verschiebung der LM-Kurve nach unten) scheitert sofort: Der versuchte Zinsanstieg nach unten würde massiven Kapitalabfluss auslösen. Die Zentralbank müsste sofort intervenieren und eigene Devisen verkaufen, wodurch die Geldmenge wieder schrumpft und die LM-Kurve exakt auf das Ausgangsniveau zurückgezwungen wird.
+    \item \textbf{Fazit:} Die Geldpolitik ist bei festen Wechselkursen und offener Kapitalbilanz völlig wirkungslos. Das Gleichgewicht in beiden Panels bleibt starr.
+\end{itemize}
+
+\subsection{Beispiel: IS-Relationen zweier Volkswirtschaften}
+
+\begin{enumerate}[(a)]
+\item \textbf{Berechnung des gleichgewichtigen Einkommens ($Y, Y^f$):}
+Zunächst stellen wir die Modellgleichungen formal auf. Wir definieren den autonomen Ausgabenblock als $A = c_0 + I + G = 100 + 100 + 100 = 300$ und $A^f = c_0^f - c_1^f T^f + I^f + G^f = 150 - 0,8(100) + 80 + 150 = 300$.
+
+Wir definieren die marginalen Multiplikatoren im Nenner:
+\begin{align*}
+    m_1 &= 1 - c_1(1-t) + nx_2 = 1 - 0,4(1-0,2) + 0,1 = 1 - 0,32 + 0,1 = 0,78 \\
+    m_2 &= 1 - c_1^f(1-t^f) + nx_2^f = 1 - 0,8(1) + 0,2 = 0,4
+\end{align*}
+Das Modell lässt sich schreiben als:
+\begin{align*}
+    Y &= \frac{1}{m_1} (A + nx_1 Y^f) \implies Y = \frac{1}{0,78} (300 + 0,2 Y^f) \\
+    Y^f &= \frac{1}{m_2} (A^f + nx_1^f Y) \implies Y^f = \frac{1}{0,4} (300 + 0,1 Y)
+\end{align*}
+Einsetzen von $Y^f$ in die Gleichung für $Y$:
+\begin{align*}
+    Y &= \frac{1}{0,78} \left( 300 + \frac{0,2}{0,4} (300 + 0,1 Y) \right) \\
+    0,78 Y &= 300 + 0,5(300) + 0,05 Y \\
+    0,78 Y - 0,05 Y &= 450 \\
+    0,73 Y &= 450 \implies \mathbf{Y = \frac{450}{0,73} \approx 616,44}
+\end{align*}
+Einsetzen von $Y$ in $Y^f$:
+\begin{align*}
+    Y^f &= \frac{1}{0,4} (300 + 0,1 \cdot 616,44) \\
+    0,4 Y^f &= 300 + 61,644 = 361,644 \implies \mathbf{Y^f \approx 904,11}
+\end{align*}
+
+\item \textbf{Berechnung des Investitionsmultiplikators:}
+Die Formel für den totalen Multiplikator $M_{in}$ im Zwei-Länder-Modell lautet formal:
+\begin{align*}
+    M_{in} = \frac{\partial Y}{\partial I} &= \frac{1}{m_1 - \frac{nx_1 \cdot nx_1^f}{m_2}} = \frac{1}{0,78 - \frac{0,2 \cdot 0,1}{0,4}} = \frac{1}{0,78 - 0,05} = \mathbf{\frac{1}{0,73} \approx 1,37}
+\end{align*}
+Für das Ausland lautet der Multiplikator:
+\begin{align*}
+    M_{aus} = \frac{\partial Y^f}{\partial I^f} &= \frac{1}{m_2 - \frac{nx_1 \cdot nx_1^f}{m_1}} = \frac{1}{0,4 - \frac{0,2 \cdot 0,1}{0,78}} \approx \frac{1}{0,4 - 0,0256} = \mathbf{\frac{1}{0,374} \approx 2,67}
+\end{align*}
+
+\item \textbf{Berechnung der Nettoexporte:}
+\begin{align*}
+    NX &= 0,2 Y^f - 0,1 Y = 0,2(904,11) - 0,1(616,44) = 180,82 - 61,64 \implies \mathbf{NX = 119,18} \\
+    NX^f &= 0,1 Y - 0,2 Y^f = - NX \implies \mathbf{NX^f = -119,18}
+\end{align*}
+Das Inland erzielt einen massiven Handelsbilanzüberschuss gegenüber dem Ausland.
+\end{enumerate}
+
+\end{document}

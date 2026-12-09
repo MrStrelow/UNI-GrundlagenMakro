@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{tikz} 
+\usetikzlibrary{arrows,calc,intersections}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Aufgabenblatt 5\\
+PS Einf\"uhrung in die Makro\"okonomik}}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+Mathias Cammerlander\\
+mathias.cammerlander@uibk.ac.at \\
+kd
+\section{Geldmengensteuerung}
+\subsection{LM-Kurve bei Geldmengensteuerung}
+Lesen Sie den Abschnitt \textit{Die Ableitung der LM-Kurve bei einer Geldmengensteuerung} aus Blanchard und Illing (8. Auflage), enthalten in  \textit{Bsp1 LM Geldmenge.pdf}
+
+\begin{enumerate}[(a)]
+	\item Leiten Sie ...
+		\begin{itemize}	
+			\item ... die LM-Kurve \textbf{grafisch} ausgehend vom Geldmarktgleichgewicht her, indem Sie Abbildung A5.2 Schritt f\"ur Schritt an der Tafel replizieren. 
+			\item ... die LM-Kurve \textbf{grafisch} ausgehend vom Geldmarktgleichgewicht her, indem Sie die Geldnachfragefunktion $M^d(Y,i)$ als Funktion $i(Y)$ darstellen.
+		\end{itemize}
+	\item Beschreiben Sie \"okonomisch den automatischen Stabilisator welcher durch die Geldmengensteuerung in der $(Y,i)$ Ebene entsteht. Gehen Sie von einer sich nach rechts verschiebenden IS-Kurve aus. Verwenden nun einmal die LM-Kurve mit Geldmengensteuerung und einmal die LM-Kurve mit Zinssteuerung. Betrachten Sie die Gleichgewichtspunkte je LM-Kurve und erkl\"aren Sie die Gr\"unde f\"ur die verschiedenen Werte der Produktion $Y$ im Gleichgewicht.
+	\item \begin{itemize}	
+		\item  Beschreiben Sie \"okonomisch den Corwding-out-Effekt der Investitionen durch Staatsausgaben. Zeichne dazu die $(Y,i)$ Ebene und die $(I,i)$ Ebene. Gehe von folgender $(Y,i)$ Ebene aus und\"ubertage die\"Anderungen in die $(I,i)$ Ebene. Beschreibe wann dieser Effekt auftreten kann und wann nicht? \textit{Hinweis: Betrachte verschiedene Steigungen der LM und Investitions Kurve. Zudem wie weit verschiebt sich $I$ wenn $Y$ steigt? Was bedeuten diese \"okonomisch?}
+		\item Zeige algebraisch wann eine Verschiebung der IS-Kurve  zu einer negativen Reaktion der Investitionen führt. Verwende dazu die Investionsfunktion $I(Y,i)$ und setze dort die LM-Kurve $i(Y)$ ein. Danach Berechne das gleichgewichtige $Y$ und setze dies ebenso in die Investitionsfunktion $I(Y,i)$ ein. Danach berechne den marginalen Investitionseffekt der Fiskalpolitik im Gleichgeiwcht $\frac{\partial I}{\partial \bar{G}}$. Finde heraus welche Parameter sich ändern müssen für eine Verringerung der Investitionen und interpretiere diese.  Suche ökonomische Gründe für Veränderungen der Parameter und suche Beispiele aus der Vergangenheit dafür.
+	\end{itemize}
+\end{enumerate}
+
+
+\begin{center}
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+    % --- PANEL (A): IS-LM EBENE ---
+    \begin{scope}[xshift=0cm]
+        % Achsen
+        \draw[<->, thick] (0,6.5) node[above] {$i$ (Zins)} -- (0,0) -- (7,0) node[right] {$Y$};
+        
+        % LM Kurven
+        \draw[red, ultra thick] (0,2.5) -- (6.5,2.5) node[above left] {$LM_{Zins}$};
+        \draw[blue, ultra thick] (1, 0.5) -- (3.5, 5.5) node[right] {$LM_{Geld}$};
+        
+        % IS Kurven
+        \draw[black, thick] (0.5, 4) -- (4, 0.5) node[right] {$IS_0$};
+        \draw[black, thick, dashed] (1.5, 6) -- (5.5, 2) node[right] {$IS_1 (\bar{G} \uparrow)$};
+        
+        % Koordinaten der Gleichgewichte
+        \coordinate (A) at (2, 2.5);   % Startpunkt
+        \coordinate (B) at (5, 2.5);   % Zinssteuerung Endpunkt
+        \coordinate (C) at (3, 4.5);   % Geldmengensteuerung Endpunkt
+        
+        % Punkte zeichnen
+        \fill (A) circle (2pt) node[below left] {A};
+        \fill (B) circle (2pt) node[above left] {B};
+        \fill (C) circle (2pt) node[above right] {C};
+        
+        % Projektionen auf Y-Achse
+        \draw[dotted, thick] (A) -- (2, 0) node[below] {$Y_0$};
+        \draw[dotted, thick] (B) -- (5, 0) node[below] {$Y_{Zins}$};
+        \draw[dotted, thick] (C) -- (3, 0) node[below] {$Y_{Geld}$};
+        
+        \node at (3.5, -1.2) {\textbf{Panel (a): IS-LM Ebene}};
+    \end{scope}
+
+    % --- PANEL (B): INVESTITIONEN ---
+    \begin{scope}[xshift=8cm] % Näher zusammengerückt (vorher 10cm)
+        % Achsen
+        \draw[<->, thick] (0,6.5) node[above] {$i$ (Zins)} -- (0,0) -- (7,0) node[right] {$I$};
+        
+        % Investitionskurven I(Y, i)
+        % Kurve 0 (bei Y0)
+        \draw[purple, ultra thick] (0.5, 5.5) -- (3.5, 0.5) node[below] {$I(Y_0)$};
+                
+        % Koordinaten der Investitions-Punkte
+        \coordinate (Ap) at (2.3, 2.5); % I_0 bei i_0
+
+        % Punkte zeichnen
+        \fill (Ap) circle (2pt) node[below left] {A'};
+        
+        % Projektionen auf I-Achse
+        \draw[dotted, thick] (Ap) -- (2.3, 0) node[below] {$I_0$};
+
+        \node at (3.5, -1.2) {\textbf{Panel (b): Investitionsfunktion}};
+    \end{scope}
+    
+    % --- VERBINDENDE ZINSLINIEN (DURCH BEIDE PANELS) ---
+    \draw[dotted, thick, gray] (0, 2.5) node[left, black] {$i_0$} -- (14.5, 2.5);
+    \draw[dotted, thick, gray] (0, 4.5) node[left, black] {$i_{Geld}$} -- (10.5, 4.5);
+
+\end{tikzpicture}
+\end{center}
+
+
+Es ist essentiell, bei der Pr\"asentation in der \"Ubung die logische Reihenfolge der Zeichenschritte zu erkl\"aren und alle auftretenden \"okonomischen Effekte interpretieren zu k\"onnen.
+
+
+\section{IS-LM Modell (Erweiterungen)}
+
+\subsection{Beispiel}
+
+Gehen Sie von einem erweiterten IS-LM Modell aus, dass den realen Zinssatz $r$ sowie eine Risikopr\"amie $x$ ber\"ucksichtigt:
+\begin{align*}
+IS: Y & = C(Y-T) + I(Y, r + x) + G \\
+LM: r & = \bar{r}
+\end{align*}
+
+Fertigen Sie ein IS-LM Diagramm an.
+
+\begin{enumerate}[(a)]
+\item Illustrieren Sie den Effekt einer Reduktion der Risikopr\"amie $x$ grafisch. Welchen Effekt hat diese Ver\"anderung auf $Y$ und $I$.
+\item Diskutieren Sie (kurz) m\"agliche \"okonomische Gr\"unde f\"ur eine Reduktion der Risikopr\"amie $x$.
+\item K\"onnte die Boom-Periode vor der Finanz- und Wirtschaftskrise von 2007 durch eine Ver\"anderung der Risikopr\"amie $x$ erkl\"art werden? Diskutieren Sie (kurz).
+ \end{enumerate}
+
+\newpage
+\subsection{Beispiel}
+
+Gehen Sie von einem erweiterten IS-LM Modell aus, dass den realen Zinssatz $r$ sowie eine Risikopr\"amie $x$ ber\"ucksichtigt:
+\begin{align*}
+IS: Y & = C(Y-T) + I(Y, r + x) + G \\
+LM: r & = \bar{r}
+\end{align*}
+
+Gehen Sie davon aus, dass sich die IS Kurve ausgel\"ost von der Finanzkrise 2007 nach links verschoben hat ($IS'$). 
+\begin{figure}[h]
+\centering
+\includegraphics[width=.5\linewidth, trim = 0mm 0mm 0mm 0mm, clip, angle=0]{Finanzkrise.png}
+\end{figure}
+
+\begin{enumerate}[(a)]
+\item Welche Politikma\ss nahmen f\"uhrten zu einer Anpassung zu $A'$? Wie h\"atte die \"Okonomie gem\"a\ss diesem Diagramm auf die Finanzkrise reagiert, w\"aren keine Politikma\ss nahmen ergriffen worden?
+\item Was hinderte die Notenbanken die LM Kurve weiter nach unten zu verschieben, um die \"Okonomie zur\"uck zum urspr. Outputniveau ($Y$) zu bringen?
+ \end{enumerate}
+
+\subsection{Beispiel}
+Das IS-LM-Modell mit antizyklischer Geldpolitik:
+Unterstellen Sie eine lineare Nachfrage nach Konsumg\"utern, $C(Y^D) = c_0 + c_1Y^D$, sowie eine
+lineare Nachfrage nach Investitionsgutern, $I(Y, r_e) = b_0 + b_1 Y - b_2 r_e$, wobei alle Konstanten
+positiv sind. $T$ und $G$ sind exogen. Die Zentralbank folgt einer Zinsregel der Form  $i = i_0 + i_1 Y$, mit $i_0 > 0$ und $i_1 \geq 0$.
+\begin{enumerate}[(a)]
+	\item Geben Sie die Gleichungen von IS- und LM-Kurve in dieser \"Okonomie an.
+	\item Ermitteln Sie jenen Punkt $(Y, r_e)$, in dem sowohl der G\"utermarkt als auch die Finanzm\"arkte im Gleichgewicht sind.
+	\item Zeigen Sie, dass antizyklische Geldpolitik $(i_1 > 0)$ die Auswirkung von exogenen Konsum und Investitionsschwankungen (Ver\"anderungen in $c_0$ und $b_0$) auf die gleichgewichtige Produktion d\"ampft.
+\end{enumerate}
+
+\subsection{Beispiel}
+\"Anderung der Inflationserwartung: \\
+
+Bei Zinssteuerung gibt die Zentralbank den Nominalzins i vor. Der erwartete Realzins ergibt sich daraus durch Abzug der erwarteten Inflationsrate, 
+$r_e = i - \pi^e$. Betrachten Sie nun eine ceteris paribus Erh\"ohung von $\pi^e$ im IS-LM-Modell. Unterscheiden Sie zwischen zwei F\"allen:
+
+\begin{enumerate}[(a)]
+	\item  Wie verschieben sich IS- und LM-Kurve in der $(Y, r_e)$-Ebene wenn die Zentralbank am alten Nominalzins festh\"alt? Wie reagieren Produktion und Geldmenge im Gleichgewicht?	
+	\item Wie verschieben sich IS- und LM-Kurve in der $(Y, r_e)$-Ebene wenn die Zentralbank den Realzins konstant halten m\"ochte? In welchem Ausma\ss muss der Nominalzins angepasst werden? Wie reagieren Produktion und Geldmenge im Gleichgewicht?
+\end{enumerate}
+
+%\bibliographystyle{elsarticle-harv}
+%    \bibliography{citations}
+\end{document}

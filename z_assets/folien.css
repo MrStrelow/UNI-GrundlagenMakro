@@ -1,0 +1,83 @@
+/* Folien für UNI-GrundlagenMakro: links der Fokus (Herleitung oder Grafik), rechts das Hilfsmittel. */
+:root {
+  --bg: #f7f6f2; --karte: #ffffff; --text: #1f2328; --leise: #5b6470; --linie: #d9d6cc;
+  --akzent: #1d4ed8; --is: #c2410c; --lm: #1d4ed8; --z: #15803d; --hilf: #f1efe8; --mark: #fde68a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --karte: #1f2228; --text: #e8e6e1; --leise: #9aa3ad; --linie: #363a42;
+    --akzent: #7aa2ff; --is: #fb923c; --lm: #7aa2ff; --z: #4ade80; --hilf: #262a31; --mark: #854d0e;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 18px/1.5 "Inter", "Segoe UI", system-ui, sans-serif; }
+header.kopf { display: flex; align-items: baseline; gap: 14px; padding: 12px 24px; border-bottom: 1px solid var(--linie); }
+header.kopf h1 { font-size: 1.05rem; margin: 0; }
+header.kopf .lektion { color: var(--leise); font-size: .85rem; }
+header.kopf .zaehler { margin-left: auto; color: var(--leise); font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 90px; }
+section.folie { display: none; }
+section.folie.aktiv { display: block; }
+section.folie h2 { margin: 4px 0 14px; font-size: 1.5rem; }
+section.folie .frage { color: var(--leise); margin: -8px 0 16px; }
+
+/* Zweispaltig: links Fokus (breit), rechts Hilfsmittel (schmal, ruhiger) */
+.zwei { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); gap: 22px; align-items: start; }
+.fokus { background: var(--karte); border: 1px solid var(--linie); border-radius: 12px; padding: 18px 22px; }
+.hilfe { background: var(--hilf); border: 1px dashed var(--linie); border-radius: 12px; padding: 14px 16px;
+  font-size: .9rem; color: var(--text); }
+.hilfe::before { content: attr(data-titel); display: block; font-size: .72rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--leise); margin-bottom: 6px; }
+.fokus::before { content: attr(data-titel); display: block; font-size: .72rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--akzent); margin-bottom: 6px; }
+@media (max-width: 820px) { .zwei { grid-template-columns: 1fr; } }
+
+/* Herleitung: eine Zeile je Schritt, mit kurzer Begründung */
+ol.herleitung { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+ol.herleitung > li { counter-increment: s; position: relative; display: block; padding: 8px 0 8px 32px;
+  border-bottom: 1px dotted var(--linie); }
+ol.herleitung > li::before { content: counter(s); position: absolute; left: 4px; top: 12px; font-size: .75rem; color: var(--leise); }
+ol.herleitung > li:last-child { border-bottom: none; }
+ol.herleitung .warum { display: block; color: var(--leise); font-size: .88rem; margin-top: 2px; }
+.ergebnis { background: color-mix(in srgb, var(--akzent) 10%, transparent); border-left: 3px solid var(--akzent);
+  padding: 8px 12px; border-radius: 6px; margin-top: 10px; }
+.kette { font-weight: 600; }
+.hilfe ul, .fokus ul { margin: 4px 0; padding-left: 1.2em; }
+.hilfe li, .fokus li { margin: 3px 0; }
+
+/* Schrittweises Einblenden: data-s="n" erscheint ab Schritt n */
+[data-s] { transition: opacity .35s ease; }
+[data-s].verdeckt { opacity: 0; visibility: hidden; }
+[data-s].neu { animation: neu 1.2s ease; }
+@keyframes neu { from { background: var(--mark); } to { background: transparent; } }
+
+/* Grafiken */
+.graph svg { width: 100%; height: auto; max-height: 58vh; display: block; margin: 0 auto; overflow: visible; }
+.fokus:has(.graph + .graph) .graph svg, .hilfe:has(.graph + .graph) .graph svg { max-height: 34vh; }
+.graph .achse { stroke: var(--text); stroke-width: 1.6; fill: none; }
+.graph .achsentext { fill: var(--text); font: italic 15px "Cambria Math", "Times New Roman", serif; }
+.graph .kurve { stroke-width: 2.6; fill: none; }
+.graph .hilfslinie { stroke: var(--leise); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+.graph .pfeil { stroke: var(--text); stroke-width: 1.6; fill: none; }
+.graph .label { font: 600 14px "Inter", "Segoe UI", sans-serif; }
+.graph .wert { fill: var(--leise); font: italic 13px "Cambria Math", "Times New Roman", serif; }
+.graph .punkt { stroke: var(--karte); stroke-width: 2; }
+.graph g[data-s] { transition: opacity .35s ease; }
+
+/* Navigation */
+nav.steuerung { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 10px;
+  padding: 10px; background: color-mix(in srgb, var(--bg) 88%, transparent); border-top: 1px solid var(--linie); }
+nav.steuerung button { font: inherit; font-size: .9rem; padding: 6px 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--linie); background: var(--karte); color: var(--text); }
+nav.steuerung button:hover { border-color: var(--akzent); }
+nav.steuerung .tipp { color: var(--leise); font-size: .78rem; align-self: center; }
+.katex { font-size: 1.08em; }
+.hilfe .katex { font-size: 1em; }
+
+@media print {
+  nav.steuerung { display: none; }
+  section.folie { display: block !important; break-after: page; }
+  [data-s].verdeckt { opacity: 1; visibility: visible; }
+}

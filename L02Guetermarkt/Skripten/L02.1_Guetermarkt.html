@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gütermarkt</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>Der Gütermarkt</h1><span class="lektion">L02 · Blanchard Kap. 3 · Übung 2</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Woraus besteht die Nachfrage \(Z\)?</h2>
+  <p class="frage">Geschlossene Volkswirtschaft, kurze Frist: Die Produktion richtet sich nach der Nachfrage.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Verhaltensgleichungen">
+      <ol class="herleitung">
+        <li>\(Z \equiv C + I + G\)<span class="warum">Nachfrage nach Gütern = Konsum + Investitionen + Staatsausgaben.</span></li>
+        <li data-s="1">\(C = c_0 + c_1\,(Y - \bar T)\), \(\;0 < c_1 < 1\)<span class="warum">Konsum hängt vom verfügbaren Einkommen \(Y_D = Y - \bar T\) ab. \(c_0\): autonomer Konsum, \(c_1\): marginale Konsumneigung.</span></li>
+        <li data-s="2">\(I = \bar I,\quad G = \bar G,\quad T = \bar T\)<span class="warum">In diesem Kapitel exogen: Sie werden außerhalb des Modells bestimmt.</span></li>
+        <li data-s="3">\(Z = c_0 + c_1(Y - \bar T) + \bar I + \bar G\)<span class="warum">Einsetzen: Die Nachfrage hängt nur noch von \(Y\) ab.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Begriffe">
+      <ul>
+        <li><b>Endogen</b> (im Modell bestimmt): \(Y, Z, C\).</li>
+        <li><b>Exogen</b> (vorgegeben): \(c_0, c_1, \bar I, \bar G, \bar T\).</li>
+        <li><b>Verhaltensgleichung</b>: Annahme, wie sich Haushalte, Firmen oder Staat verhalten.</li>
+        <li><b>Gleichgewichtsbedingung</b>: Angebot = Nachfrage, hier \(Y = Z\).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Gleichgewicht algebraisch herleiten</h2>
+  <p class="frage">Wir ersetzen so lange, bis links nur \(Y\) steht und rechts nur Exogenes.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(Y = Z\)<span class="warum">Gleichgewicht: Was nachgefragt wird, wird produziert.</span></li>
+        <li data-s="1">\(Y = c_0 + c_1(Y - \bar T) + \bar I + \bar G\)<span class="warum">\(Z\) durch die Verhaltensgleichungen ersetzen.</span></li>
+        <li data-s="2">\(Y - c_1 Y = c_0 - c_1\bar T + \bar I + \bar G\)<span class="warum">Alle \(Y\) auf die linke Seite.</span></li>
+        <li data-s="3">\(Y(1 - c_1) = c_0 - c_1\bar T + \bar I + \bar G\)<span class="warum">\(Y\) herausheben.</span></li>
+        <li data-s="4">\(Y^* = \underbrace{\dfrac{1}{1 - c_1}}_{\text{Multiplikator}}\;\underbrace{\left(c_0 - c_1\bar T + \bar I + \bar G\right)}_{\text{autonome Ausgaben}}\)<span class="warum">Durch \((1-c_1)\) dividieren.</span></li>
+      </ol>
+      <div class="ergebnis" data-s="5">Da \(0 < c_1 < 1\), ist der Multiplikator größer als 1: Eine Erhöhung der autonomen Ausgaben um 1 erhöht \(Y\) um mehr als 1.</div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"Z","elemente":[
+        {"typ":"linie","p":[[0,0],[10,10]],"farbe":"leise","label":"Y = Z"},
+        {"typ":"funktion","f":"2+0.6*x","von":0,"bis":10,"farbe":"z","label":"ZZ"},
+        {"typ":"punkt","p":[5,5],"farbe":"akzent","label":"A","lot":true,"xl":"Y*","s":4}]}'></div>
+      <p>Steigung von \(ZZ\) ist \(c_1 < 1\), der Achsenabschnitt sind die autonomen Ausgaben. Im Schnittpunkt mit der 45°-Linie gilt \(Y = Z\).</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Gleichgewicht grafisch: das Keynes-Kreuz</h2>
+  <p class="frage">Warum liegt das Gleichgewicht genau im Schnittpunkt?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"Z, Y","elemente":[
+        {"typ":"linie","p":[[0,0],[10,10]],"farbe":"leise","label":"45°: Y = Z"},
+        {"typ":"funktion","f":"2+0.6*x","von":0,"bis":10,"farbe":"z","label":"ZZ","s":1},
+        {"typ":"punkt","p":[5,5],"farbe":"akzent","label":"A","lot":true,"xl":"Y*","s":2},
+        {"typ":"punkt","p":[2.5,3.5],"farbe":"is","label":"Z > Y","lot":true,"xl":"Y₁","s":3},
+        {"typ":"pfeil","von":[2.7,2.9],"nach":[4.3,4.3],"farbe":"is","s":3},
+        {"typ":"punkt","p":[8,6.8],"farbe":"is","label":"Z < Y","lot":true,"xl":"Y₂","s":4},
+        {"typ":"pfeil","von":[7.8,7.3],"nach":[6,6],"farbe":"is","s":4}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln">
+      <ol class="herleitung">
+        <li>\(ZZ:\; Z = (c_0 - c_1\bar T + \bar I + \bar G) + c_1 Y\)<span class="warum">Gerade mit Steigung \(c_1\).</span></li>
+        <li data-s="2">\(Y = Z\) im Punkt A<span class="warum">Produktion = Nachfrage.</span></li>
+        <li data-s="3">Links von A: \(Z > Y\)<span class="warum">Lager werden abgebaut, Firmen produzieren mehr, \(Y\) steigt.</span></li>
+        <li data-s="4">Rechts von A: \(Z < Y\)<span class="warum">Lager wachsen, Firmen produzieren weniger, \(Y\) sinkt.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Der Multiplikator: Staatsausgaben steigen</h2>
+  <p class="frage">\(\bar G\) steigt um \(\Delta \bar G\). Wie stark steigt \(Y\)?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"Z, Y","elemente":[
+        {"typ":"linie","p":[[0,0],[10,10]],"farbe":"leise","label":"Y = Z"},
+        {"typ":"funktion","f":"2+0.6*x","von":0,"bis":10,"farbe":"z","label":"ZZ"},
+        {"typ":"punkt","p":[5,5],"farbe":"akzent","label":"A","lot":true,"xl":"Y*"},
+        {"typ":"funktion","f":"3+0.6*x","von":0,"bis":10,"farbe":"is","label":"ZZ′","s":1},
+        {"typ":"pfeil","von":[5,5.1],"nach":[5,5.9],"farbe":"is","s":2},
+        {"typ":"text","p":[5.2,5.4],"t":"ΔG","farbe":"is","s":2},
+        {"typ":"pfeil","von":[5.1,6],"nach":[5.9,6],"s":3},
+        {"typ":"pfeil","von":[6,6.05],"nach":[6,6.55],"s":3},
+        {"typ":"pfeil","von":[6.1,6.6],"nach":[6.55,6.6],"s":3},
+        {"typ":"punkt","p":[7.5,7.5],"farbe":"is","label":"A′","lot":true,"xl":"Y*′","s":4}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln und Wirkungskette">
+      <ol class="herleitung">
+        <li data-s="1">\(ZZ\) verschiebt sich parallel um \(\Delta\bar G\) nach oben.<span class="warum">Die Steigung \(c_1\) bleibt gleich.</span></li>
+        <li data-s="2">1. Runde: \(\Delta Y = \Delta \bar G\)</li>
+        <li data-s="3">Weitere Runden: \(c_1\Delta\bar G,\; c_1^2\Delta\bar G, \dots\)<span class="warum">Mehr Einkommen → mehr Konsum → mehr Produktion → …</span></li>
+        <li data-s="4">\(\Delta Y = \dfrac{1}{1-c_1}\,\Delta\bar G\)<span class="warum">Summe der geometrischen Reihe \(1 + c_1 + c_1^2 + \dots\)</span></li>
+      </ol>
+      <p class="kette" data-s="4">\(\bar G\uparrow \Rightarrow Z\uparrow \Rightarrow Y\uparrow \Rightarrow Y_D\uparrow \Rightarrow C\uparrow \Rightarrow Z\uparrow \Rightarrow \dots\)</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Sparen = Investitionen</h2>
+  <p class="frage">Derselbe Gleichgewichtswert \(Y^*\) – nur über die Ersparnis hergeleitet.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(S \equiv Y_D - C = Y - \bar T - C\)<span class="warum">Private Ersparnis: Was vom verfügbaren Einkommen nicht konsumiert wird.</span></li>
+        <li data-s="1">\(Y = C + \bar I + \bar G \;\Rightarrow\; Y - \bar T - C = \bar I + \bar G - \bar T\)<span class="warum">Von \(Y = Z\) auf beiden Seiten \(\bar T\) und \(C\) abziehen.</span></li>
+        <li data-s="2">\(\bar I = S + (\bar T - \bar G)\)<span class="warum">Investitionen = private + staatliche Ersparnis.</span></li>
+        <li data-s="3">\(S = -c_0 + (1 - c_1)(Y - \bar T)\)<span class="warum">Sparfunktion: \(C\) einsetzen. \(s = 1 - c_1\) ist die marginale Sparneigung.</span></li>
+        <li data-s="4">\(\bar I = -c_0 + (1-c_1)(Y - \bar T) + \bar T - \bar G \;\Rightarrow\; Y^* = \dfrac{1}{1-c_1}\left(c_0 - c_1\bar T + \bar I + \bar G\right)\)<span class="warum">Nach \(Y\) auflösen: gleiches Ergebnis wie mit \(Y = Z\).</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Sparparadoxon">
+      <p>Haushalte wollen mehr sparen: \(c_0\) sinkt.</p>
+      <ul>
+        <li>\(Y^*\) sinkt um \(\frac{1}{1-c_1}\Delta c_0\).</li>
+        <li>Mit \(\bar I = S + (\bar T - \bar G)\) und festem \(\bar I, \bar G, \bar T\) bleibt \(S\) <b>gleich</b>.</li>
+      </ul>
+      <p>Der Versuch, mehr zu sparen, senkt das Einkommen, aber nicht die Ersparnis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Steuern und ausgeglichenes Budget</h2>
+  <p class="frage">Was bewirken \(\Delta\bar T\) und \(\Delta \bar G = \Delta \bar T\)?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(\dfrac{\partial Y^*}{\partial \bar G} = \dfrac{1}{1-c_1}\)<span class="warum">Ableitung von \(Y^*\) nach \(\bar G\).</span></li>
+        <li data-s="1">\(\dfrac{\partial Y^*}{\partial \bar T} = \dfrac{-c_1}{1-c_1}\)<span class="warum">Steuern wirken nur über den Konsum, also schwächer und negativ.</span></li>
+        <li data-s="2">\(\Delta Y = \dfrac{1}{1-c_1}\Delta\bar G - \dfrac{c_1}{1-c_1}\Delta \bar T\)<span class="warum">Beide Änderungen zusammen.</span></li>
+        <li data-s="3">\(\Delta \bar G = \Delta \bar T \;\Rightarrow\; \Delta Y = \dfrac{1 - c_1}{1-c_1}\Delta \bar G = \Delta\bar G\)<span class="warum">Haavelmo-Theorem: Der Multiplikator des ausgeglichenen Budgets ist 1.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"Z, Y","elemente":[
+        {"typ":"linie","p":[[0,0],[10,10]],"farbe":"leise","label":"Y = Z"},
+        {"typ":"funktion","f":"2+0.6*x","von":0,"bis":10,"farbe":"z","label":"ZZ"},
+        {"typ":"funktion","f":"1.4+0.6*x","von":0,"bis":10,"farbe":"lm","label":"ZZ (T↑)","s":1},
+        {"typ":"punkt","p":[3.5,3.5],"farbe":"lm","label":"","lot":true,"xl":"Y′","s":1},
+        {"typ":"punkt","p":[5,5],"farbe":"akzent","label":"A","lot":true,"xl":"Y*"}]}'></div>
+      <p>\(\bar T\uparrow\): \(ZZ\) verschiebt sich um \(c_1\Delta\bar T\) nach unten.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

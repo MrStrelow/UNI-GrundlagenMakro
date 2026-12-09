@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundell-Fleming</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>Die offene Volkswirtschaft: Mundell-Fleming</h1><span class="lektion">L06 · Blanchard Kap. 17–19 · Übung 6</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Nachfrage nach heimischen Gütern</h2>
+  <p class="frage">Heimische Nachfrage ist nicht dasselbe wie Nachfrage nach heimischen Gütern.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Formeln">
+      <ol class="herleitung">
+        <li>\(DD = C + I + G\)<span class="warum">Heimische Nachfrage: was Inländer kaufen, egal woher.</span></li>
+        <li data-s="1">\(AA = DD - \dfrac{IM}{\varepsilon}\)<span class="warum">Importe abziehen: nur noch inländische Güter, die Inländer kaufen.</span></li>
+        <li data-s="2">\(ZZ = AA + X\)<span class="warum">Exporte dazu: Nachfrage nach heimischen Gütern.</span></li>
+        <li data-s="3">\(NX = X - \dfrac{IM}{\varepsilon}\), z. B. \(NX = -0{,}1\,Y + 0{,}1\,Y^f - 2E\)<span class="warum">Steigt \(Y\), wird mehr importiert. Wertet die Währung auf (\(E\uparrow\)), sinkt \(NX\).</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"Z","elemente":[
+        {"typ":"linie","p":[[0,0],[10,10]],"farbe":"leise","label":"45°"},
+        {"typ":"funktion","f":"2+0.7*x","von":0,"bis":10,"farbe":"lm","label":"DD"},
+        {"typ":"funktion","f":"1.6+0.5*x","von":0,"bis":10,"farbe":"is","label":"AA","s":1},
+        {"typ":"funktion","f":"3.1+0.5*x","von":0,"bis":10,"farbe":"z","label":"ZZ","s":2}]}'></div>
+      <p>\(AA\) ist flacher als \(DD\), weil mit \(Y\) auch die Importe steigen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Die Handelsbilanz grafisch</h2>
+  <p class="frage">Bei welchem Einkommen ist die Handelsbilanz ausgeglichen?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"NX","elemente":[
+        {"typ":"linie","p":[[0,5],[10,5]],"farbe":"leise","label":"NX = 0","labelbei":[8.4,5]},
+        {"typ":"funktion","f":"8-0.6*x","von":0,"bis":10,"farbe":"z","label":"NX","s":1},
+        {"typ":"punkt","p":[5,5],"farbe":"akzent","label":"","lot":true,"xl":"Y_TB","s":2},
+        {"typ":"text","p":[1,7.2],"t":"Überschuss","farbe":"z","s":3},
+        {"typ":"text","p":[7,2.6],"t":"Defizit","farbe":"is","s":3}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln">
+      <ol class="herleitung">
+        <li data-s="1">\(NX = ZZ - DD\)<span class="warum">Abstand zwischen den beiden Kurven der vorigen Folie.</span></li>
+        <li data-s="2">\(NX(Y_{TB}) = 0\)<span class="warum">Links davon: Exporte > Importe.</span></li>
+        <li data-s="3">\(Y^f\uparrow\): \(NX\) nach oben<span class="warum">Das Ausland kauft mehr bei uns.</span></li>
+      </ol>
+      <p data-s="3">Leistungsbilanz = Handelsbilanz + Dienstleistungen + Faktoreinkommen + laufende Übertragungen (jeweils netto).</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Die ungedeckte Zinsparität</h2>
+  <p class="frage">Anleger wählen zwischen heimischen und ausländischen Anleihen.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(1 + i_t = (1 + i_t^f)\,\dfrac{E_t}{E^e_{t+1}}\)<span class="warum">Beide Anlagen müssen gleich viel bringen (ohne Risiko und Kosten). \(E\): Preis der heimischen Währung in Fremdwährung.</span></li>
+        <li data-s="1">\(i_t \approx i_t^f - \dfrac{E^e_{t+1} - E_t}{E_t}\)<span class="warum">Näherung für kleine Werte.</span></li>
+        <li data-s="2">\(E_t = \dfrac{1 + i_t}{1 + i_t^f}\,E^e\)<span class="warum">Steigt \(i\), wertet die heimische Währung sofort auf.</span></li>
+        <li data-s="3">EU 1 %, USA 5 %: \(\frac{E^e - E}{E} \geq 4\,\%\)<span class="warum">Der Euro muss um mindestens 4 % aufwerten, damit EU-Anleihen mithalten.</span></li>
+      </ol>
+      <p data-s="3"><b>Gedeckt</b>: Der künftige Kurs ist per Termingeschäft fixiert, kein Wechselkursrisiko. <b>Ungedeckt</b>: Er ist nur erwartet.</p>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"E","y":"i","elemente":[
+        {"typ":"funktion","f":"1.6*x-4","von":2.5,"bis":8.5,"farbe":"lm","label":"Zinsparität"},
+        {"typ":"punkt","p":[5,4],"farbe":"akzent","lot":true,"xl":"E^e","yl":"i^f"}]}'></div>
+      <p>Bei \(i = i^f\) gilt \(E = E^e\).</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Flexibler Wechselkurs: Geldpolitik</h2>
+  <p class="frage">Die Zentralbank senkt \(i\). Was passiert mit \(E\), \(NX\) und \(Y\)?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik (oben (Y, i), unten (E, i))">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM","labelbei":[9.2,4]},
+        {"typ":"punkt","p":[5.33,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y₀"},
+        {"typ":"linie","p":[[0,2.5],[10,2.5]],"farbe":"z","label":"LM′","labelbei":[9.2,2.5],"s":1},
+        {"typ":"punkt","p":[6.33,2.5],"farbe":"z","label":"B","lot":true,"xl":"Y₁","s":3}]}'></div>
+      <div class="graph" data-spec='{"x":"E","y":"i","elemente":[
+        {"typ":"funktion","f":"1.6*x-4","von":2.5,"bis":8.5,"farbe":"lm","label":"ZP"},
+        {"typ":"punkt","p":[5,4],"farbe":"akzent","label":"A","lot":true,"xl":"E₀"},
+        {"typ":"punkt","p":[4.06,2.5],"farbe":"z","label":"B","lot":true,"xl":"E₁","s":2}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln und Wirkungskette">
+      <ol class="herleitung">
+        <li>\(\text{IS:}\; Y = C(Y - T) + I(Y, i) + G + NX\!\left(Y, Y^f, \tfrac{1+i}{1+i^f}E^e\right)\)<span class="warum">\(i\) wirkt doppelt: über \(I\) und über \(E\).</span></li>
+        <li data-s="2">\(i\downarrow \Rightarrow E\downarrow\) (Abwertung)</li>
+        <li data-s="3">\(I\uparrow\) und \(NX\uparrow \Rightarrow Y\uparrow\)<span class="warum">Geldpolitik ist in der offenen Volkswirtschaft mit flexiblem Kurs stärker.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Fixer Wechselkurs</h2>
+  <p class="frage">Die Zentralbank garantiert \(E = \bar E\), und alle glauben daran: \(E^e = \bar E\).</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(\bar E = \dfrac{1 + i}{1 + i^f}\,\bar E\)<span class="warum">Zinsparität mit \(E = E^e = \bar E\).</span></li>
+        <li data-s="1">\(i = i^f\)<span class="warum">Die Zentralbank verliert die Zinspolitik: Sie muss den ausländischen Zins übernehmen.</span></li>
+        <li data-s="2">\(G\uparrow\): IS rechts, \(i = i^f\) bleibt<span class="warum">Fiskalpolitik wirkt voll – kein Zinsanstieg, keine Aufwertung.</span></li>
+        <li data-s="3">Abwertung von \(\bar E\) als Instrument<span class="warum">Statt des Zinses kann nur noch der fixe Kurs neu gesetzt werden.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"12-1.5*x","von":1.4,"bis":8,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"i = i^f","labelbei":[8.4,4]},
+        {"typ":"punkt","p":[5.33,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y₀"},
+        {"typ":"funktion","f":"14.4-1.5*x","von":3,"bis":9.6,"farbe":"is","label":"IS′","s":2},
+        {"typ":"punkt","p":[6.93,4],"farbe":"is","label":"B","lot":true,"xl":"Y₁","s":2}]}'></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+\title{Lösungen: Aufgabenblatt 1 - Makroökonomik - Aufgaben 1 bis 3}
+\date{}
+\begin{document}
+
+\maketitle
+
+\section*{1.1 Beispiel: Sägewerk und Möbelproduzent}
+
+\paragraph{(a) Entstehungsrechnung 1 (Wert der Endprodukte)}
+Das BIP entspricht dem Marktwert (inklusiver indirekter Steuern) aller für den Endverbrauch bestimmten Waren und Dienstleistungen. Das einzige Endprodukt sind die Möbel.
+\begin{itemize}
+    \item \textbf{BIP} = 2.000.000 EUR
+\end{itemize}
+
+\paragraph{(b) Entstehungsrechnung 2 (Summe der Wertschöpfungen)}
+Wertschöpfung = Produktionswert abzüglich Vorleistungen.
+\begin{itemize}
+    \item Wertschöpfung Sägewerk: 600.000 EUR - 0 EUR = 600.000 EUR
+    \item Wertschöpfung Möbelproduzent: 2.000.000 EUR - 600.000 EUR = 1.400.000 EUR
+    \item \textbf{BIP} = 600.000 EUR + 1.400.000 EUR = 2.000.000 EUR
+\end{itemize}
+
+\paragraph{(c) Verteilungsrechnung (Summe der Einkommen)}
+Summe aus Löhnen und Gewinnen.
+\begin{itemize}
+    \item Löhne gesamt: 400.000 EUR + 500.000 EUR = 900.000 EUR
+    \item Gewinne gesamt: (600.000 - 400.000) + (2.000.000 - 600.000 - 500.000) = 200.000 EUR + 900.000 EUR = 1.100.000 EUR
+    \item \textbf{BIP} = 900.000 EUR + 1.100.000 EUR = 2.000.000 EUR
+\end{itemize}
+
+\paragraph{(d) Verwendungsrechnung (Gesamtnachfrage)}
+Zuerst ein Überblick:\\
+Wir kennzeichnen die Nachfrage mit dem Buchstaben $Z$ und nehmen an, die Nachfrage der Haushalte wird von den Unternehmen  produziert. Deshalb $Y = Z$, wobei $Y$ das BIP darstellt. Die \textit{Verwendung} der Güter und Dienstleistungen in der Volkswirtschaft trennen wir in fünf Kategorien auf. 
+\begin{enumerate}
+	\item \textbf{\textit{privater} Konsum ($C^{pr}$ und einfacher $C$):} Neu erzeugte Güter und Dienstleistungen zu Marktpreisen bewertet, welche "sofort" verbraucht werden und "nichts neues" erschaffen. Werden von privaten Haushalten nachgefragt. Entscheidung der VGR: Ist ein Auto ein Konsumgut? Für einen privaten Haushalt, ja. Für einen privaten Haushalt der es in die Firma gibt, nein. Dort ist es Teil des Anlagevermögens und wird als Investition$I$ gerechnet. Beide verwenden es jedoch über eine längere Zeit. Das wird beim privaten Haushalt ohne Firma einfach ignoriert.
+	\item \textbf{\textit{private} Investitionen ($I^{pr}$ und einfacher $I$):} Neu erzeugte Güter und Dienstleistungen zu Marktpreisen bewertet, welche über einen Zeitraum verbraucht werden und es ermöglicht zukünftige Güter und Dienstleistungen herzustellen. Werden von Haushalten mit Firmen nachgefragt. In den folgenden Modellen, besitzen alle Haushalte Firmen. Wir unterscheiden also nicht zwischen Arbeiter:innen/Angestellte:n und Unternehmer:innen. Ein \textbf{repräsentativer} Haushalt ist ein surreales Konstrukt von Durchschnitten. Ist jedoch aber konsistent mit den Daten. Ein repräsentativer Haushalt verhält sich also wie wir alle, wenn wir all unsere Entscheidungen "zusammenzählen". Solange wir keine Fragen über Verteilung und Ungleichheit stellen können wir (fast immer) einen repräsentativen Haushalt in Modellen verwenden.
+	\item \textbf{\textit{staatlicher} Konsum ($C^g$, wir sagen aber $G$ und nennen es Staatsausgaben!):} Löhne der öffentlichen Angestellten. Diese bieten Dienstleistungen an, welche nicht zu Marktpreisen bepreist werden, da der entstandene Service meist nicht am Markt verkauft wird (z.B. AMS Beratungsservice, der von mir gehaltene Kurs den Sie gerade besuchen, etc.). Es werden für die Bewertung die Lohnkosten verwendet. Es zählen aber auch Güter und Dienstleistungen, welche für diese staatlichen Services als Vorleistungen genutzt und verbraucht werden dazu (Energie, Papier, externe Schulung für Lehrer:innen, externe IT-Firma welche Infrastruktur des Ministeriums wartet, ...). Diese können zu Marktpreisen bewertet werden.
+	\item \textbf{\textit{staatliche} Investitionen ($I^g$, ist aber $I^g=0$ in unseren Modellen, aber nicht in der VGR!)}: Wird nicht weiter erwähnt.
+	\item \textbf{Netto Exporte ($NX$, ist aber $NX=0$ vorerst in unseren Modellen, aber nicht in der VGR!)}: Wird nicht weiter erwähnt. 
+\end{enumerate}
+
+Die Nachfrage ist nun $Z \equiv C^{pr} + I^{pr} + C^g + I^g + NX \equiv C + I + G + NX \equiv C + I + G$. Wir vereinfachen zudem die oben angeführten Größen, da wir den öffentlichen Sektor (Staat) vereinfachen $G \equiv  C^g$ und keine Unterschiede der Importe und Exporte betrachten $NX=0$. Deshalb $Z \equiv C + I + G$.
+
+Aufgaben der Größen:
+\begin{enumerate}
+	\item Die Aufgabe von $C$: Fasst den privaten Konsum zusammen. Ist eine Größe welche vom Verhalten der privaten Haushalte und deren Konsumentscheidungen abhängig ist.
+
+	\item Die Aufgabe von $I$: Fasst die privaten Investitionen zusammen. Ist eine Größe welche vom Verhalten der privaten Haushalte mit Firmen und deren Investitionsentscheidungen abhängig ist. Im nächsten Arbeitsblatt bauen wir den Gütermarkt. Dort lebt das BIP. Wir sagen aber, dass $I$ fix ist, da wir noch keinen Geldmarkt haben. Dieser beeinflusst die Investitionen.
+
+	\item Die Aufgabe von $G$: Nachfrage stabilisierende Maßnahmen im Sinne der Konjunktur durchzuführen $=$ Fiskalpolitik. Wie z.B. Kauf von Holzmöbel. Ob diese dann verwendet werden oder "ins Meer" geschmissen werden ist für eine "konjunkturstabilisierende fiskalpolitische Maßnahme" in unser stark verallgemeinerten Modellsicht der nächsten Arbeitsblättern nicht relevant. Was das Wort Konjunktur bedeutet, siehe Beispiel 1.4. Wichtig ist, dass die Nachfrage $Z$, die damit verbundene Produktion $Y$ und die entstehenden Einkommen $Y$ \textbf{kurzfristig} sicher gestellt werden. Dauerhaft Möbel ins Meer schmeißen scheint keine Gute Idee zu sein. Ebenso nicht effiziente, nicht sicherheitskritische Sektoren zu subventionieren. 
+
+\end{enumerate}
+\textbf{Anmerkung:} Transferleistungen wie z.B. der Klimabonus sind nicht in $G$ sondern werden mit Variable $Q$ zusammengefasst. Diese stellt oft einen Kuponzinszahlung an die Haushalte dar (Staatsanleihen). Wichtig ist hier, wie auch ein Klimabonus, Q erhöht das Einkommen $Y$ der Haushalte und wirkt \textbf{nicht} direkt in die Nachfrage $Z$, wie das $G$ tut, sondern über das Konsumverhalten der Haushalte. Transferleistungen $Q$ sind also das Gegenteil der direkten Einkommenssteuer $T$. Sie manipulieren das Einkommen $Y$.
+\\\\
+Die Lösung der Aufgabe (1 Seite Vorbereitung, 1 Zeile Lösung):
+Es gibt nur Konsumgüter, keine Investitionsgüter und keinen Staat. Die gesamte Nachfrage $Z$ wird durch $C$ abgebildet und diese wird auch produziert $Y$.
+\begin{itemize}
+	\item \textbf{BIP} = Y = Z = $C$ = 2.000.000 EUR
+\end{itemize}
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\section*{1.2 Beispiel: Inselstaat Marinara}
+
+\paragraph{(a) Produktionskonten (T-Konten)}
+Jede Firma hat ein Produktionskonto, für uns in Form eines T-Kontos. Alle zusammengezählt, sind dann das gesamtwirtschaftliche Produktionskonto. Dort können wir die Wertschöpfung der Volkswirtschaft berechnen. Diese haben, wie in einer doppelten Buchhaltung, ein Paritätsprinzip. Quasi Links $=$ Rechts. Auf die Gründe warum das so ist, gehen wir nicht ein. Wir sagen quasi Ausgaben $+$ Saldo $=$ Einnahmen. Mit Fachbegriffen aber, Vorleistungen $+$ Bruttowertschöpfung $=$ Produktionswert. 
+
+\begin{enumerate}
+	\item HABEN (rechts): Die Summe der Produktionswerte zu Herstellungspreisen wird unten als Summe hingeschrieben. Ohne indirekte Steuern, deshalb Herstellungspreisen. Es ist also HABEN $=$ Produktionswerte zu Herstellungspreisen.
+	\item SOLL (links): Hier werden die Summe aller Vorleistungen, der Verteilung (Löhne/Gehälter/Gewinne) und der Abschreibung zusammengezählt. Diese muss gleich dem Haben sein. Ohne indirekte Steuern! Es ist also SOLL $=$ Vorleistungen $+$ Verteilung $+$ Abschreibungen
+\end{enumerate}
+
+Erklärung zu den Begriffen:
+\begin{enumerate}
+	\item \textbf{direkte Steuern}: Einkommenssteuer, Grundsteuern, Kfz-Steuer. Alle Steuern welche ich im Nachhinein selbst bezahlen muss. Steuerschuldner = Steuerträger. \textbf{Ziel: beeinflusst die Nachfrage über das verfügbare Einkommen.}
+	\item \textbf{indirekte Steuern}: Umsatzsteuer, Mineralölsteuer, ... . Alle Steuern welche in Produkten versteckt ist. Steuerschuldner $\neq$ Steuerträger. \textbf{Ziel: verzerrt die Nachfrage nicht über das verfügbare Einkommen.}
+	\item \textbf{Herstellungspreise}: Ein strengerer Nettopreis. Dort wird nicht nur die bekannteste indirekte Steuer, die Mehrwertsteuer abgezogen, sondern auch, falls diese existieren, Tabaksteuer und Kaffeesteuer sowie Mineralölsteuer abgezogen. Es sind aber in der Summe aller Herstellungskosten, direkte Steuern wie Grundsteuer und Kfz-Steuer enthalten. \textbf{Ziel: Ein Nettopreis welcher besser die Herstellung bepreist als der reine Nettopreis.}
+	\item \textbf{Produktionswerte}: Was wurde Produziert und Verkauft? Was wurde früher produziert ins Lager gegeben und jetzt entnommen und verkauft? Welche Anlagen habe ich selbst Gebaut? Welche Grundsteuer, Kfz-Steuer, ... fallen an? Nur direkte Steuern. Alles zu Herstellungspreisen bewertet. 
+\item \textbf{Vorleistungen}: Was wird direkt für die Produktion der Serviceerbringung verwendet und verschwindet dabei? (Energie, Stahl, Schrauben, Kaffeebohnen, ...)
+ 	\item  \textbf{{Bruttowertschöpfung}}: Wir nehmen auf der HABEN-Seite die Produktionskosten und ziehen die Vorleistungen ab, da wir nicht doppelt Transaktionen entlang der Wertschöpfung zählen wollen. Nur weil ich ein Produkt zu gleichem Preisen im "Kreis" verkaufe, entsteht keine Wertschöpfung dadurch. Wir haben hier eine \textit{brutto} Größe, deshalb gehen wir nicht auf Abschreibungen ein. Die Summe der Bruttowertschöpfung aller Produktionskonten, ist eine Kennzahl zu Produktivität der Volkswirtschaft und die Basis für das BIP. Für besonders Interessierte, siehe Slides zur VGR in OLAT. 
+	\item Nettowertschöpfung: Von der Bruttowertschöpfung wird die Abschreibung abgezogen. Wir nehmen an, die Abschreibung ist jedes Jahr sehr ähnlich und ist deshalb bei einer Wachstumsbetrachtung nicht relevant. Wir reden in der echten Welt eigentlich über BIP Wachstum, nicht über das BIP selbst. Achtung! Brutto und Netto haben hier nichts mit den Steuern zu tun. Diese werden nicht abgezogen! 
+	\item Nationaleinkommen: Wir Betrachten das BIP und ziehen eine lange liste an Werten ab und hinzu, gehen aber nicht auf diese näher ein. Siehe Beilage für diese Aufgabe für besonders Interessierte. Für diese Aufgabe ist relevant, dass wir hier Gütersteuern abziehen müssen. Diese indirekten Steuern, in der Form von der Einkommenssteuer, haben wir vorher bei der Bruttowertschöpfung hinzugefügt um das BIP zu berechnen. Wir ziehen es nun wieder ab. In unserer einfachen Ökonomie ist also die Bruttowertschöpfung das Nationaleinkommen. 
+\end{enumerate}
+
+Erklärung zu den Begriffen:
+\begin{enumerate}
+	\item \textbf{Direkte Steuern}: Einkommensteuer, Körperschaftsteuer, Grundsteuer, Kfz-Steuer. Alle Steuern, die ich im Nachhinein selbst bezahlen muss. Steuerschuldner = Steuerträger. \\
+	\textbf{Ziel im Makro-Modell:} Direkte Abschöpfung von Kaufkraft an der Quelle, um das verfügbare Einkommen der Haushalte ($Y^d$) zu reduzieren und damit die private Konsumnachfrage ($C$) gezielt zu steuern.
+
+	\item \textbf{Indirekte Steuern}: Umsatzsteuer, Mineralölsteuer, Tabaksteuer. Alle Steuern, die in den Endpreisen der Produkte versteckt sind. Steuerschuldner $\neq$ Steuerträger. \\
+	\textbf{Ziel in der VGR:} Sie schlagen die buchhalterische Brücke zwischen den Herstellungspreise und den Marktpreis). Sie dämpfen die Nachfrage nicht über das nominale Einkommen, sondern indem sie die Güter verteuern und somit die reale Kaufkraft senken.
+
+	\item \textbf{Herstellungspreise}: Ein strengerer Nettopreis aus Sicht der VWL. Hier wird nicht nur die abzugsfähige Mehrwertsteuer herausgerechnet, sondern auch alle anderen spezifischen Gütersteuern (wie Mineralöl- oder Tabaksteuer). Sonstige Produktionssteuern (wie Grund- und Kfz-Steuer für das Unternehmen) bleiben als echte Kostenbestandteile jedoch enthalten. \\
+	\textbf{Ziel in der VGR:} Die unverzerrte Messung der reinen Unternehmenseinnahmen, die nach Abzug der staatlichen Preisverzerrungen übrig bleiben, um die Produktionsfaktoren (Arbeit und Kapital) zu entlohnen.
+
+	\item \textbf{Produktionswert}: Was wurde insgesamt produziert und verkauft? Was wurde früher produziert, ins Lager gegeben und jetzt entnommen? Er umfasst den gesamten Wert aller Verkäufe einer Periode, bewertet zu Herstellungspreisen. \\
+	\textbf{Ziel in der VGR:} Erfassung des absoluten Gesamtvolumens aller wirtschaftlichen Transaktionen im Produktionssektor. Er zeigt die Verflechtung der Wirtschaft, enthält aber noch massive Doppelzählungen. A verkauft an B, B wieder an A, A and B. Auch komplexere Doppelzählungen wie in der AI Industrie zu sehen ist (oder früher in Japan nach dem 2. Weltkrieg), werden in der VGR abgefangen. Hier wird zwischen Finanztransaktionen und der Realwirtschaft unterschieden. Das ''bläht'' das BIP nicht auf. Jedoch beinflusst es das Verhalten der Investoren am Kapitalmakrt und hat Finanzwirtschaftliche Folgen. Diese können natürlich in die Realwirtschaft überspringen, sofern dort eine Bubble platzt und die Investitionen nicht mit ausßreichend großen free Cash flows abgesichter sind, wie es in 2000 (Dot-Com Bubble) und 2008 (Finanzkriese) passiert ist. Es scheint, dass zumindest die AI-Investitionen der großen Unternehmen außreichend abgesichert sind.
+
+	\item \textbf{Vorleistungen}: Was wird direkt für die Produktion oder Serviceerbringung verwendet und wird im Produktionsprozess vollständig verbraucht? (Energie, Mehl, Stahl, Schrauben, Kaffeebohnen). \\
+	\textbf{Ziel in der VGR:} Die Identifikation exakt jener Güter, die herausgerechnet werden müssen, um den Doppelzählung von Werten über mehrere Produktionsstufen hinweg bei der BIP-Berechnung zu verhindern.
+
+ 	\item \textbf{Bruttowertschöpfung}: Wir nehmen auf der HABEN-Seite den Produktionswert und ziehen die Vorleistungen ab. Nur weil ein Produkt im "Kreis" verkauft wird, entsteht noch keine neue Wertschöpfung. Deshalb der Abzug der Vorleistungen. Wir haben hier eine \textit{brutto} Größe, ziehen also Abschreibungen (Verschleiß) noch nicht ab. \\
+	\textbf{Ziel in der VGR:} Die Ermittlung der tatsächlichen, unverzerrten wirtschaftlichen Leistung (Wertschaffung) der einzelnen Sektoren. Sie ist das ehrliche Fundament für das Bruttoinlandsprodukt (BIP).
+
+	\item \textbf{Nettowertschöpfung}: Von der Bruttowertschöpfung werden die Abschreibungen (der Wertverlust des Anlagevermögens über die Zeit durch Verwendung) abgezogen. In der Modellwelt nehmen wir oft an, die Abschreibung sei jedes Jahr ähnlich, weshalb für Wachstumsbetrachtungen meist das BIP (brutto) genutzt wird. Achtung: Brutto und Netto haben an dieser speziellen Stelle nichts mit Steuern zu tun. \\
+
+	\textbf{Ziel in der VGR:} Die Ermittlung des "nachhaltigen" Zuwachses an Wohlstand. Sie zeigt, was wir wirklich konsumieren könnten, ohne unsere Vermögenssubstanz (Maschinen, Gebäude) aufzuzehren. Nachhaltig ist hier nicht im Sinne der ökologischen Nachhaltigkeit gemeint, sondern im Sinne ''investieren wir genug in Kapipal um zukünftig das gleiche Level an Wohlstand sicherzustellen''.
+
+	\item \textbf{Inlandsprinzip}: Hier zählt die geografische Grenze. Es erfasst alle wirtschaftlichen Leistungen, die \textit{innerhalb} der Staatsgrenzen erbracht werden -- völlig unabhängig davon, ob die arbeitende Person oder das produzierende Unternehmen aus dem In- oder Ausland stammt. (Ein französischer Pendler, der in Deutschland arbeitet, erhöht das deutsche BIP nach dem Inlandsprinzip). Dies ist die methodische Grundlage für das Brutto\textbf{inlands}produkt (BIP). \\
+	\textbf{Ziel in der VGR:} Die Messung der reinen Produktionsleistung und wirtschaftlichen Aktivität auf dem heimischen Territorium. Das ist besonders wichtig, um die Auslastung der lokalen Infrastruktur und des heimischen Arbeitsmarktes zu bewerten.
+
+	\item \textbf{Inländerprinzip}: Hier zählt der ständige Wohnsitz bzw. Unternehmenssitz. Es erfasst alle Einkommen, die von "Inländern" erwirtschaftet werden -- egal, ob sie das im eigenen Land tun oder im Ausland. Um vom Inlands- zum Inländerprinzip zu kommen, zieht man die Einkommen ab, die an Ausländer fließen, und addiert die Einkommen, die Inländer im Ausland verdienen. Dies ist die Grundlage für das Brutto\textbf{national}einkommen (BNE, früher Bruttosozialprodukt). \\
+	\textbf{Ziel in der VGR:} Die Messung des tatsächlichen Wohlstands und der Kaufkraft, die den dauerhaften Bewohnern einer Volkswirtschaft am Ende wirklich zur Verfügung steht, unabhängig davon, auf welchem Fleck der Erde das Geld verdient wurde.
+	
+\item \textbf{Nationaleinkommen}: Wir betrachten das Nettoinlandsprodukt und bereinigen es (wir wechseln vom Inlands- zum Inländerkonzept). Für unsere vereinfachten Modelle ist relevant: Die indirekten Steuern (Gütersteuern), die wir vorher zur Bruttowertschöpfung addiert haben, um das BIP zu Marktpreisen zu erhalten, ziehen wir nun wieder ab. Siehe Beilage zum Übungsblatt um die Gesamte Liste der um den Wechsel von Inlandsprinzip vs. Inländerprinzip umsetzen zu können. \\
+	\textbf{Ziel in der VGR:} Die exakte Messung der reinen Faktoreinkommen (Summe aller Löhne und Gewinne), die den Einwohnern einer Volkswirtschaft in einer Periode tatsächlich zufließen.
+\end{enumerate}
+
+\noindent\textbf{\textit{Anmerkung}}: Das BIP und die Nachfrage fokussieren sich auf Bruttopreise wegen der privaten Haushalte, obwohl Firmen eher in Nettopreise denken. Der privaten Konsum ist ca $60\%$ des BIP und wird in Keynes Betrachtung in die Mitte gestellt. Firmen werden als Mengenanpasser bzw. Nachfragebefriediger dargestellt. Die privaten Haushalte konsumieren und die Firmen erzeugen Produkte. Entlang der Wertschöpfung wird bei den Firmen alles was sie benötigen als Vorleistungen oder in die Investitionen erfasst. Vorleistungen kommen gar nicht im BIP vor. Die Vorsteuer bei Unternehmen kann zwar der Mehrwertsteuer gegengerechnet werden, aber gesamtwirtschaftlich, zahlen wir die Mehrwertsteuer auf das Endprodukt bzw. aufsummiert entlang der Wertschöpfung. Um so weniger Wetschöpfung ein Unternehmen erzeugt, umso geringer ist die Zahllast der Umsatzsteuer$-$Vorsteuer. Wir haben somit gesamtwirtschaftlich den Bruttopreis (Nettoreis $+$ Umsatzsteuer) als Basis, auch wenn wir als individuelle Firma oft die Zahllast durch die Vorsteuer abmindern können.
+
+\subsection*{(a) Produktionskonten und Konto des Staates}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lr|lr}
+\multicolumn{2}{c}{\textbf{Soll}} & \multicolumn{2}{c}{\textbf{Haben}} \\
+\midrule
+Vorleistungen & 0 \texteuro & Verkauf an Regierung & 100 \texteuro \\
+\textbf{Bruttowertschöpfung} & \textbf{600 \texteuro} & Verkauf an Haushalte & 200 \texteuro \\
+\quad Darunter Löhne/Gehälter & 500 \texteuro & Verkauf an Pizzabäckerei & 300 \texteuro \\
+\quad Darunter Gewinn (Restgröße) & 100 \texteuro & & \\
+\midrule
+\textbf{Summe Soll} & \textbf{600 \texteuro} & \textbf{Summe Haben (Produktionswert)} & \textbf{600 \texteuro} \\
+\end{tabular}
+\caption{Produktionskonto: Tomatenproduzent (zu Herstellungspreisen)}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lr|lr}
+\multicolumn{2}{c}{\textbf{Soll}} & \multicolumn{2}{c}{\textbf{Haben}} \\
+\midrule
+Vorleistungen (Tomaten) & 300 \texteuro & Verkauf an Haushalte (Netto) & 1000 \texteuro \\
+\textbf{Bruttowertschöpfung} & \textbf{700 \texteuro} & & \\
+\quad Darunter Löhne/Gehälter & 300 \texteuro & & \\
+\quad Darunter Gewinn (Restgröße) & 400 \texteuro & & \\
+\midrule
+\textbf{Summe Soll} & \textbf{1000 \texteuro} & \textbf{Summe Haben (Produktionswert)} & \textbf{1000 \texteuro} \\
+\end{tabular}
+\caption{Produktionskonto: Pizzabäckerei (zu Herstellungspreisen)}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lr|lr}
+\multicolumn{2}{c}{\textbf{Soll}} & \multicolumn{2}{c}{\textbf{Haben}} \\
+\midrule
+Staatskonsum ($G$) & 100 \texteuro & Indirekte Steuern ($T^{indir}$) & 50 \texteuro \\
+Transferleistungen ($Q$) & 0 \texteuro & direkte Steuern ($T^{dir}$) &  0 \texteuro \\
+ & & Nettokreditaufnahme (Defizit) & 50 \texteuro \\
+\midrule
+\textbf{Summe Soll} & \textbf{100 \texteuro} & \textbf{Summe Haben} & \textbf{100 \texteuro} \\
+\end{tabular}
+\caption{Konto: Staat}
+\end{table}
+
+\newpage
+\paragraph{(b) BIP über die Entstehungsseite}
+\begin{itemize}
+    \item Bruttowertschöpfung Tomatenproduzent = 600 \texteuro
+    \item Bruttowertschöpfung Pizzabäckerei = 1000 \texteuro (Produktionswert) - 300 \texteuro (Vorleistungen) = 700 \texteuro
+    \item \textbf{Summe der Bruttowertschöpfungen} = 1300 \texteuro
+    \item \textbf{BIP zu Marktpreisen} = 1300 \texteuro + 50 \texteuro (Indirekte Steuern) = 1350 \texteuro
+\end{itemize}
+
+\paragraph{(c) BIP über die Verteilungsseite und Volkseinkommen}
+\begin{itemize}
+    \item \textbf{BIP} = Gesamtlöhne (800 \texteuro) + Gesamtgewinne (500 \texteuro) + Indirekte Steuern (50 \texteuro) = 1350 \texteuro
+    \item \textbf{Volkseinkommen} (NNE) = Gesamtlöhne + Gesamtgewinne = 1300 \texteuro
+\end{itemize}
+
+\paragraph{(d) BIP über die Verwendungsseite}
+\begin{itemize}
+    \item Konsum der Haushalte ($C$) = 200 \texteuro (Tomaten) + 1050 \texteuro (Pizzen inkl. Steuer) = 1250 \texteuro
+    \item Staatsausgaben ($G$) = 100 \texteuro
+    \item Investitionen ($I$) = 0 \texteuro
+    \item \textbf{BIP} = Y = Z = $C + I + G$ = 1250 \texteuro + 100 \texteuro + 0 \texteuro = 1350 \texteuro
+\end{itemize}
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+
+\section*{1.3 Beispiel: Computer und Jeans}
+
+\paragraph{(a) Inflationsrate mit BIP-Deflator}
+Der BIP-Deflator ist ein Preisindex und verwendet die Mengen der aktuellen Periode ($t$). Die Formel lautet:
+\begin{equation}
+    \text{BIP-Deflator}_t = \frac{\sum (P_{i,t} \cdot Q_{i,t})}{\sum (P_{i,0} \cdot Q_{i,t})}
+\end{equation}
+Einsetzen der Werte für $t=2011$ und Basisjahr $0=2010$:
+\begin{align*}
+    \text{BIP-Deflator}_{2011} &= \frac{(P_{\text{Comp},11} \cdot Q_{\text{Comp},11}) + (P_{\text{Jeans},11} \cdot Q_{\text{Jeans},11})}{(P_{\text{Comp},0} \cdot Q_{\text{Comp},11}) + (P_{\text{Jeans},0} \cdot Q_{\text{Jeans},11})} \\
+    &= \frac{(800 \cdot 160) + (100 \cdot 4000)}{(1000 \cdot 160) + (70 \cdot 4000)} \\
+    &= \frac{128.000 + 400.000}{160.000 + 280.000} \\
+    &= \frac{528.000}{440.000} = 1.2
+\end{align*}
+Die Inflationsrate errechnet sich aus der Veränderung zum Basisjahr:
+\begin{equation*}
+    \pi = \frac{1.20 - 1.00}{1.00} = 0.20 = 20\,\%
+\end{equation*}
+
+\paragraph{(b) Inflationsrate mit VPI}
+Der VPI ist ein Laspeyres-Preisindex und verwendet die festen Mengen des Basisjahres ($0$). Die Formel lautet:
+\begin{equation}
+    \text{VPI}_t = \frac{\sum (P_{i,t} \cdot Q_{i,0})}{\sum (P_{i,0} \cdot Q_{i,0})} 
+\end{equation}
+Einsetzen der Werte für $t=2011$ und Basisjahr $0=2010$:
+\begin{align*}
+    \text{VPI}_{2011} &= \frac{(P_{\text{Comp},11} \cdot Q_{\text{Comp},0}) + (P_{\text{Jeans},11} \cdot Q_{\text{Jeans},0})}{(P_{\text{Comp},0} \cdot Q_{\text{Comp},0}) + (P_{\text{Jeans},0} \cdot Q_{\text{Jeans},0})}  \\
+    &= \frac{(800 \cdot 120) + (100 \cdot 5000)}{(1000 \cdot 120) + (70 \cdot 5000)}  \\
+    &= \frac{96.000 + 500.000}{120.000 + 350.000} \\
+    &= \frac{596.000}{470.000} \approx 1.2681
+\end{align*}
+Die Inflationsrate beträgt somit:
+\begin{equation*}
+    \pi = \frac{1.2681 - 1.00}{1.00} = 0.2681 = 26,81\,\%
+\end{equation*}
+
+\paragraph{(c) Warum unterscheiden sich die Raten?}
+Der VPI nutzt feste Mengen des Basisjahres (Laspeyres-Index) und ignoriert den Substitutionseffekt (Konsumenten weichen auf relativ günstiger gewordene Güter aus, wie hier bei Computern). Der BIP-Deflator nutzt die aktuellen Mengen (Paasche-Index) und berücksichtigt diese Mengenänderung im Konsumverhalten, weshalb er die Inflation in diesem Fall niedriger ausweist. Wir schränken zudem beim Konsumerpreisindex die Volkswirtschaft auf ein Subset ein (Warenkorb). Wir interessieren und nicht für alle Güter und dessen Preise. Nur welche einen direkten Einfluss auf das Konsumverhalten der Haushalte hat.
+
+\end{document}

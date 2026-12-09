@@ -1,0 +1,1399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{tikz} 
+\usetikzlibrary{arrows,calc,intersections,positioning}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Musterlösung: Aufgabenblatt 8}\\
+PS Einführung in die Makroökonomik}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+
+\section*{Arbeitsmarkt + ISLM = ISLMPC}
+
+Wir kennen bereits den Arbeitsmarkt mit der Preissetzungskurve (PS) und der Lohnsetzungskurve/Wagesettingcurve (WS) Kurve, sowie Gütermarkt mit der IS und den Geldmarkt mit der LM Kurve. Wir bilden weiters Konjunkturschwankungen (kurze Frist) im ISLM Modell ab geben jedoch der Geldpolitik ein konkretes mittelfristiges Ziel. Preisstabilität. Dazu brauchen wir änderungen des Preisniveaus, welche wir im Arbeitsmarkt formalisiert haben. Erinnern wir uns an die NAIRU (non-accelerating inflation - Sprechpause - rate of unemployment) $\pi_t-\pi_t^e = -\alpha(u_t-u^N)$, welche uns gezeigt hat, dass jede abweichung vom natürlichen Gleichgewicht $u^N \neq u_t$ einen Aufwärtsdruck bei $u^N < u_t$ und einen Abwärtsdruck auf die Inflation $u^N > u_t$ erzeugt. Wir haben also das Preisniveau $\pi_t$ und folgend dadurch die Inflation $\pi_t$ durch Lohnpreisspiralen im Arbeitsmarkt endogenisiert. Zusammengefasst wird diesers Verhalten, wie im vorherigen Arbeitsblatt erwähnt, mit der modifizerten Phillips-Kurve (PC). Modifiziert bedeutet hier unter Verwendung der NAIRU "Logik". Dieser ist ein Fokus auf eine ...
+\begin{itemize}
+	\item Abweichung von den natürlichen Größen, welche weiters 
+	\item die Inflation beeinflusst, welche weiters 
+	\item die Erwartungen berinflusst, welche weiters
+	\item die Realzinsen beeinflusst und dadurch. Diese erzeugt Druck nach oben oder unten auf die Inflation und nicht wie in der Interpretation "um Arbeitslosigkeit runter zu bringen muss ich mechanisch einfach Inflation zulassen und die erwartungen werde ich ignorieren".  
+\end{itemize}
+
+Diese stellen wir in der $(Y_t,\pi_t-\pi_t^e)$ Ebene und nicht in der $(u_t,\pi_t-\pi_t^e)$ dar. Das erlaubt uns die gleiche X-Achse wie in der ISLM Ebene zu haben. Wir zeichnen nun die PC Kurve und fragen uns, was verschiebt diese, was lässt uns auf dieser wandern und wie reagiert die Zentralbank in diesen Scenarien um ihr Ziel der Preisstabilität $Y^N=Y_t$ bzw. $u^N = u_t$ durchsetzen. Dieses Verhalten der Zentralbank hängt zusätzlich von der konkreten Erwartungsbildung der Hauhalte im Bezug auf die Inflation ab. Diese kann naive $\pi_t^e=\pi_{t-1}$ oder fest verankert sein $\pi_t^e=\bar{\pi}$.
+
+Wir haben im letzten Arbeitsblatt gesehen, dass es angenehm ist die PC kurve zu zeichnen, denn es ist eine Lineare Funktion welche sich nur in der Steigung $-\alpha$ bzw. $\hat{\alpha}$ unterscheidet.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    % --- Panel 1: PC als NAIRU im u-Raum ---
+    \begin{scope}[xshift=0cm]
+        % Y-Achse (Abweichung der Inflation)
+        \draw[<->, thick] (0,6) node[above] {$\pi_t - \pi^e_t$} -- (0,0);
+        
+        % X-Achse (Nulllinie, bei y=3)
+        \draw[->, thick] (0,3) node[left] {$0$} -- (6.5,3) node[right] {$u_t$};
+        
+        % PC Kurve (fallend)
+        \draw[blue, thick] (0.5,5.5) -- (5.5,0.5) node[right] {$PC$};
+        
+        % Natürliches Niveau (Schnittpunkt mit der Nulllinie)
+        \coordinate (E1) at (3,3);
+        \draw[dotted, thick] (E1) -- (3,0) node[below] {$u^N$};
+        \fill (E1) circle (2pt) node[above right] {Bei 0 ist $u^N$ (A)};
+        
+        % Beschriftungen Boom / Rezession
+        \node[align=center, text=red] at (1.5, 4.8) {\textbf{Boom}\\$u_t < u^N$\\$\pi_t > \pi^e_t$};
+        \node[align=center, text=green!50!black] at (4.5, 1.2) {\textbf{Rezession}\\$u_t > u^N$\\$\pi_t < \pi^e_t$};
+        
+        \node at (3, -1.5) {\textbf{Phillipskurve in der $(\pi-\pi^e,u)$}};
+    \end{scope}
+
+    % --- Panel 2: PC als NAIRU im Y-Raum ---
+    \begin{scope}[xshift=9cm]
+        % Y-Achse (Abweichung der Inflation)
+        \draw[<->, thick] (0,6) node[above] {$\pi_t - \pi^e_t$} -- (0,0);
+        
+        % X-Achse (Nulllinie, bei y=3)
+        \draw[->, thick] (0,3) node[left] {$0$} -- (6.5,3) node[right] {$Y_t$};
+        
+        % PC Kurve (steigend)
+        \draw[blue, thick] (0.5,0.5) -- (5.5,5.5) node[right] {$PC$};
+        
+        % Natürliches Niveau (Schnittpunkt mit der Nulllinie)
+        \coordinate (E2) at (3,3);
+        \draw[dotted, thick] (E2) -- (3,0) node[below] {$Y^N$};
+        \fill (E2) circle (2pt) node[above left] {(A) Bei 0 ist $Y^N$};
+        
+        % Beschriftungen Boom / Rezession
+        \node[align=center, text=green!50!black] at (1.5, 1.2) {\textbf{Rezession}\\$Y_t < Y^N$\\$\pi_t < \pi^e_t$};
+        \node[align=center, text=red] at (4.5, 4.8) {\textbf{Boom}\\$Y_t > Y^N$\\$\pi_t > \pi^e_t$};
+        
+        \node at (3, -1.5) {\textbf{Phillipskurve in der $(\pi-\pi^e,Y)$ Ebene)}};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Algebraischer und Grafischer Ausgangszustand} \label{sec:struc_mod}
+\textbf{Struktureller Ausgangszustand (algebraisch):} Das ISLMPC Modell ist in der strukturellen Form gegeben, wobei (1) die Nachfrage am Gütermarkt, (2) die LM-Kurve bei Zinssteuerung, (3) der Fischer Approximation, (4) das Gleichgewicht am Gütermarkt, und (5) die PC-Kurve, (6) die Inflationsrate zum Zeitpunkt $t$ und (7) die erwartete Inflationsrate gebildet zum Zeitpunkt $t-1$ für den Zeitpunkt $t$ ist:
+\begin{align*}
+	(1) \quad Z_t &\equiv C_t(Y_t, \bar{T}) + I_t(Y_t, r_t^e + \bar{x}) + \bar{G} \\
+	(2) \quad i_t &= \bar{i}_t \\
+	(3) \quad r_t &= i_t - \bar{\pi}_t^e \\
+	(4) \quad Y_t &= Z_t = N_t \\
+	(5) \quad \pi_t - \pi_t^e &= \alpha(Y_t - Y^N) \\
+	(6) \quad \pi_t &= \frac{P_t - P_{t-1}}{P_{t-1}} \\
+	(7) \quad \pi_t^e &= \frac{P_t^e - P_{t-1}}{P_{t-1}}
+\end{align*}
+
+Zusätzlich ist der Arbeitsmarkt gegeben durch, (8) die Lohnsetzungskurve WS und die (9) Preissetzungskurve PS:
+\begin{align*}
+	(8) \quad \frac{W_t}{P_t^e} &= F(u_t, z) \\
+	(9) \quad \frac{W_t}{P_t} &= \frac{1}{1+m} \\
+	(10) \quad u_t &= 1 - \frac{N_t}{L_t}
+\end{align*}
+
+Weiters ist $C$ Konsum, $I$ private Investitionen, $G$ Staatsausgaben, $T$ Steuern, $i$ Zinsen der Wertpapiere, $\bar{r}$ Realzinsziel der Zentralbank, $Y$ Einkommen bzw. Produktion, $Z$ die gesamtwirtschaftliche Nachfrage, $N_t$ die Anzahl der Beschäftigten, $L_t$ die Anzahl der Erwerbsbevölkerung, $\pi^e$ erwartete Inflationsrate, $\pi$ aktuelle Inflationsrate, $u$ die Rate der Arbeitslosigkeit, $u^n$ die Rate der natürlichen Arbeitslosigkeit, $z$ eine Sammelvariable, $W$ das Lohnniveau, $P$ das Preisniveau, $P^e$ das erwartete Preisniveau, $F$ die Lohnpräferenzen der Gewerkschaften, $x$ die Risikoprämie und $m$ der Markup auf $W_t$ der Unternehmen um $P_t$ durchzusetzen ist.
+
+\textbf{Reduzierter Ausgangszustand (grafisch):}
+\bigskip
+% --- GRAFIK 0: AUSGANGSZUSTAND (t=0) ---
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM (Y, re) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[thick] (2.25,5) -- (7.25,1) node[right] {$IS_0$};
+        \draw[red, thick] (0,3) node[left] {$r^N$} -- (7.5,3) node[above] {$LM_0$};
+        
+        \fill (4.75,3) circle (3pt) node[above right] {$t=0$};
+        
+        \draw[dotted, gray] (4.75,3) -- (4.75,-16);
+        \node[above, font=\small\bfseries] at (4,6) {Panel A: ISLM};
+    \end{scope}
+
+    % ---------------- PANEL B: PC Gap (\pi - \pi^e, Y) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi - \pi^e$} -- (0,3) -- (8,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        \draw[blue, thick] (1.75,1) -- (7.75,5) node[right] {$PC$};
+        
+        \fill (4.75,3) circle (3pt) node[above left] {$t=0$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel B: Outputlücken PC};
+    \end{scope}
+
+    % ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=11cm, yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (7,3) node[right] {PS};
+        \draw[blue, thick] (1,1) -- (6,5) node[right] {$WS$};
+        
+        \fill (3.5,3) circle (3pt) node[above left] {$t=0$};
+        
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (\pi, Y) ----------------
+    \begin{scope}[yshift=-2cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[blue,  thick] (1,1) -- (7,5) node[right] {$PC(\pi^e=\bar{\pi})$};
+        
+        \draw[dotted, gray] (0,3.5) node[left] {$\bar{\pi}$} -- (4.75,3.5);
+        \fill (4.75,3.5) circle (3pt) node[above right] {$t=0$};
+        
+        \node[above, font=\small\bfseries] at (4,6) {Panel D: Absolute Phillips-Kurve};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\bigskip
+
+\subsection*{Verschiebungen vs. Bewegungen entlang der Phillips-Kurve}
+Die Lage der PC Kurve ist durch das strukturelle Gleichgewicht am Arbeitsmarkt bestimmt. \textbf{Jedes Ereignis, welches die Preissetzungsfunktion (PS) oder die Lohnsetzungsfunktion (WS) verschiebt}, verändert die natürliche Arbeitslosenquote $u^N$ und verschiebt damit das mittelfristigen natürlichen Output $Y^N$. Wir führen hier einen neuen Begriff für $Y^N$ ein. Das Produktionspotenzial $Y^N$. Dieses Wort legt Wert auf die mittelfristige Möglichkeit einer Volkswirtschaft Produkte zu erzeugen ohne Inflationär oder Deflationär zu sein. Die parameter welche $PS$ und $WS$ verschieben ist beispielsweise eine Erhöhung des Mark-ups $m$ (z.\,B. durch Monopolisierung oder Ölpreisschocks) oder ein Anstieg der Sammelvariable $z$ (z.\,B. großzügigeres Arbeitslosengeld). Diese veränderung von $u^N$ und dadurch $Y^N$ führt zu einer \textbf{Verschiebung der Phillips-Kurve} im $(\pi-\pi^e, Y)$-Diagramm. 
+
+Nachfrageschocks auf dem Gütermarkt, welche \textbf{Konjunkturschwankungen} darstellen, Verschiebungen der IS-Kurve. Diese verändern kurzfristig die effektive Produktion $Y_t$ bei unverändertem Potenzial $Y^N$. Am Arbeitsmarkt erzeugt dies eine Veränderung der tatsächlichen Arbeitslosenquote $u_t$ durch eine veränderte Beschäftigungslage. Dies entspricht einer \textbf{Bewegung entlang der bestehenden Phillips-Kurve}.
+
+Im Prinzip ist nun das Ziel der Zentralbank die LM Kurve durch Beinflussung des Realzinses $r^e$ mit der Steuerung von $i$ so zu verschieben, dass wir wieder im Gleichgewicht $Y^N$ und befinden, wenn sich $\bar{m}, \bar{z}, \bar{r^e}, \bar{x}, \bar{G}, \bar{T}, \text{parameter aller Kurven wie z.B. marginale Konsumneigung} c_1, ...$ verändern. Genauer gesagt, 
+\begin{enumerate}
+	\item Alles war die IS verschiebt ($\bar{G}, \bar{T}$, \text{Parameter}, ...), wandert entlang der PC, und veranlasst die Zentralbank zum \textbf{alten} Potential $Y^N$ zurückzukehren. Es wird kurzfristig im Arbeitsmarkt durch $Y=N$ die Arbeitslosenquote beinflusst $u_t$, aber dies ist nicht sinnvoll sichtbar in der WS und PS Kurve. Mittelfristig passiert nichts im Arbeitsmarkt und es wird durch die Verschiebung der LM-Kurve die Rückkehrt zu $Y^N$ gesichtert.
+	\item Alles war die WS und PS verschiebt ($\bar{m} und \bar{z}$), verschiebt die PC, und veranlasst die Zentralbank zum \textbf{neuen} Potential $Y^N$ zurückzukehren. Es passiert kurfristig nichts in der ISLM Ebene und mittelfristig eine neue PC Kurve wo weiters durch die Verschiebung der LM Kurve die Rückkehrt zu $Y^N$ gesichtert wird.
+\end{enumerate}
+
+\subsection*{Inflationserwartungen}
+Die Inflationserwartungen $\pi_t^e$ bestimmt das Handeln der Zentralbank nach einem Schock. Bei \textit{naiven (oder adaptiven) Erwartungen} ($\pi_t^e = \pi_{t-1}$) prognostizieren Haushalte die Inflationsrate der Vorperiode linear in die Zukunft. Schocks führen zu einer permanenten Veränderung der Inflationsrate, die sich durch eine Geldpolitik erzeugen ''Boom'' oder ''Rezession'' nicht wieder ausgleichen lässt. Ein Beispiel dafür wäre z.B. eine exogene Erhöhung der netto Pauschalsteuern $T_t\uparrow$:
+
+\[
+\bar{T_t}\uparrow \rightarrow Z_t=Y_t\downarrow \rightarrow Y_t\textcolor{red}{<}Y^N \rightarrow \pi_t<\pi_t^e \rightarrow \pi_t\downarrow \rightarrow \pi_{t+1}^e=\textcolor{blue}{\pi_t} \downarrow \rightarrow r_{t+1}^e \uparrow \rightarrow Y_{t+1}\downarrow \rightarrow Y_{t+1}\textcolor{red}{<}Y_t\textcolor{red}{<}Y^N \rightarrow ...
+\]
+
+Weiters betrachten wir \textit{fest verankerte Erwartungen} ($\pi_t^e = \bar{\pi}$), bei denen die Haushalte langfristig darauf vertrauen, dass die Zentralbank ihr Inflationsziel von z.B. $2\%$ einhält $pi_t^e = \bar{\pi}$. Kurzfristige Abweichungen der Produktion von ihrem natürlichen Niveau verändern zwar die aktuelle Inflationsrate $\pi_t$, verändern jedoch nicht die Erwartungen $\pi_t^e$. Da die Inflationsrate $\pi_t$ nicht den Gütermarkt und Geldmarkt beeinflusst, sondern nur die Erwartungen $\pi_t^e$, beginnt sich nicht mehr die LM-Kurve automatisch zu verschieben.
+
+\[
+\bar{T_t}\uparrow \rightarrow Z_t=Y_t\downarrow \rightarrow Y_t\textcolor{red}{<}Y^N \rightarrow \pi_t<\pi_t^e \rightarrow \pi_t\downarrow \rightarrow \pi_{t+1}^e=\textcolor{blue}{\bar{\pi}} \rightarrow r_{t+1}^e \sim\;\; \rightarrow Y_{t+1}\sim\;\;  \rightarrow Y_{t+1}\textcolor{red}{=}Y_t\textcolor{red}{<}Y^N
+\]
+
+Optionale Anmerkung: Unter \textit{rationalen (modellkonsistenten) Erwartungen} ($\pi_t^e = \mathbb{E}_t[\pi_{t+1}|\Omega_t]$) verwenden alle Haushalte sämtlich verfügbare Informationen, einschließlich der Struktur des Modells in dem sie sich befinden. Z.B. wissen diese die wie die Zentralbank reagieren wird, wenn die Hausahlte reagieren, und im Vergleich zu jetzt antizipieren es und ändern ihr Verhalten sofort und nicht erste wenn es passiert ist. Haushalte folgern, dass die Zentralbank auf jede Abweichung der Inflation mit einer restriktiven oder expansiven Zinsänderung reagieren wird, um den Outputgap (das ist die Abweichung zum natürlichen Output) zu schließen. Damit wir Konzepte der Zentralbank wie forward guidance umsetzen können ist diese Erwartung notwendig. Diese rationale Inflationserwartungen beinflusst dadurch die echte Inflation, und kann sich die Inflation schlagartig allein durch die Ankündigung (gegeben einer glaubwürdigen Politik der Zentralbank) verändern. Die Modellierung dieser Erwartungen teilweise sehr nützlich, jedoch sprengt den Umfang dieser Lehrveranstaltung.
+
+\subsection*{Übersteuern der Zentralbank}
+Eine Deflationsspirale droht, wenn bei naiven Erwartungen eine anhaltend negative Outputlücke die Inflation in den negativen Bereich drückt und gleichzeitig der Nominalzins an seine Zinsuntergrenze stößt. Da der Realzins über die Fisher-Gleichung definiert ist als $r_t = i_t - \pi_t^e$, bewirkt eine sinkende Erwartung $ \pi_t^e \downarrow$ bei $i_t = 0$ einen automatischen, endogenen Anstieg des Realzinses $r_e$ und damit eine Verschiebugn der LM-Kurve nach oben. Das geht einher mit einer niedrigern Nachfrage am Gütermarkt über das Sinken der Investitionen $I_t(Y_t,r^e_t)$ und die dazugehörige Multiplikatoreffekte. Mittelfristig wird der Outputgap $Y_t-Y^N$ vergrößert und die Deflation in der Folgoperiode beschleunigt. Um ein solches Abgleiten zu verhindern, muss die Zentralbank bei adaptiven Erwartungen \textit{übersteuern}: Nach einem negativen Schock reicht es nicht aus, den Realzins lediglich auf das ursprüngliche neutrale Niveau zurückzuführen. Die Zentralbank muss den Realzins aktiv so weit absenken, dass sie temporär eine \textit{positive} Outputlücke ($Y_t > Y^N$) erzeugt (eine bewusste Überhitzung der Wirtschaft). Nur durch diesen temporären Boom kann die Inflation in der Phillips-Kurve wieder nach oben getrieben werden. Ansonsten bleiben wir in dem niedrigzins und niedriginflationären Regime. 
+
+\subsection*{Die Taylor-Regel}
+Die Taylor-Regel beschreibt eine Verhaltensgleichung der Zentralbank, bei dem der Nominalzins $\bar{i}$ sowohl an die Inflationsabweichung $\pi_t - \pi_t^e$,  als auch an den Output Gap $Y_t - Y^N$ gekoppelt ist $i_t = i^* + \beta(\pi_t - \pi^*) + \gamma(Y_t - Y^N)$. Wir machens uns aber einfach und sagen, unsere Zentralbank ist nur an Preistabilität interessiert.  Mit $\gamma = 0$ ist die Taylor-Regel dann $i_t = i^* + \beta(\pi_t - \pi^*)$. Hier ist $\pi^*$ das Inflationsziel der Zentralbank und $i^*$ jener Zins welcher am Geldmarkt herrscht, wenn wir im natürlichen Gleichgewicht befinden. Wenn $\beta > 1$ gilt, dann erhöht die Zentralbank bei einem Inflationsanstieg $\pi_t \uparrow$, welcher sich in Inflationserwartungen durch z.B. naive/adaptive Erwartungen $\pi_t^e = \pi_{t-1}$ übersetzt hat, den Nominalzins $\bar{i}$ überproportional, dass der für die gesamtwirtschaftliche Nachfrage relevante Realzins $r_t^e \uparrow = i \uparrow \uparrow - \pi_e \uparrow$ steigt und stabilisierend im Bezug auf die Inflation $\pi_t$ wirkt. 
+
+Anmerkung: Vergleichen wir die Taylor-Regel mitder in den ISLM-Übungsblättern besproche einkommensabhängigen Zinsregel der Form $i_t = i_0 + i_1 Y_t$ wurde als dämpfend für konjunkturschwankungen angesehen. Beide ähnlich zu sein. Wir sprechen hier jedoch von zwei verschiedenen Fristen. Kurzfristige Konjukturschwankungen bei der einkommensabhängigen Zinsregel und die mittelfristigen Ziele der Preisstabilität. Die einkommensabhängige Regel reagiert vollkommen blind gegenüber Preis- und Inflationsänderungen. Die Taylor-Regel hingegen verankert das Preissystem endogen. Das tut sie durch die substitution der Phillips-Kurve $\pi_t-\pi_t^e = \hat{\alpha}(Y_t-Y^N)$ in die Taylor-Regel $i_t = i^* + \beta(\pi_t - \pi^*)$. Das erlaubt der Zentralbank die Inflationserwartungen in ihre Zinssteurung aufzunehmen. Wir damit die Zinssteuerung $i_t=\bar{i}$ genauer als mit "setze den Nominalzins so, dass $Y_t= Y^N$ eintritt". Bei Adaptiven/Naiven Inflationserwartungen $\pi_t^e = \pi_{t-1}$ haben wir ja gesehen, dass wir nicht so einfach einen Zins finden der das System stabilisiert. Ob $i_t = i^* + \beta(\pi_t - \pi^*)$ das wirklich schafft dies zu stabilitiseren $\frac{\partial \pi_t}{\partial \pi_{t-1}}$ sehen wir in der Übugnsaufgabe.
+
+Anmerkung: In der echten Welt werden im "Zentralbänkerslang" jene Zentralbänker:innen als "Hawks (Falken)" bezeichnet, welche aggressive und sofort mit einer starken Taylor-Regel gegen Inflation $\pi_t$ vorgehen ungeachtet von kurfristigen realen Effekten ($Y_t, u_t, ...$). Es ist also rein $\pi_t$  und mittelfristige reale Größen $Y^N, u^N$ sind wichtig. Wenn kurzfristig $Y_t \downarrow \downarrow, u_t \uparrow\uparrow, ...$, so sei es. Zentralbanker welche als Doves (Tauben) bezeichnet werden beachten kurzfriste reale Effekte $Y_t, u_t$ und gehen nicht zu dogmatisch gegen die kurze und mittelfristige Trennung der Volkswirtschaft vor. Das kommt von dem doppelten Mandat der US Amerikanischen Federal Reserve System (FED), welches Preisstabilität ($\pi_t-\pi_t^e=0$) und maximale Beschäftigung (niedriges $u^N$ und $u_t=u^N$) besitzt. Haws schauen höchstens auf $u^N$ und beachten $u_t$ nicht, Doves beachten jedoch auch $u_t$ und damit Konjunkturschwankungen und leben nicht nur in der mittleren Frist. Jede Einstellung ist gut für seine Zeit. In den 1970er Jahren könnte man behaupten dass Doves nicht die Inflation bekämpfen konnten und dehalb ein massiver Hawk eine große Rezession in den 1980er erzeugen musste um die Währung/Wechselkurse und das Preisniveau zu stabilitsieren. Anders gesehen wäre es mit Hawks unmöglich gewesen wie der Fed Chef Powell es geschafft hat. Diese Unterscheidung zwischen Hawks und Doves ist nicht auf eine Person zeitlich begrenzt. Es beschreibt nur das aktuelle Verhalten oder die Neigung einer Banker:in. Es ist einfach eine Sprache um auch bei Zinsentscheidungen am Akienmarkt zuspekuliert ("Die Doves trauen sich eh nicht die Zinsen zu erhöhen", "Den Hawks ist die Rezession (negative Konjunkturschwankungen) egal",  $ \rightarrow$ Buy, Sell, Bubuy, Sellel). 
+
+\subsection*{Wenn eine Deflationsspirale modellierbar ist, ist eine Inflationsspirale ebenso?}
+Während Deflationsspiralen durch den Zero Lower Bound nominaler Zinsen eine reale, asymmetrische Gefahr im ISLMPC-Modell darstellen, sind Inflationsspiralen (Hyperinflation) in diesem Modell nicht sinnvoll abgebildet. Ein permanenter Zustand unendlich positiver Outputlücken ($Y_t > Y^N$) würde theoretisch zu einer explosiven, gegen unendlich gehenden Inflationsrate (das passt) und einem unendlich hohen Output $Y_t$ führen (das eher nicht...). Da es keine "obere Zinsgrenze" gibt, gehen wir von einer Zentralbank aus welche es nicht so weit kommen lässt. Diese schließt und den positiven Outputgap $Y_t > Y^N$ durch Anpassung des Nominalzinses $\bar{i}$ um den Realzins $r_t^e$ entsprechend zu steuern. Falls es jedoch doch eine Sitzation gibt wo die Zentralbank den positiven Outputgap $Y_t > Y^N$ nicht schließen will oder kann (z.B. 1970er Jahre oder extreim die Weimar Republik) reden wir von Fiscal Dominance. Dieser Zustand ist jedoch ökonomisch nicht sinnvoll im ISLMPC Modell darstellbar. 
+
+Das ISLMPC-Modell ist durch den Realzins $r^e$ nachfragegetrieben und lässt einen fälschlicherweise glauben, dass billiges Geld endlos in reales Wachstum umgesetzt werden kann. Betrachte dazu folgende exogene erhöhung der Staatsausgaben $\bar{G}$.
+ \[
+\bar{G_t}\uparrow \rightarrow Z_t=Y_t\uparrow \rightarrow Y_t\textcolor{red}{>}Y^N \rightarrow \pi_t>\pi_t^e \rightarrow \pi_t\uparrow \rightarrow \pi_{t+1}^e=\textcolor{blue}{\pi_t} \uparrow \rightarrow r_{t+1}^e \downarrow \rightarrow Y_{t+1}\uparrow \rightarrow Y_{t+1}\textcolor{red}{>}Y_t\textcolor{red}{>}Y^N \rightarrow ...
+\]
+
+In der Realität prallt dieser Nachfrageübeschuss jedoch an ein Limit. Angebotsseitigen Kapazitätsgrenzen, wie die maximale Auslastung von Labor Force $L_t$ und Kapital $K_t$ (ist die "Summe von Investitionen korrigiert für Abschreibungen" $K_{t+1} = K_t - \delta K_t + I_t$), begrenzen die Produktion absolut. Zudem brechen falls es zu einer Hyperinflation kommt die makroökonomischen Verhaltensgleichungen (insbesondere die Geldnachfrage) durch die Flucht in Güter zusammen. Diese Angebotsgrenzen werden im ISLMPC-Modell nicht abgebildet, wir haben ja was nachgefragt wird wird prodziert, sondern sind Gegenstand langfristiger Wachstumsmodelle, in denen das Preisniveau klassischerweise überhaupt keine Rolle mehr spielt. Inflationsspiralen werden wir also \textbf{nicht} mit dem ISLMPC-Modell betrachten können.
+
+Anmerkung: Es gibt noch eine Erweiterung des Arbeitsmarktes und des Gütermarktes welches nicht den Effekt von Inflation und Inflationserwartungen betrachtet sondern nur von Änderungen des Preisniveaus. Dieses is ja eigentlich die Basis im Arbeitsmarkt gewesen, welche wir einfach schnell zu einer Inflation überführt haben. Wenn diese Überführung nicht gemacht wird und die alte Brille der Neoklassischen Synthese (Keynes + Klassisch) angenommen wird, dann fürht die Sicht der PC ohne NAIRU zu einem gänzlich anderem Ergebnis. Eine selbsttabilisierende Ökonomie welche bei Preisänderungen automatisch zu den natürlichen Größen zurück kommt. Dieses AS-AD Modell wurde gebaut um die Frage der neutralität des Geldes zu beantworten. Also kann durch Dieses AS-AD Modell wurde gebaut um die Frage der neutralität des Geldes zu beantworten. Also kann durch eine Änderung der nominalen Geldmenge langfristig nur das Preisniveau beeinflusst werden, ohne dass dies reale Größen wie die Produktion oder die Arbeitslosigkeit dauerhaft verändert. Die Antowort hier ist ja. Im Gegensatz dazu zielt das moderne ISLMPC-Modell nicht auf die Neutralität einmaliger Geldmengenänderungen ab, sondern modelliert die Inflation und zeigt auf, wie eine Zentralbank durch aktive Zinssteuerung die Wirtschaft bei exogenen Schocks im Zeitverlauf stabilisieren kann. 
+
+\newpage
+
+\section{ISLMPC Modell}
+
+\subsection{Beispiel: Negativer exogener Nachfrageschock}
+
+\textbf{Variablen und Parameter:}\\
+\textbf{Endogen:} $Y_t$, $\pi_t$, $u_t$.\\
+\textbf{Exogen:} $\bar{r_t^e}$, $\bar{i_t}$, $\bar{G}$, $\bar{T}$, $\bar{Y^N}$, $\bar{\pi}$, $\bar{L_t}$.\\
+\textbf{Parameter:} $c_0$, $\alpha$.
+
+\textbf{(a) Kurzfristige Effekte ($t=1$):}\\
+\textbf{Algebraische Analyse:}
+Das System befindet sich anfangs ($t=0$) im mittelfristigen Gleichgewicht: $Y_{t=0} = Y^N$, $\pi_{t=0} = \bar{\pi}$.
+Die IS-Kurve ist gegeben durch:
+\begin{align*}
+	Y_t &= Z \equiv C(Y_t, \bar{T}) + I(Y_t, \bar{r_t^e}) + \bar{G} = c_0 + c_1(Y_t - \bar{T}) + b_0 + b_1 Y_t - b_2 \bar{r_t^e} + \bar{G} \\
+	Y_t(1 - c_1 - b_1) &= c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 \bar{r_t^e} \\
+	Y_t &= \frac{1}{1-c_1-b_1} \left( c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 \bar{r_t^e} \right)
+\end{align*}
+
+Die verankerte Phillips-Kurve und die LM-Kurve lauten:
+\begin{align*}
+	\pi_t - \bar{\pi} &=  \alpha(Y_t - Y^N)\\
+	r_t^e &= i_t - \bar{\pi}
+\end{align*}
+
+Ein exogener Rückgang des autonomen Konsums ($\Delta c_0 < 0$) verschiebt die IS-Kurve nach links. Da die Zentralbank kurzfristig den Realzins unverändert bei $r^e_{t=1}$ belässt, sinkt die Produktion unmittelbar.
+\begin{align*}
+	\Delta Y_{t=1} = \overbrace{\underbrace{\frac{1}{1-c_1-b_1}}_{>\,0} \cdot \underbrace{\Delta c_0}_{<\,0}}^{<\,0} \implies Y_{t=1} < [Y_{t=0} = Y^N]
+\end{align*}
+
+Unter verwendung von $\Delta Y_{t=1} = Y_{t=1} - Y_{t=0} = \underbrace{Y_{t=1} - Y^N}_{<\,0}$ bekommen wir
+
+\begin{align*}
+	\Delta Y_{t=1} = Y_{t=1} - Y^N = \frac{1}{1-c_1-b_1}\cdot\Delta c_0 \implies Y_{t=1} =  Y^N + \frac{1}{1-c_1-b_1}\cdot \underbrace{\Delta c_0}_{<\,0}
+\end{align*}
+
+Eingesetzt in die Phillips-Kurve ergibt sich für die Inflationsrate:
+\begin{align*}
+	\pi_{t=1} = \bar{\pi} + \alpha \underbrace{(Y_{t=1} - Y^N)}_{< \, 0} \;\;\overset{[\text{durch schwächere Pos. d. Arbeitnehmer:innen bei} u_t > u^N]}{\implies} \pi_{t=1} < \bar{\pi}
+\end{align*}
+Wir schreiben $r^{{N}}$ als jenen Zins den wir zu beginn hatten und welcher beim naütrlchen Niveau vor der Nachfrageverzerrung herrschte. Der Realzins bleibt bei $r^e_{t=1} =r^e_{t=0} = r^{{N}}$, Inflation $\pi_{t=1}$ und Output $Y_{t=1}$ fallen. 
+
+\textbf{Achtung!} Wer sich erinnern kann, das Preisniveau $P_t$ kuzfristig fix sind, hat hier recht. Wieso sollten diese sich dann kurzfristig doch ändern? Wir haben im ISLM Modell Konjunktschwankungen in der Frist modelliert. Die Preise ändern sich auch hier längsamer als diese kürzesten Konjunkturschwankungen durch sogenannte ''Rigiditäten''. Es ist mit Kosten, Messungenauigkeiten und Psychologie verbunden Preise nicht sofort ändern zu lassen. Diese ändern sich also zäher, aber sie ändern sich. Wir sind also hier immer in der kurzen Frist aber in einer weniger kürzen als im reinen ISLM Modell. Da dies alles ein wenig ungenau ist akzeptieren wir es am besten einfach. \textbf{Anmerkung}: Die Reallöhne $W_{t=1}/P_{t=1}$ sinken entlang der WS-Kurve nicht, da die Unternehmen mit ihrer Aufschlagkalkulation $P_t=(1+m)\cdot W_t$ die Preise in dem Ausmaß ändern, dass eben der Reallohn immer konstant ist (solange die PS Kurve auf dem gleichen Niveau bleibt).
+
+\textbf{Grafische Analyse:}
+
+\bigskip
+% --- GRAFIK 1: KURZE FRIST (t=1) ---
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM (Y, re) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[thick] (2.25,5) -- (7.25,1) node[right] {$IS_0$};
+        \draw[thick, dashed] (1.45,4.2) -- (6.45,0.2) node[right] {$IS_1$};
+        \draw[red, thick] (0,3) node[left] {$r^N$} -- (7.5,3) node[above] {$LM_0$};
+        
+        \fill (4.75,3) circle (3pt) node[above right] {$t=0$};
+        \fill (3.0,3) circle (3pt) node[above left] {$t=1$};
+        
+        \draw[dotted, gray] (4.75,3) -- (4.75,-16);
+        \draw[dotted, gray] (3.0,3) -- (3.0,-16);
+        \node[above, font=\small\bfseries] at (4,6) {Panel A: ISLM (Kurze Frist)};
+    \end{scope}
+
+    % ---------------- PANEL B: PC Gap (\pi - \pi^e, Y) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi - \pi^e$} -- (0,3) -- (8,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        \draw[blue, thick] (1.75,1) -- (7.75,5) node[right] {$PC$};
+        \fill (4.75,3) circle (3pt) node[above left] {$t=0$};
+        \fill (3.0,1.75) circle (3pt) node[below right] {$t=1$};
+        \draw[dotted, gray] (0,1.75) node[left] {$[\pi_{t=1} - \bar{\pi}] < 0$} -- (8,1.75);
+        \node[above, font=\small\bfseries] at (4,6) {Panel B: Outputlücken PC};
+    \end{scope}
+
+    % ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=11cm, yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (7,3) node[right] {PS};
+        \draw[blue, thick] (1,1) -- (6,5) node[right] {$WS$};
+        \fill (3.5,3) circle (3pt) node[above left] {$t=0$};
+        \fill (4.75,4) circle (3pt) node[above left] {$t=1$};
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \draw[dotted, gray] (4.75,4) -- (4.75,0) node[below] {$u_{t=1}$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (\pi, Y) ----------------
+    \begin{scope}[yshift=-2cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[blue,  thick] (1,1) -- (7,5) node[right] {$PC(\pi^e=\bar{\pi})$};
+        \draw[dotted, gray] (0,3.5) node[left] {$\bar{\pi}$} -- (4.75,3.5);
+        \draw[dotted, gray] (0,2.35) node[left] {$\pi_{t=1}$} -- (3.5,2.35);
+        \fill (4.75,3.5) circle (3pt) node[above right] {$t=0$};
+        \fill (3.05,2.35) circle (3pt) node[below right] {$t=1$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel D: Absolute Phillips-Kurve};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\bigskip
+
+\textbf{(b) Dynamik ohne Zentralbank-Intervention ($t \to \infty$):}\\
+Bleibt die Zentralbank dauerhaft untätig ($r_t^e=r_{t=0}^e$), bleiben die Variablen aufgrund der fest verankerten Inflationserwartungen $\pi_t=\bar{\pi}$ permanent auf dem Niveau der kurzen Frist. Dadurch erzeugt die niedrigere Inflation $\pi_{t=1}$ keine Änderung der Erwartungen $\pi_t^e$. Es bleibt bei $Y_t = Y_{t=1}$ und $\pi_t = \pi_{t=1}$ für alle zukünftigen Perioden.
+
+\textbf{(c) Voraussetzungen für eine Deflationsspirale:}\\
+Damit sich eine Deflationsspirale formieren kann, müssen zwei Bedingungen erfüllt sein:
+\begin{itemize}
+	\item Beendung der Verankerung der Erwartungen durch naive/adaptiven Erwartungen $\pi_t^e = \pi_{t-1}$.
+	\item Erreichen der nominalen Zinsuntergrenze $i_t = 0$ während $Y_t < Y^N$ eintritt.
+\end{itemize}
+
+\textbf{Algebraische Analyse:} 
+Wird die Zentralbank an der nominalen Zinsuntergrenze blockiert, gilt für den Realzins: $r_t^e = 0 - \pi_t^e = - \pi_{t-1}$. Setzt man dies in die IS-Dynamik und PC ein:
+\begin{align*}
+	\Delta Y_t < 0  &\implies \pi_t = \pi_{t-1} + \alpha(\overbrace{Y_t - Y^N}^{<0}) \implies \pi_t < \pi_{t-1} \text{... inflation sinkt stetig weiter} \\
+	\pi_{t} < \pi_{t-1} &\implies \pi_{t+1} < \pi_{t} \implies r_{t+1}^e = -\pi_{t} \implies r_{t+1}^e \uparrow \implies I_t \downarrow \implies Y_{t+1} \text{ fällt weiter.}
+\end{align*}
+
+Wir können diesen Rückgang nicht stoppen, denn konventionelle Geldpolitik ist machtlos in unserem Modell nicht mehr aufhalten und enden  bei $Y_{t=\infty}=0$. Unkonventionelle Geldpolitik ist nicht vorhanden.
+
+\textbf{Algebraische Analyse:} 
+
+% --- GRAFIK 2: DYNAMIK UND DEFLATIONSSPIRALE ---
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM (Y, re) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[thick] (0.8,6.45) -- (7.25,1) node[right] {$IS_0$};
+        \draw[thick, dashed] (0,5.65) -- (6.45,0.2) node[right] {$IS_1$};
+        \draw[red, thick] (0,3) node[left] {$r^N$} -- (7.5,3) node[right] {$LM_0$};
+        \draw[red, thick] (0,4.0) node[left] {$r^e_{t+4}$} -- (7.5,4.0) node[right] {$LM_4$};
+        \draw[red, thick] (0,5.0) node[left] {$r^e_{t+8}$} -- (7.5,5.0) node[right] {$LM_8$};
+        
+        \fill (4.75,3) circle (3pt) node[above right, scale=0.65] {$t=0$};
+        \fill (3.0,3.0) circle (3pt) node[below left, scale=0.65] {$t=1$};
+        \fill (2.0,4.0) circle (3pt) node[below left, scale=0.65] {$t=4$};
+        \fill (0.8,5.0) circle (3pt) node[below left, scale=0.65] {$t=8$};
+        
+        % Arrow showing the Deflation Spiral dynamics
+        \draw[->, red, thick] (3.875, 3.1) -- (2.875, 3.9);
+        \draw[->, red, thick] (2.675, 4.1) -- (1.675, 4.9) node[above right, scale=0.75] {$r^e \uparrow, Y \downarrow$};
+        
+        \draw[dotted, gray] (4.75,3) -- (4.75,-16);
+        \draw[dotted, gray] (3.0,3) -- (3.0,-16);
+        \draw[dotted, gray] (2.0,4) -- (2.0,-16);
+        \draw[dotted, gray] (0.8,5) -- (0.8,-16);
+        \node[above, font=\small\bfseries] at (4,6) {Panel A: Gefahr der Deflationsspirale};
+    \end{scope} 
+
+    % ---------------- PANEL B: PC Gap (\pi - \pi^e, Y) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi - \pi^e$} -- (0,3) -- (8,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        \draw[blue, thick] (0,-0.575) -- (7.75, 5.35) node[right] {$PC$};
+        
+        \draw[dotted, gray] (0,1.75) node[left] {$[\pi_{t=1} - \bar{\pi}] < 0$} -- (8,1.75);
+
+        \fill (4.75,3) circle (3pt) node[above left, scale=0.65] {$t=0$};
+        \fill (3.0,1.75) circle (3pt) node[below right, scale=0.65] {$t=1$};
+        \fill (2.0, 0.95) circle (3pt) node[below right, scale=0.65] {$t=4$};
+        \fill (0.8, 0.0) circle (3pt) node[below right, scale=0.65] {$t=8$};
+
+        \draw[->, red, thick] (2.8,1.55) -- (2.2, 1.15);
+        \draw[->, red, thick] (1.8, 0.8) -- (1.0, 0.2) node[right, scale=0.75] {Bewegung auf PC - $\pi^e$ ist kein Lageparameter der PC Kurve.};
+    \end{scope}
+
+    % ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=11cm, yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (7,3) node[right] {PS};
+        \draw[blue, thick] (1,1) -- (7.5,6.1) node[right] {$WS$};
+        \fill (3.5,3) circle (3pt) node[above left, scale=0.65] {$t=0$};
+        \fill (4.75,4) circle (3pt) node[above left, scale=0.65] {$t=1$};
+        \fill (6.0,5.1) circle (3pt) node[above left, scale=0.65] {$t=4$};
+        \fill (7.2,6.0) circle (3pt) node[above left, scale=0.65] {$t=8$};
+        
+        \draw[->, red, thick] (4.9, 4.2) -- (5.9, 5.0) node[left, scale=0.65] {$u_t \uparrow$};
+        \draw[->, red, thick] (6.1, 5.1) -- (7.1, 5.9) node[left, scale=0.65] {$u_t \uparrow$};
+        
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \draw[dotted, gray] (4.75,4) -- (4.75,0) node[below] {$u_{t=1}$};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (\pi, Y) ----------------
+    \begin{scope}[yshift=-2cm]
+        % Achse etwas nach unten verlängern für Deflation
+        \draw[<->, thick] (0,6) node[left] {$\pi_t$} -- (0,-1) -- (8,-1) node[right] {$Y$};
+        
+        % Die Kurven verschieben sich nach UNTEN
+        \draw[blue,  thick] (1,1.5) -- (7,5.5) node[right] {$PC_0 (\pi_{t=0}^e = \text{startwert})$};
+        \draw[blue,  thick, dashed] (0.5,0.2) -- (6.5,4.2) node[right] {$PC_4 ([\pi_{t=4}^e = \pi_{t=3}] < .... < \pi^e_{t=0})$};
+        \draw[blue,  thick, dashed] (0,-1) -- (6,3) node[right] {$PC_8 ([\pi^e{t=8} = \pi_{t=7}] < ... < \pi^e_{t=4})$};
+
+        \draw[dotted, gray] (0,4) node[left] {$\pi_{t=0}$} -- (4.75,4);
+        \draw[dotted, gray] (0,2.83) node[left] {$\pi_{t=1}$} -- (3.0,2.83);
+
+        \fill (4.75,4) circle (3pt) node[above left, scale=0.65] {$t=0$};
+        \fill (3.0,2.83) circle (3pt) node[above left, scale=0.65] {$t=1$}; 
+        \fill (2.0,1.2) circle (3pt) node[below right, scale=0.65] {$t=4$};
+        \fill (0.8,-0.46) circle (3pt) node[below right, scale=0.65] {$t=8$};
+        
+        % Arrow showing the Deflation Spiral dynamics
+        \draw[->, red, very thick] (2.8, 2.5) -- (2.2, 1.5);
+        \draw[->, red, very thick] (1.8, 0.9) -- (1.0, -0.2) node[right] {$\pi_t \downarrow$ [Kurvenverschiebung, da PC hier $\pi_t\downarrow = \pi^e_t \downarrow + \hat{\alpha}(Y_t-Y^N)$]};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\bigskip
+
+\textbf{(d) Mittelfristige Effekte bei aktiver Zentralbank-Stabilisierung:}\\
+Möchte die Zentralbank die Ökonomie zurückführen, senkt sie den Nominalzins $i_t$ so weit, bis der Realzins $r_t^e$ das neue, niedrigere natürliche Niveau $r^{{N'}}$ erreicht, welches die kontraktive Nachfragewirkung von $\Delta c_0$ kompensiert. Wir schreiben $r^{{N'}}$ als jenen Zins den wir jetzt nach der Nachfrageverschiebung brauchen um wieder ins naütrlche Niveau zu gelangen.
+
+\textbf{Algebraische Analyse:} 
+Wir starten mit der nach dem Zins $r$ aufgelösten IS-Gleichung:
+\begin{align*}
+    r &= \frac{\overbrace{c_0 - c_1 \bar{T} + b_0 + \bar{G}}^{\text{Autonome Ausgaben } (\bar{A})}}{b_2} - \frac{1 - c_1 - b_1}{b_2} Y
+\end{align*}
+
+Wir betrachten nun die Veränderungen ($\Delta$) im Übergang zum neuen mittelfristigen Gleichgewicht. Da es sich hier um einen reinen Nachfrageschock handelt, bleibt das strukturelle Produktionspotenzial völlig unverändert ($\Delta Y^N = 0$). Das ist der Unterschied zum Angebotsschock (Arbeitsmarkt). Die einzige Veränderung im System des Nachfrageschocks ist der Rückgang des autonomen Konsums ($\Delta \bar{A} = \Delta c_0$):
+\begin{align*}
+    \Delta r &= \frac{\Delta c_0}{b_2} - \underbrace{\frac{1 - c_1 - b_1}{b_2} \Delta Y^N}_{= 0} \\
+    \Delta r &= \frac{\Delta c_0}{b_2}
+\end{align*}
+
+Setzen wir für die Zinsänderung wieder $\Delta r = r^{N'} - r^N$ ein und stellen um, erhalten wir den neuen natürlichen Realzins:
+\begin{align*}
+    r^{N'} - r^N &= \frac{\Delta c_0}{b_2} \\
+    \implies r^{N'} &= r^N + \frac{1}{b_2} \cdot \underbrace{\Delta c_0}_{<\,0}
+\end{align*}
+
+Da der autonome Konsum gesenkt wurde ($\Delta c_0 < 0$) und die Zinssensibilität der Investitionen positiv ist ($b_2 > 0$), ergibt der hintere Bruch einen negativen Wert. Folglich muss der natürliche Realzins sinken ($r^{N'} < r^N$). 
+Da die Produktionskapazität ($Y^N$) unverändert geblieben ist, ein Teil der Konsumnachfrage aber permanent wegfällt, muss die Zentralbank das Zinsniveau dauerhaft absenken. Dadurch werden private Investitionen exakt in dem Ausmaß stimuliert, dass sie die Lücke des fehlenden Konsums schließen und die Gesamtnachfrage wieder auf das Potenzialniveau $Y^N$ heben.
+
+Mittelfristig gilt somit: $Y_t = Y^N$, $r_t^e = r^{{N'}} < r^{{N}}$, $\pi_m = \bar{\pi}$.
+
+\textbf{Grafische Analyse:} 
+% --- GRAFIK 3: ORIGINAL (ENDZUSTAND) ---
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM (Y, re) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[thick] (2.25,5) -- (7.25,1) node[right] {$IS_0$};
+        \draw[thick, dashed] (1.45,4.2) -- (6.45,0.2) node[right] {$IS_1$};
+        \draw[red, thick] (0,3) node[left] {$r^N$} -- (7.5,3) node[above] {$LM_0$};
+        \draw[red, thick, dotted] (0,1.5) node[left] {$r^{N'}$} -- (7.5,1.5) node[right] {$LM_1$};
+        
+        \fill (4.75,3) circle (3pt) node[above right] {$t=0$};
+        \fill (3.0,3) circle (3pt) node[above left] {$t=1$};
+        \fill (4.75,1.5) circle (3pt) node[below left] {$t=m$};
+        
+        \draw[dotted, gray] (4.75,3) -- (4.75,-16);
+        \draw[dotted, gray] (3.0,3) -- (3.0,-16);
+        \node[above, font=\small\bfseries] at (4,6) {Panel A: ISLM Ebene};
+    \end{scope}
+
+    % ---------------- PANEL B: PC Gap (\pi - \pi^e, Y) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi - \pi^e$} -- (0,3) -- (8,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        \draw[blue, thick] (1.75,1) -- (7.75,5) node[right] {$PC$};
+        \fill (4.75,3) circle (3pt) node[above left] {$t=0$, $t=m$};
+        \fill (3.0,1.75) circle (3pt) node[below right] {$t=1$};
+        \draw[dotted, gray] (0,1.75) node[left] {$[\pi_{t=1} - \bar{\pi}] < 0$} -- (8,1.75);
+        \node[above, font=\small\bfseries] at (4,6) {Panel B: Outputlücken PC};
+    \end{scope}
+
+    % ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=11cm, yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (7,3) node[right] {PS};
+        \draw[blue, thick] (1,1) -- (6,5) node[right] {$WS$};
+        \fill (3.5,3) circle (3pt) node[above left] {$t=0$, $t=m$};
+        \fill (4.75,4) circle (3pt) node[above left] {$t=1$};
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \draw[dotted, gray] (4.75,4) -- (4.75,0) node[below] {$u_{t=1}$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (\pi, Y) ----------------
+    \begin{scope}[yshift=-2cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[blue,  thick] (1,1) -- (7,5) node[right] {$PC(\pi^e=\bar{\pi})$};
+        \draw[dotted, gray] (0,3.5) node[left] {$\bar{\pi}$} -- (4.75,3.5);
+        \draw[dotted, gray] (0,2.35) node[left] {$\pi_{t=1}$} -- (3.5,2.35);
+        \fill (4.75,3.5) circle (3pt) node[above right] {$t=0$, $t=m$};
+        \fill (3.05,2.35) circle (3pt) node[below right] {$t=1$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel D: Absolute Phillips-Kurve};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{(e) Problem der effektiven Zinsuntergrenze in Punkt (d):}\\
+Erfordert das neue mittelfristige Gleichgewicht einen negativen Nominalzins, so stößt die Zentralbank wegen an Grenzen. Ein negativer Realzins ist möglich. Der minimal realisierbare Realzins beträgt unter verankerten Erwartungen $r_{min}^e = 0 - \bar{\pi} = -\bar{\pi}$. Gilt $r^{{N'}} < -\bar{\pi}$, kann die Zentralbank die Wirtschaft mittels konventioneller Zinspolitik nicht mehr zum Potenzial $Y^N$ zurückführen.
+\newpage
+
+\subsection{Beispiel: Reform des Arbeitslosengeldes}
+
+\textbf{Variablen und Parameter:}\\
+\textbf{Endogen:} $Y_t$, $\pi_t$, $u_t$, $\pi_t^e = \pi_{t-1}$ \\
+\textbf{Exogen:} $\bar{r_t^e}$, $\bar{i_t}$, $\bar{G}$, $\bar{T}$, $\bar{Y^N}$, $\bar{L_t}$.\\
+\textbf{Parameter: $z$, $\alpha$}
+
+\textbf{(a) Auswirkungen auf den Arbeitsmarkt und das Potenzial:}\\
+\textbf{Algebraische Analyse:} 
+Das System befindet sich anfangs ($t=0$) im mittelfristigen Gleichgewicht: $Y_{t=0} = Y^N$, $\pi_{t=0} = \pi_{t-1}$ und der Realzins entspricht dem natürlichen Niveau $r_{t=0}^e = r^N$. 
+
+Die Lohnsetzungsgleichung (WS) ist gegeben durch $W_t/P_t = F(u_t, z)$. Ein exogener Rückgang des Arbeitslosengeldes ($\Delta z < 0$) senkt die Lohnforderung der Gewerkschaften für jede gegebene Arbeitslosenquote $\implies$ WS-Kurve verschiebt sich nach unten. Im Schnittpunkt mit der fixen PS-Kurve ($1/(1+m)$) gilt:
+Variablen mit $'$ beschreiben das neue strukturelle Niveau.
+\begin{align*}
+	F(u^{N'}, z + \overbrace{\Delta z}^{<0}) = \frac{1}{1+m} \implies \Delta u^N < 0 \implies u^{N'} < u^N
+\end{align*}
+
+Da das Produktionspotenzial invers zur natürlichen Arbeitslosenquote verläuft ($Y^N = \bar{L}(1-u^N)$), steigt das Produktionspotenzial an:
+\begin{align*}
+	Y^{N'} = \bar{L}(1-u^{N'}) > Y^N \implies \Delta Y^N > 0
+\end{align*}
+
+\textbf{Grafische Analyse:} \\
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\tiny}]
+  
+    % ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=0cm, yshift=0cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (8,3) node[right] {PS};
+        
+        \draw[blue, thick] (0.5,6) -- (5.5,1) node[right] {$WS_0$};
+        \draw[blue, thick, dashed] (0,5) -- (4,1) node[right] {$WS_1$};
+        
+        \fill (3.5,3) circle (3pt) node[above right] {0};
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \draw[dotted, gray] (2.0,3) -- (2.0,0) node[below] {$u^{N'}$};
+        
+        \draw[->, gray, thick] (2.5, 4) -- (1.5, 3.5) node[midway, right] {$\Delta z$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\bigskip
+
+\textbf{(b) Kurzfristige Effekte ($t=1$):}\\
+\textbf{Algebraische Analyse:} 
+Da die Reform ein reiner Angebotsschock ist, verharren die IS- und LM-Kurve kurzfristig in ihrer Ausgangslage. Die Zentralbank belässt den Realzins kurzfristig unverändert bei $r^e_{t=1} = r_{t=0}^e = r^N$. Die effektive Güternachfrage bleibt somit unverändert.
+\begin{align*}
+	Y_{t=1} = Y_{t=0} = Y^N
+\end{align*}
+
+Daraus folgt unmittelbar für den Konsum und die Investitionen in der kurzen Frist:
+\begin{align*}
+	C_{t=1} &= c_0 + c_1(Y^N - \bar{T}) \implies C_{t=1} = C_{t=0} \\
+	I_{t=1} &= b_0 + b_1 Y^N - b_2 r^N \implies I_{t=1} = I_{t=0}
+\end{align*}
+
+Obwohl sich die tatsächliche Produktion $Y_{t=1}$ nicht geändert hat, ist das Potenzial auf $Y^{N'}$ gestiegen. Es öffnet sich eine \textbf{negative Outputlücke}: $Y_{t=1} - Y^{N'} = Y^N - Y^{N'} < 0$. Die Phillips-Kurve mit adaptiven Erwartungen lautet:
+\begin{align*}
+	\pi_{t=1} = \pi_{t=0} + \alpha \underbrace{(Y_{t=1} - Y^{N'})}_{< \, 0} \;\;\overset{[\text{durch schwächere Pos. d. Arbeitnehmer:innen bei } u_t > u^{N'}]}{\implies} \pi_{t=1} < \pi_{t=0}
+\end{align*}
+In der kurzen Frist bleiben $Y_t$, $r_t^e$, $C_t$ und $I_t$ konstant, jedoch sinkt die Inflation $\pi_{t=1}$ im vergleich zu $\pi_{t=0}$.
+
+\textbf{Grafische Analyse (Kurze Frist $t=1$):} \\
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM (Y, re) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (9,0) node[right] {$Y$};
+        \draw[thick] (1,6) -- (8.5,1) node[right] {$IS$};
+        \draw[red, thick] (0,3.5) node[left] {$r^N$} -- (8.5,3.5) node[above] {$LM_0 = LM_1$};
+        
+        \fill (4.75,3.5) circle (3pt) node[above right] {0, 1};
+        \draw[dotted, gray] (4.75,3.5) -- (4.75,-17);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel A: ISLM Ebene};
+    \end{scope}
+
+    % ---------------- PANEL B: PC Gap (\pi - \pi_{t-1}, Y) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t - \pi_{t-1}$} -- (0,3) -- (9,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        \draw[blue, thick] (1.75,0) -- (6.75,5) node[left] {$PC_0$};
+        \draw[blue, thick, dashed] (4,0) -- (9,5) node[right] {$PC_m$};
+        
+        \fill (4.75,3) circle (3pt) node[above left] {0};
+        \fill (4.75,0.75) circle (3pt) node[below right] {1};
+        
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (4.75, 3) -- (4.75, 0.75);
+        \draw[dotted, gray] (0,0.75) node[left] {$\pi_1 - \pi_0$} -- (4.75,0.75);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel B: Outputlücken PC};
+    \end{scope}
+
+    % ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=12cm, yshift=10cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (8,3) node[right] {PS};
+        \draw[blue, thick] (0.5,6) -- (5.5,1) node[right] {$WS_0$};
+        \draw[blue, thick, dashed] (0,5) -- (4,1) node[right] {$WS_1$};
+        
+        \fill (3.5,3) circle (3pt) node[above right] {0, 1};
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \draw[dotted, gray] (2.0,3) -- (2.0,0) node[below] {$u^{N'}$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (\pi, Y) ----------------
+    \begin{scope}[yshift=-2cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t$} -- (0,0) -- (9,0) node[right] {$Y$};
+        \draw[blue, thick] (2.5,2.75) -- (6.5,6.75) node[right] {$PC_0(\pi^e=\pi_0, Y^N)$};
+        \draw[blue, thick, dashed] (2.5,0.5) -- (8,6) node[right] {$PC_1(\pi^e=\pi_0, Y^{N'})$};
+        
+        \fill (4.75,5) circle (3pt) node[above left] {0};
+        \fill (4.75,2.75) circle (3pt) node[right] {1};
+        
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (4.75, 5) -- (4.75, 2.75);
+        \draw[dotted, gray] (0,5) node[left] {$\pi_0$} -- (7,5);
+        \draw[dotted, gray] (0,2.75) node[left] {$\pi_1$} -- (4.75,2.75);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel D: Absolute Phillips-Kurve};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\bigskip
+
+\textbf{(c) i) Dynamik ohne Zentralbank-Intervention ($t \to \infty$):}\\
+\textbf{Algebraische Analyse:} 
+Bleibt die Zentralbank dauerhaft untätig ($r_t^e = r^N$), verharrt die Wirtschaft auf $Y_t = Y^N$. Da die Erwartungen adaptiv sind ($\pi_t^e = \pi_{t-1}$), führt die permanente negative Outputlücke ($Y^N < Y^{N'}$) zu einer sich beschleunigenden Deflationsspirale:
+
+\begin{align*}
+	\text{Periode } t: \quad \pi_t - \pi_{t-1} &= \alpha(\overbrace{Y_t - Y^{N'}}^{< \, 0}) \implies \pi_t < \pi_{t-1} \\
+	\text{Periode } t+1: \quad r_{t+1}^e &= \bar{i} - \underbrace{\pi_{t+1}^e}_{[ \pi_{t+1}^e =\, \pi_t] \, < \, \pi_{t-1}} \implies r_{t+1}^e > r_t^e \\
+    Y_{t+1} &= \frac{1}{1-c_1-b_1} \left( c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 \underbrace{r_{t+1}^e}_{> \, r_t^e} \right) \implies Y_{t+1} < Y_t < Y^{N'}\\
+	\pi_{t+1} - \underbrace{\pi_t}_{< \, \pi_{t-1}} &= \alpha(\overbrace{Y_{t+1} - Y^{N'}}^{< \, 0}) \implies \pi_{t+1} < \pi_t \\
+	&\;\,\vdots \nonumber \\
+	\implies \pi_{t-1} &> \pi_t > \pi_{t+1} > \dots \quad \text{(Die Inflation sinkt stetig weiter)}
+\end{align*}
+
+\textbf{(c) ii) Mittelfristige Effekte bei naiver Zentralbank-Stabilisierung:}\\
+Um den Produktionsrückstand zu schließen, muss die Zentralbank expansiv intervenieren. Sie senkt den Realzins auf das neue natürliche Niveau ($r^{N'}$), sodass $Y_m = Y^{N'}$. Um zu ermitteln, wie stark der Realzins sinken muss, formen wir die IS-Gleichung nach dem Realzins um:
+\begin{align*}
+    r &= \frac{\overbrace{c_0 - c_1 \bar{T} + b_0 + \bar{G}}^{\text{Autonome Ausgaben } (\bar{A})}}{b_2} - \frac{1 - c_1 - b_1}{b_2} Y
+\end{align*}
+
+Da sich bei der Reform die autonomen Ausgaben nicht verändern ($\Delta \bar{A} = 0$), ergibt sich für den Übergang ($Y^N \to Y^{N'}$):
+\begin{align*}
+    \Delta r = r^{N'} - r^N &= - \underbrace{\frac{1 - c_1 - b_1}{b_2}}_{>\,0} \cdot \underbrace{\Delta Y^N}_{>\,0} \\
+    \implies r^{N'} &= r^N - \frac{1 - c_1 - b_1}{b_2} \Delta Y^N \implies r^{N'} < r^N
+\end{align*}
+
+Ein gestiegenes Produktionspotenzial erzwingt einen niedrigeren Realzins ($r^{N'} < r^N$), um die überschüssige Kapazität durch private Nachfrage zu schließen. Für Konsum und Investitionen ergibt sich mittelfristig ($t=m$):
+
+Wir suchen Ausdrücke für Konsum ($C^{N'}$) und Investitionen ($I^{N'}$) im neuen mittelfristigen Gleichgewicht nach dem Angebotsschock. Da der Konsum nur vom verfügbaren Einkommen abhängt und die autonomen Steuern konstant bleiben ($\Delta \bar{T} = 0$), setzen wir in die Konsumfunktion das neue Potenzial $Y^{N'}$ ein:
+\begin{align*}
+	C^{N'} &= c_0 + c_1(Y^{N'} - \bar{T}) 
+\end{align*}
+
+Ausgedrückt in Differenzen zum alten Gleichgewicht ($C^N$) bedeutet das:
+
+\begin{align*}
+	\Delta C^{N} &= c_1 \Delta Y^N \\
+	C^{N'} &= C^N + c_1 \Delta Y^N
+\end{align*}
+
+Für die Investitionen im neuen natürlichen Gleichgewicht starten wir wie folgt:
+\begin{align*}
+	I^{N'} &= b_0 + b_1 Y^{N'} - b_2 r^{N'}
+\end{align*}
+Nun setzen wir unseren zuvor hergeleiteten Ausdruck für den neuen Realzins $\left(r^{N'} = r^N - \frac{1 - c_1 - b_1}{b_2} \Delta Y^N\right)$ in die Gleichung ein:
+\begin{align*}
+	I^{N'} &= b_0 + b_1 Y^{N'} - b_2 \left( r^N - \frac{1 - c_1 - b_1}{b_2} \Delta Y^N \right)
+\end{align*}
+Wir multiplizieren die Klammer mit $-b_2$ aus. Das Geniale dabei: Der Parameter $b_2$ im Nenner kürzt sich.
+\begin{align*}
+	I^{N'} &= b_0 + b_1 Y^{N'} - b_2 r^N + (1 - c_1 - b_1) \Delta Y^N
+\end{align*}
+Wir wissen, dass $Y^{N'} = Y^N + \Delta Y^N$ ist. Setzen wir das ein, können wir das ursprüngliche Investitionsniveau ($I^N = b_0 + b_1 Y^N - b_2 r^N$) isolieren:
+\begin{align*}
+	I^{N'} &= \underbrace{b_0 + b_1 Y^N - b_2 r^N}_{=\, I^N} + b_1 \Delta Y^N + (1 - c_1 - b_1) \Delta Y^N
+\end{align*}
+Nun fassen wir die $\Delta Y^N$-Terme zusammen. Dabei hebt sich auch die marginale Investitionsquote $b_1$ auf:
+\begin{align*}
+	I^{N'} &= I^N + (b_1 + 1 - c_1 - b_1) \Delta Y^N \\
+	I^{N'} &= I^N + (1 - c_1) \Delta Y^N
+\end{align*}
+
+Gesamt ist also zu erkennen:
+
+\begin{align*}
+	C_m &= c_0 + c_1(\overbrace{Y^{N'}}^{>\,Y^N} - \bar{T}) \implies C_m > C_{t=0} \\
+	I_m &= b_0 + b_1 \underbrace{Y^{N'}}_{>\,Y^N} - b_2 \underbrace{r^{N'}}_{<\,r^N} \implies I_m > I_{t=0}
+\end{align*}
+
+Im mittelfristigen Gleichgewicht gilt $Y_{t=m} = Y^{N'} > Y_{t=0}$, $r_{final}^e = r^{N'} < r_{t=0}^e$, $\pi_{final} = \pi_{t=0}$.
+Konsum ($C_{final}$) und Investitionen ($I_{final}$) sind im neuen Gleichgewicht dauerhaft gestiegen.
+
+\textbf{Optional: Bestimmung von $\Delta Y^N$}
+Wir haben nun Ausdrücke, welche von $Y^N$ abstrahieren. Das reicht bereits, denn damit können wir die Veränderungen angeben. Wir können jedoch versuchen $Y^N$ algebraisch exakt zu bestimmen. Dazu spezifizieren wir die Lohnsetzungsgleichung (WS) als lineare Funktion und nutzen für die Preissetzungsgleichung (PS) Annäherung $\frac{1}{1+\bar{m}} \approx 1-\bar{m}$:
+
+\begin{align*}
+    \text{WS:} \quad \frac{W_t}{P_t} &= 1 - \bar{\alpha} u_t + \bar{z} \\
+    \text{PS:} \quad \frac{W_t}{P_t} &= 1 - \bar{m}
+\end{align*}
+
+Wir beginnen mit dem gleichsetzen von WS und PS im mittelfristigen Gleichgewicht:
+\begin{align*}
+    1 - \bar{\alpha} u^N + \bar{z} &= 1 - \bar{m} \\
+    \alpha u^N &= \bar{m} + \bar{z} \\
+    u^N &= \frac{\bar{m} + \bar{z}}{\alpha}
+\end{align*}
+
+Mit der Definition der Arbeitslosenquote $u^N = \frac{L - Y^N}{L} = 1 - \frac{Y^N}{L}$ können wir diese direkt in die Gleichung einsetzen und nach $Y^N$ auflösen:
+\begin{align*}
+    1 - \frac{Y^N}{L} &= \frac{m + z}{\alpha} \\
+    \frac{Y^N}{L} &= 1 - \frac{m + z}{\alpha} \\
+    Y^N &= L \left( 1 - \frac{m + z}{\alpha} \right)
+\end{align*}
+Dies ist der Ausdruck für das das Produktionspotenzial. Die Kapazität der Wirtschaft schrumpft bei höherer Marktmacht der Firmen ($\bar{m}$) oder stärkerer Verhandlungsmacht der Arbeitnehmer ($\bar{z}$) und wächst mit der Größe der Erwerbsbevölkerung ($\bar{L_t}$).
+
+Nach der Reform des Arbeitslosengeldes sinkt $z$ um $\Delta \bar{z}$ (wobei $\Delta \bar{z} < 0$) und das Potenzial lautet:
+\begin{align*}
+    Y^{N'} &= \bar{L_t} \left( 1 - \frac{\bar{m} + \bar{z} + \Delta \bar{z}}{\bar{\alpha}} \right)
+\end{align*}
+
+Um die absolute Veränderung $\Delta Y^N = Y^{N'} - Y^N$ zu finden, ziehen wir den alten Zustand vom neuen Zustand ab:
+\begin{align*}
+    \Delta Y^N &= \bar{L_t} \left( 1 - \frac{\bar{m} + \bar{z} + \Delta \bar{z}}{\alpha} \right) - \bar{L_t} \left( 1 - \frac{\bar{m} + \bar{z}}{\bar{\alpha}} \right) \\
+    \Delta Y^N &= \bar{L_t} - \bar{L_t}\frac{\bar{m}+\bar{z}}{\alpha} - \bar{L_t}\frac{\Delta \bar{z}}{\bar{\alpha}} - \bar{L_t} + \bar{L_t}\frac{\bar{m}+\bar{z}}{\bar{\alpha}} \\
+    \Delta Y^N &= - \bar{L_t} \frac{\Delta \bar{z}}{\bar{\alpha}}
+\end{align*}
+
+\textbf{Fazit:} Da $\Delta \bar{z} < 0$ ist (Rückgang der Lohnforderungen) und $\bar{L_t}$ sowie $\bar{\alpha}$ strikt positive Parameter sind, ist das Ergebnis zwingend positiv ($\Delta Y^N > 0$). 
+Setzt man diesen Term nun in die vorherige Funktion für den Realzinszins aus dem Gütermarkt und Geldmarktgleichgewicht ein, können wir bestimmen wie stark die Zentralbank den Zins aufgrund einer bestimmten Änderung im Arbeitsrecht anpassen muss:
+\begin{align*}
+	r^{N'} &= r^N - \frac{1 - c_1 - b_1}{b_2} \left( - L \frac{\Delta z}{\alpha} \right) \quad \text{bzw.} \quad r^{N'} = r^N + \frac{L(1 - c_1 - b_1)}{b_2 \alpha} \Delta \bar{z}
+\end{align*}
+
+Das Problem hierbei: Die Outputlücke wäre bei $r_t^e = r^{N'}$ zwar geschlossen, aber die Inflation würde permanent auf einem \textit{zu niedrigen} Niveau ($\pi_m < \pi_{t=0}$) verharren, da der Desinflationsprozess aus $t=1$ lediglich gestoppt, aber nicht umgekehrt wurde.
+
+\textbf{Grafische Analyse:} \\
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM (Y, re) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (9,0) node[right] {$Y$};
+        \draw[thick] (1,6) -- (8.5,1) node[right] {$IS$};
+        \draw[red, thick] (0,3.5) node[left] {$r^N$} -- (8.5,3.5) node[above] {$LM_0 = LM_1$};
+        \draw[red, thick, dashed] (0,2) node[left] {$r^{N'}$} -- (8.5,2) node[below] {$LM_m$};
+        
+        \fill (4.75,3.5) circle (3pt) node[above right] {$t=0, t=1$};
+        \fill (7,2) circle (3pt) node[above right] {$Y_{t=m}=Y^N$};
+        
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (4.75, 3.5) -- (7, 2);
+        \draw[dotted, gray] (4.75,3.5) -- (4.75,-17);
+        \draw[dotted, gray] (7,3.5) -- (7,-17);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel A: ISLM Ebene};
+    \end{scope}
+
+    % ---------------- PANEL B: PC Gap (\pi - \pi_{t-1}, Y) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t - \pi_{t-1}$} -- (0,3) -- (9,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        \draw[blue, thick] (1.75,0) -- (6.75,5) node[left] {$PC_0$};
+        \draw[blue, thick, dashed] (4,0) -- (9,5) node[right] {$PC_m$};
+        
+        \fill (4.75,3) circle (3pt) node[above left] {$t=0$};
+        \fill (4.75,0.75) circle (3pt) node[below right] {$t=1$};
+        \fill (7,3) circle (3pt) node[below right] {$Y_{t=m}=Y^N$};
+        
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (4.75, 0.75) -- (7, 3);
+        \draw[dotted, gray] (0,0.75) node[left] {$\pi_1 - \pi_0$} -- (4.75,0.75);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel B: Outputlücken PC};
+    \end{scope}
+
+    % ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=12cm, yshift=10cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (8,3) node[right] {PS};
+        \draw[blue, thick] (0.5,6) -- (5.5,1) node[right] {$WS_0$};
+        \draw[blue, thick, dashed] (0,5) -- (4,1) node[right] {$WS_1$};
+        
+        \fill (3.5,3) circle (3pt) node[above right] {$t=0$, $t=1$};
+        \fill (2.0,3) circle (3pt) node[above left] {$t=m$};
+       
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \draw[dotted, gray] (2.0,3) -- (2.0,0) node[below] {$u^{N'}$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (\pi, Y) ----------------
+   \begin{scope}[yshift=-4cm]
+        \draw[<->, thick] (0,7.5) node[left] {$\pi_t$} -- (0,0) -- (9,0) node[right] {$Y$};
+        
+        \draw[blue, thick] (2.5,2.75) -- (6.5,6.75) node[right] {$PC_0(\pi^e=\pi_0, Y^N)$};
+        \draw[blue, thick, dashed] (2.5,0.5) -- (8,6) node[right] {$PC_1(\pi^e=\pi_0, Y^{N'})$};
+        \draw[blue, thick, dotted] (4,-0.25) -- (9,4.75) node[right] {$PC_{naiv}(\pi^e=\pi_1, Y^{N'})$};
+        
+        \fill (4.75,5) circle (3pt) node[above left] {$t=0$};
+        \fill (4.75,2.75) circle (3pt) node[left] {$t=1$};
+        \fill (7,2.75) circle (3pt) node[below right] {$Y_{t=m}=Y^N$ stabil aber $\pi_{t=0}>\ pi_{t=m}$};
+        
+        \draw[->, gray, thick] (4.5, 2.5) -- (5.5, 1.25) node[midway, left] {$\Delta \pi^e$};
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (4.75, 2.75) -- (7, 2.75);
+        \draw[dotted, gray] (0,5) node[left] {$\pi_0$} -- (7,5);
+        \draw[dotted, gray] (0,2.75) node[left] {$\pi_1$} -- (7,2.75);
+        
+        % Titel entsprechend auf die neue Höhe (7.5) gesetzt
+        \node[above, font=\small\bfseries] at (4.5,7.5) {Panel D: Absolute Phillips-Kurve};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\bigskip
+
+\textbf{(c) iii) Das Übersteuern (Rückkehr zum ursprünglichen Inflationsziel):}\\
+\textbf{Algebraische Analyse:} 
+Da die Zentralbank die Inflation wieder auf das ursprüngliche Zielniveau ($\pi_{t=0}$) anheben will, muss sie aktiv \textbf{übersteuern}. Sie senkt den Realzins temporär \textit{unter} das neue natürliche Niveau ($r^{\text{ü}} < r^{N'}$). Dies erzeugt einen künstlichen Boom:
+\begin{align*}
+    Y^{\text{ü}} > Y^{N'} \implies \text{Positive Outputlücke (relativ zum neuen Potenzial)}
+\end{align*}
+Durch diese Überauslastung der Wirtschaft steigt die Inflation entlang der Phillips-Kurve wieder an. Sobald die Inflation das ursprüngliche Zielniveau erreicht hat ($\pi_t = \pi_{t=0}$), beendet die Zentralbank das Übersteuern und hebt den Realzins exakt auf $r^{N'}$ an. 
+eine genaue algebraische Analyse ist in diesem Fall schwerer möglich. Wir beschränken uns auf diese und schauen uns es genauer an wenn wir über die Taylor-Regel sprechen.
+
+\textbf{Grafische Analyse:} \\
+\begin{center}
+\begin{tikzpicture}[scale=0.55, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM (Y, re) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (9,0) node[right] {$Y$};
+        \draw[thick] (1,6) -- (8.5,1) node[right] {$IS$};
+        
+        \draw[red, thick] (0,3.5) node[left] {$r^N$} -- (8.5,3.5) node[above] {$LM_0 = LM_1$};
+        \draw[red, thick, dashed] (0,2) node[left] {$r^{N'}$ (Ziel)} -- (8.5,2) node[above] {$LM_m$};
+        \draw[red, thick, dotted] (0,1.2) node[left] {$r^{\text{ü}}$} -- (8.5,1.2) node[below] {$LM_{\text{ü}}$};
+        
+        \fill (4.75,3.5) circle (3pt) node[above right] {$t=0, t=1$};
+        \fill (7,2) circle (3pt) node[below left] {$t=m$};
+        \fill (8.2,1.2) circle (3pt) node[above right] {$t=\text{ü}$};
+               
+        % Grüne Pfeile (Übersteuern) - leicht gebogen um Overlap zu vermeiden
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (4.75, 3.5) to[bend right=15] (8.2, 1.2);
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (8.2, 1.2) to[bend right=15] (7, 2);
+        
+        % Verkürzte Drop-Linien
+        \draw[dotted, gray] (4.75,3.5) -- (4.75,-14);
+        \draw[dotted, gray] (7,3.5) -- (7,-14);
+        \draw[dotted, gray] (8.2,1.2) -- (8.2,-14);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel A: ISLM Ebene};
+    \end{scope}
+
+    % ---------------- PANEL B: PC Gap (\pi - \pi_{t-1}, Y) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t - \pi_{t-1}$} -- (0,3) -- (9,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        
+        \draw[blue, thick] (1.75,0) -- (6.75,5) node[left] {$PC_0$};
+        \draw[blue, thick, dashed] (4,0) -- (9,5) node[right] {$PC_m$};
+        
+        \fill (4.75,3) circle (3pt) node[above left] {$t=0$};
+        \fill (4.75,0.75) circle (3pt) node[below right] {$t=1$};
+        \fill (8.2,4.2) circle (3pt) node[above left] {$t=\text{ü}$};
+        \fill (7,3) circle (3pt) node[above left] {$t=m$};
+        
+        % Grüne Pfeile (Übersteuern)
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (4.75, 0.75) to[bend right=15] (8.2, 4.2);
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (8.2, 4.2) to[bend right=15] (7, 3);
+        
+        \draw[dotted, gray] (0,0.75) node[left] {$\pi_1 - \pi_0$} -- (4.75,0.75);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel B: Outputlücken PC};
+    \end{scope}
+
+% ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=12cm, yshift=10cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (8,3) node[right] {PS};
+        
+        \draw[blue, thick] (0.5,6) -- (5.5,1) node[right] {$WS_0$};
+        \draw[blue, thick, dashed] (0,5) -- (4,1) node[right] {$WS_1$};
+        
+        % Die Punkte auf der PS-Kurve bleiben solid gefüllt
+        \fill (3.5,3) circle (3pt) node[above right] {$t=0$, $t=1$};
+        \fill (2.0,3) circle (3pt) node[below right] {$t=m$};
+              
+        % Grüne Pfeile (Overshooting-Pfad auf der PS-Kurve)
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (3.5, 3) to[bend left=15] (1.2,3.8);
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (1.2,3.8) to[bend left=15] (1.9, 2.8);
+       
+        % Die strukturellen Drop-Linien von z zur PS-Kurve
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \draw[dotted, gray] (2.0,3) -- (2.0,0) node[below] {$u^{N'}$};
+        
+        % Der "kurzfristige" beabsichtigte Punkt auf der WS-Kurve (W/Pe)
+        \draw (1.2,3.8) circle (3pt) node[above right, scale=1] {$\frac{W_t}{P_t^e}\uparrow$ bei $t=\text{ü}$, aber $P_t \uparrow$ und drückt auf PS runter.}; 
+        
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (\pi, Y) ----------------
+   \begin{scope}[yshift=-4cm]
+        \draw[<->, thick] (0,7.5) node[left] {$\pi_t$} -- (0,0) -- (9,0) node[right] {$Y$};
+        
+        \draw[blue, thick] (2.5,2.75) -- (6.5,6.75) node[right] {$PC_0(\pi^e=\pi_0, Y^N)$};
+        \draw[blue, thick, dashed] (2.5,0.5) -- (8,6) node[right] {$PC_1(\pi^e=\pi_0, Y^{N'})$};
+        \draw[blue, thick, dotted] (4,-0.25) -- (9,4.75) node[right] {$PC_{naiv}(\pi^e=\pi_1, Y^{N'})$};
+        
+        \fill (4.75,5) circle (3pt) node[above left] {$t=0$};
+        \fill (4.75,2.75) circle (3pt) node[left] {$t=1$};
+        \fill (8.2,3.95) circle (3pt) node[right] {$t=\text{ü}$};
+        \fill (7,5) circle (3pt) node[below left] {$t=m$};
+        
+        % Pfeil für das Wiederansteigen der Inflationserwartungen (Strukturverschiebung)
+        \draw[->, gray, thick] (6.5, 2.25) -- (5.5, 3.5) node[midway, right] {$\Delta \pi^e \uparrow$ durch übersteuern schieben wir die PC kurve wieder zurück.}; 
+                
+        % Grüne Pfeile (Übersteuern)
+        % Zuerst Bewegung entlang PC_{naiv} nach oben rechts, dann Rückkehr ins Ziel
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (4.75, 2.75) to[bend right=10] (8.2, 3.95);
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (8.2, 3.95) to[bend right=10] (7, 5);
+        
+        \draw[dotted, gray] (0,5) node[left] {$\pi_0$} -- (7,5);
+        \draw[dotted, gray] (0,2.75) node[left] {$\pi_1$} -- (7,2.75);
+        
+        \node[above, font=\small\bfseries] at (4.5,7.5) {Panel D: Absolute Phillips-Kurve};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\subsection{Beispiel: Zusammenfassung der Presse- und Literaturartikel}
+Das ISLMPC-Modell erlaubt eine präzise theoretische Strukturierung der in den angehängten Artikeln diskutierten realökonomischen Phänomene.
+
+\begin{enumerate}[(a)]
+	\item \textbf{„Wann kommt denn nun die Inflation?“ (Die Presse):}\\
+	Der Artikel legt dar, dass die massive Liquiditätsausweitung der EZB seit 2008 (fünffache Bilanzverlängerung) primär als Überschussreserve im Bankensystem verblieb, da die Kreditnachfrage ($M3$) nur um 40\% wuchs. Durch die Corona-Hilfsprogramme (Kurzarbeitergeld, Umsatzersätze) mutierte die Politik jedoch zu einem massiven fiskalischen Impuls. Im Modellkontext verschiebt dies die IS-Kurve drastisch nach rechts ($\bar{G} \uparrow$). Sobald die krisenbedingte Sparneigung sinkt und dieses Geld nachfragewirksam wird, entsteht eine signifikante positive Outputlücke ($Y_t > Y^N$). Gemäß dem PC-Zusammenhang führt dies unweigerlich zu stark steigendem Inflationsdruck, da die Liquidität direkt im Güterkreislauf ankommt.
+	
+	\item \textbf{„Kommt die Inflation bald zurück?“ (FAZ):}\\
+	Charles Goodhart argumentiert angebotsseitig über strukturelle Verschiebungen des Arbeitsmarktes. Die Überalterung der westlichen Gesellschaften (Rente der Babyboomer) sowie das Versiegen des Stroms billiger chinesischer Wanderarbeiter verknappen das globale Arbeitsangebot fundamental. Im WS-PS-Diagramm erhöht diese demografische Knappheit exogen die Verhandlungsmacht der verbleibenden Arbeitnehmer ($\implies$ WS-Kurve verschiebt sich nach oben). Dies führt zu einem Anstieg der natürlichen Arbeitslosenquote ($u^N \uparrow$) und somit zu einem unaufhaltsamen Schrumpfen des Produktionspotenzials ($Y^N \downarrow$). Bei unveränderter Güternachfrage generiert dieser angebotsseitige Schock permanenten Inflationsdruck ($\Delta Y^N < 0 \implies Y_t - Y^N > 0$), was die absolute Phillips-Kurve nach links/oben verschiebt.
+	
+	\item \textbf{„Teure Coronahilfen: Kann der Staat sich das leisten?“ (Die Presse):}\\
+	Fiskalisch finanzierte Rettungsschirme bedeuten einen massiven expansiven Rechts-Shift der IS-Kurve. Ohne monetäre Flankierung würde dies bei einer geldmengenabhängigen LM-Kurve zu stark steigenden Nominal- und Realzinsen führen, was private Investitionen verdrängt (Crowding-out). Der Artikel beschreibt jedoch die monetäre Staatsfinanzierung durch die EZB: Durch unbegrenzte Anleihekäufe fixiert die Zentralbank das Zinsniveau am institutionellen Minimum. Dies entspricht einer künstlichen Horizontalisierung der LM-Kurve am Zins-Ziel. Das Risiko besteht mittelfristig darin, dass die Zentralbank die Zinsen aus Rücksicht auf die Solvenz hochverschuldeter Staaten nicht mehr rechtzeitig anheben kann, um eine Überhitzung der Volkswirtschaft abzufedern.
+\end{enumerate}
+\subsection{Nachfrage vs. Angebotsschock}
+\textbf{Beispiel A: Nachfrageschock (Expansive Fiskalpolitik)}
+
+\textbf{Variablen und Parameter:}\\
+\textbf{Endogen:} $Y_t$, $r_t^e$, $i_t$, $\pi_t$, $u_t$, $W/P$, $I_t$.\\
+\textbf{Exogen:} $\bar{G}$ (Fiskalpolitik, steigt exogen: $\Delta \bar{G} > 0$), $\bar{T}$, $\pi^*$, $\pi_t^e = \pi_{t-1}$.\\
+\textbf{Parameter:} $c_1$, $b_1$, $b_2$, $\alpha$.
+
+\subsubsection*{Algebraische Analyse}
+
+\textbf{(a) Kurze Frist ($t=1$):}\\
+Eine Erhöhung der Staatsausgaben ($\Delta \bar{G} > 0$) verschiebt die IS-Kurve nach rechts. Da die Zentralbank den Realzins kurzfristig bei $r^e_{t=1} = r^N$ belässt, steigen Output und Investitionen unmittelbar an:
+\begin{align*}
+	Y_{t=1} = Y^N + \frac{\Delta \bar{G}}{1-c_1-b_1} > Y^N \quad \text{und} \quad I_{t=1} = b_0 + b_1 Y_{t=1} - b_2 r^N > I_{t=0}
+\end{align*}
+Da die Produktion über das natürliche Niveau steigt ($Y_{t=1} > Y^N$), sinkt die Arbeitslosigkeit ($u_{t=1} < u^N$). Die Arbeitnehmer fordern höhere Löhne, die Unternehmen wälzen die Kosten auf die Preise ab. Es öffnet sich eine positive Outputlücke, und die Inflation steigt:
+\begin{align*}
+    \pi_{t=1} = \pi_{t=0} + \alpha(Y_{t=1} - Y^N) \implies \pi_{t=1} > \pi_{t=0}
+\end{align*}
+
+\textbf{(b) Mittlere Frist ($t=m$):}\\
+Um die steigende Inflation zu bändigen und die Wirtschaft abzukühlen, erhöht die Zentralbank den Realzins auf ein neues, höheres natürliches Niveau $r^{N'}$ ($\implies$ LM verschiebt sich nach oben):
+\begin{align*}
+	Y^N = \frac{1}{1-c_1-b_1}\left(c_0 - c_1 \bar{T} + b_0 + \bar{G} + \Delta \bar{G} - b_2 r^{N'}\right) \implies r^{N'} = r^N + \frac{\Delta \bar{G}}{b_2} > r^N
+\end{align*}
+Durch den gestiegenen Zins geht die private Nachfrage zurück, bis der Output exakt zu $Y^N$ zurückkehrt. Für die mittelfristigen Investitionen gilt jedoch:
+\begin{align*}
+	I_m = b_0 + b_1 Y^N - b_2 r^{N'} < I_{t=0} \quad (\text{da } r^{N'} > r^N)
+\end{align*}
+\textbf{Fazit:} Das Produktionspotenzial $Y^N$ bleibt unberührt. Es findet jedoch ein vollständiges \textit{Crowding-out} statt: Die gestiegene Staatsnachfrage verdrängt exakt im selben Ausmaß die privaten Investitionen. Die Inflation verharrt (bei naiver Stabilisierung) auf dem höheren Niveau $\pi_m = \pi_{t=1}$.
+
+% --- GRAFIK 3: ORIGINAL (ENDZUSTAND) ---
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM (Y, re) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[thick] (2.25,5) -- (7.25,1) node[right] {$IS_0$};
+        \draw[thick, dashed] (1.45,4.2) -- (6.45,0.2) node[right] {$IS_1$};
+        \draw[red, thick] (0,3) node[left] {$r^N$} -- (7.5,3) node[above] {$LM_0$};
+        \draw[red, thick, dotted] (0,1.5) node[left] {$r^{N'}$} -- (7.5,1.5) node[right] {$LM_1$};
+        
+        \fill (4.75,3) circle (3pt) node[above right] {$t=0$};
+        \fill (3.0,3) circle (3pt) node[above left] {$t=1$};
+        \fill (4.75,1.5) circle (3pt) node[below left] {$t=m$};
+        
+        \draw[dotted, gray] (4.75,3) -- (4.75,-16);
+        \draw[dotted, gray] (3.0,3) -- (3.0,-16);
+        \node[above, font=\small\bfseries] at (4,6) {Panel A: ISLM Ebene};
+    \end{scope}
+
+    % ---------------- PANEL B: PC Gap (\pi - \pi^e, Y) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi - \pi^e$} -- (0,3) -- (8,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        \draw[blue, thick] (1.75,1) -- (7.75,5) node[right] {$PC$};
+        \fill (4.75,3) circle (3pt) node[above left] {$t=0$, $t=m$};
+        \fill (3.0,1.75) circle (3pt) node[below right] {$t=1$};
+        \draw[dotted, gray] (0,1.75) node[left] {$[\pi_{t=1} - \bar{\pi}] < 0$} -- (8,1.75);
+        \node[above, font=\small\bfseries] at (4,6) {Panel B: Outputlücken PC};
+    \end{scope}
+
+    % ---------------- PANEL C: Arbeitsmarkt (W/P, u) ----------------
+    \begin{scope}[xshift=11cm, yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        \draw[orange, thick] (0,3) node[left] {$\frac{1}{1+m}$} -- (7,3) node[right] {PS};
+        \draw[blue, thick] (1,1) -- (6,5) node[right] {$WS$};
+        \fill (3.5,3) circle (3pt) node[above left] {$t=0$, $t=m$};
+        \fill (4.75,4) circle (3pt) node[above left] {$t=1$};
+        \draw[dotted, gray] (3.5,3) -- (3.5,0) node[below] {$u^N$};
+        \draw[dotted, gray] (4.75,4) -- (4.75,0) node[below] {$u_{t=1}$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (\pi, Y) ----------------
+    \begin{scope}[yshift=-2cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t$} -- (0,0) -- (8,0) node[right] {$Y$};
+        \draw[blue,  thick] (1,1) -- (7,5) node[right] {$PC(\pi^e=\bar{\pi})$};
+        \draw[dotted, gray] (0,3.5) node[left] {$\bar{\pi}$} -- (4.75,3.5);
+        \draw[dotted, gray] (0,2.35) node[left] {$\pi_{t=1}$} -- (3.5,2.35);
+        \fill (4.75,3.5) circle (3pt) node[above right] {$t=0$, $t=m$};
+        \fill (3.05,2.35) circle (3pt) node[below right] {$t=1$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel D: Absolute Phillips-Kurve};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+% =======================================================================
+
+\textbf{Beispiel B: Angebotsschock (Ölpreisanstieg bei verankerten Erwartungen)}
+
+\textbf{Variablen und Parameter:}\\
+\textbf{Endogen:} $Y_t$, $r_t^e$, $i_t$, $\pi_t$, $u_t$, $W/P$, $I_t$.\\
+\textbf{Exogen:} $m$ (Mark-up, steigt exogen: $\Delta m > 0$), $\bar{G}$, $\bar{T}$, $\bar{\pi}$ (Inflationsziel).\\
+\textbf{Erwartungsbildung:} Fest verankert ($\pi_t^e = \bar{\pi}$).\\
+\textbf{Parameter:} $c_1$, $b_1$, $b_2$, $\alpha$.
+
+\subsubsection*{Algebraische Analyse}
+
+\textbf{(a) Arbeitsmarkt und Potenzial (Struktureller Schock):}\\
+Ein Anstieg des Mark-ups der Unternehmen ($\Delta m > 0$) aufgrund gestiegener Energiekosten verschiebt die PS-Kurve dauerhaft nach unten: $W/P = 1/(1+m+\Delta m)$. Im neuen Schnittpunkt mit der WS-Kurve resultiert eine höhere natürliche Arbeitslosenquote ($u^{N'} > u^N$). Da mehr Menschen strukturell arbeitslos sind, schrumpft das Produktionspotenzial der Volkswirtschaft: $Y^{N'} < Y^N$.
+
+\textbf{(b) Kurze Frist ($t=1$):}\\
+Die Güternachfrage (IS-Kurve) bleibt unverändert. Da die Zentralbank den Realzins stabil hält ($r^e_{t=1} = r^N$), produziert die Wirtschaft weiterhin auf dem alten Niveau: $Y_{t=1} = Y^N$. 
+Da das Potenzial jedoch geschrumpft ist, produziert die Volkswirtschaft nun über ihren Verhältnissen. Es entsteht eine positive Outputlücke ($Y_{t=1} - Y^{N'} = Y^N - Y^{N'} > 0$). Entlang der neuen Phillips-Kurve steigt die Inflation massiv an:
+\begin{align*}
+    \pi_{t=1} = \bar{\pi} + \alpha(Y^N - Y^{N'}) > \bar{\pi}
+\end{align*}
+
+\textbf{(c) Mittlere Frist ($t=m$):}\\
+Da die Inflationserwartungen fest bei $\bar{\pi}$ verankert bleiben, muss die Zentralbank \textbf{nicht übersteuern}. Sie muss lediglich die Güternachfrage an das neue, niedrigere Potenzial anpassen. Sie hebt den Realzins restriktiv an ($r^{N'} > r^N$). 
+Mittelfristig fällt der Output auf $Y_m = Y^{N'}$. Die Outputlücke schließt sich exakt zu null. Schauen wir in die Phillips-Kurve, sehen wir, dass die Inflation automatisch auf das Zielniveau zurückfällt:
+\begin{align*}
+    \pi_m = \bar{\pi} + \alpha(\underbrace{Y^{N'} - Y^{N'}}_{=\,0}) = \bar{\pi}
+\end{align*}
+\textbf{Fazit:} Die Wirtschaft landet in einer milderen Stagflation. Der Output ist dauerhaft niedriger ($Y^{N'}$) und die Zinsen sind dauerhaft höher ($r^{N'}$). Aber dank der Glaubwürdigkeit der Zentralbank (verankerte Erwartungen) reicht eine normale Abkühlung der Wirtschaft, um die Inflation wieder perfekt auf $\bar{\pi}$ zu stabilisieren.
+
+\textbf{Grafische Analyse: Angebotsschock (Verankerte Erwartungen)}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55, every node/.style={font=\tiny}]
+    % ---------------- PANEL A: ISLM Ebene (Angebotsschock) ----------------
+    \begin{scope}[yshift=14cm]
+        \draw[<->, thick] (0,6) node[left] {$r^e$} -- (0,0) -- (9,0) node[right] {$Y$};
+        
+        \draw[thick] (1,7) -- (7,1) node[right] {$IS_0 = IS_1$};
+        
+        \draw[red, thick] (0,2.5) node[left] {$r^N$} -- (8.5,2.5) node[above] {$LM_0=LM_1$};
+        \draw[red, thick, dashed] (0,4.5) node[left] {$r^{N'}$} -- (8.5,4.5) node[above] {$LM_m$};
+        
+        \fill (5.5,2.5) circle (3pt) node[below left] {$t=0, t=1$};
+        \fill (3.5,4.5) circle (3pt) node[above right] {$t=m$};
+        
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (5.5, 2.5) -- (3.5, 4.5);
+        
+        \draw[dotted, gray] (5.5,2.5) -- (5.5,-14);
+        \draw[dotted, gray] (3.5,4.5) -- (3.5,-14);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel A: ISLM Ebene};
+    \end{scope}
+
+    % ---------------- PANEL B: PC Gap (Verankerte Erwartungen) ----------------
+    \begin{scope}[yshift=6cm]
+        \draw[<->, thick] (0,6) node[left] {$\pi_t - \bar{\pi}$} -- (0,3) -- (9,3) node[right] {$Y$};
+        \draw[thick] (0,3) -- (0,0);
+        
+        % PC-Kurven mathematisch exakt (Steigung 1.25)
+        \draw[blue, thick] (3.5,0.5) -- (7.5,5.5) node[right] {$PC_0$};
+        \draw[blue, thick, dashed] (1.5,0.5) -- (6.5,6.75) node[right] {$PC_{neu}$ (Neues Potenzial)};
+        
+        \fill (5.5,3) circle (3pt) node[below right] {$t=0$};
+        \fill (5.5,5.5) circle (3pt) node[above left] {$t=1$};
+        \fill (3.5,3) circle (3pt) node[above left] {$t=m$};
+        
+        \draw[->, gray, thick] (6.0, 1.5) -- (4.0, 1.5) node[midway, below] {$\Delta Y^N \downarrow$};
+        
+        % In t=1 springt die Inflation nach oben. Dann gleitet sie entlang der Kurve zurück ins Ziel!
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (5.5, 3) -- (5.5, 5.5);
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (5.5, 5.5) -- (3.5, 3);
+        
+        \draw[dotted, gray] (0,5.5) node[left] {$\pi_1-\bar{\pi}$} -- (5.5,5.5);
+        \node[above, font=\small\bfseries] at (4.5,6) {Panel B: Outputlücken PC};
+    \end{scope}
+
+    % ---------------- PANEL C: Arbeitsmarkt ----------------
+    \begin{scope}[xshift=12cm, yshift=10cm]
+        \draw[<->, thick] (0,6) node[left] {$W/P$} -- (0,0) -- (8,0) node[right] {$u$};
+        
+        \draw[orange, thick] (0,4) node[left] {$\frac{1}{1+m}$} -- (8,4) node[right] {$PS_0$};
+        \draw[orange, thick, dashed] (0,2.5) node[left] {$\frac{1}{1+m'}$} -- (8,2.5) node[right] {$PS_m$};
+        \draw[blue, thick] (1,6) -- (6,1) node[right] {$WS$};
+        
+        \fill (3.0,4) circle (3pt) node[above right] {$t=0$};
+        \fill (4.5,2.5) circle (3pt) node[above right] {$t=m$};
+        
+        \draw[->, gray, thick] (7.0, 4) -- (7.0, 2.5) node[midway, right] {$\Delta m \uparrow$};
+        
+        % Direkter Pfeil entlang der WS-Kurve
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (3.0, 4) -- (4.5, 2.5);
+        
+        \draw[dashed, gray] (3.0,2.5) -- (3.0,4);
+        \draw (3.0,4) circle (3pt) node[above right, scale=0.6] {$\frac{W}{P^e}_1$};
+        
+        \draw[dotted, gray] (3.0,4) -- (3.0,0) node[below] {$u^N$};
+        \draw[dotted, gray] (4.5,2.5) -- (4.5,0) node[below] {$u^{N'}$};
+        \node[above, font=\small\bfseries] at (4,6) {Panel C: Arbeitsmarkt};
+    \end{scope}
+
+    % ---------------- PANEL D: Absolute PC (Verankerte Erwartungen) ----------------
+    \begin{scope}[yshift=-4cm]
+        \draw[<->, thick] (0,7.5) node[left] {$\pi_t$} -- (0,0) -- (9,0) node[right] {$Y$};
+        
+        % PC0 (altes Potenzial, Erwartung = Pi Quer)
+        \draw[blue, thick] (3.5,0.5) -- (7.5,5.5) node[right] {$PC_0(\pi^e=\bar{\pi}, Y^N)$};
+        
+        % PC_neu (neues Potenzial, Erwartung = Pi Quer)
+        % Die Erwartung ändert sich NIE! Es gibt keine dritte Kurve.
+        \draw[blue, thick, dashed] (1.5,0.5) -- (6.5,6.75) node[right] {$PC_{neu}(\pi^e=\bar{\pi}, Y^{N'})$};
+        
+        \fill (5.5,3) circle (3pt) node[below right] {$t=0$};
+        \fill (5.5,5.5) circle (3pt) node[right] {$t=1$};
+        \fill (3.5,3) circle (3pt) node[above left] {$t=m$};
+        
+        \draw[->, gray, thick] (6.5, 1.75) -- (4.5, 1.75) node[midway, below] {$\Delta Y^N \downarrow$};
+        
+        % Inflation springt hoch, gleitet dann aber direkt auf der Kurve zurück auf Pi Quer
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (5.5, 3) -- (5.5, 5.5);
+        \draw[->, red, thick, shorten >=4pt, shorten <=4pt] (5.5, 5.5) -- (3.5, 3);
+        
+        \draw[dotted, gray] (0,3) node[left] {$\bar{\pi}$} -- (5.5,3);
+        \draw[dotted, gray] (0,5.5) node[left] {$\pi_1$} -- (5.5,5.5);
+        \node[above, font=\small\bfseries] at (4.5,7.5) {Panel D: Absolute Phillips-Kurve};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\section{ISLMPC - Erweiterung}
+
+\subsection{Beispiel: Taylor-Regel und Stabilitätsanalyse}
+
+\textbf{Variablen und Parameter:}\\
+\textbf{Endogen:} $Y_t$, $r_t^e$, $i_t$, $\pi_t$.\\
+\textbf{Exogen:} $\bar{G}$, $\bar{T}$, $Y^N$, $\pi^*$ (konstantes Inflationsziel), $i^*$.\\
+\textbf{Parameter:} $c_1$, $b_1$, $b_2$, $\alpha$, $\beta$ (Reaktionskoeffizient der Taylor-Regel; $\beta > 1$).
+
+\subsubsection*{Algebraische Analyse}
+
+\textbf{(a) Interpretation des Modells unter adaptiven Erwartungen ($\pi_t^e = \pi_{t-1}$):}\\
+Die Verhaltensgleichungen lauten:
+\begin{align}
+	Y_t    &=  c_0 + c_1(Y_t - \bar{T}) + b_0 + b_1 Y_t - b_2 r_t^e + \bar{G} \label{tay1}\\
+	r_t^e  &=  i_t - \pi_{t-1} \label{tay2}\\
+	\pi_t  &=  \pi_{t-1} + \alpha(Y_t - Y^N) \label{tay3}\\
+	i_t    &=  i^* + \beta(\pi_t - \pi^*) \label{tay4}
+\end{align}
+Gleichung (\ref{tay4}) ist die Taylor-Regel. Die Dynamik des Modells wird exklusiv durch die verzögerte Inflation $\pi_{t-1}$ getrieben, da sie das Bindeglied zwischen Vorperiode und Gegenwart bildet.
+
+\textbf{(b) Realzins als Funktion der Produktion:}\\
+Zunächst wird die Taylor-Regel (\ref{tay4}) in die PC-Kurve (\ref{tay3}) substituiert:
+\begin{align*}
+	i_t = i^* + \beta \left[ \pi_{t-1} + \alpha(Y_t - Y^N) - \pi^* \right]
+\end{align*}
+Dies wird nun in die Fisher-Gleichung (\ref{tay2}) eingesetzt:
+\begin{align}
+	r_t^e &= i^* + \beta \pi_{t-1} + \alpha \beta (Y_t - Y^N) - \beta \pi^* - \pi_{t-1} \nonumber \\
+	r_t^e &= i^* - \beta \pi^* + (\beta - 1)\pi_{t-1} + \alpha \beta (Y_t - Y^N) \label{r_funktion}
+\end{align}
+
+\textbf{(c) Auflösung nach dem gleichgewichtigen Produktionsniveau $Y_t^*$:}\\
+Setze den Ausdruck (\ref{r_funktion}) in die IS-Kurve (\ref{tay1}) ein:
+\begin{align*}
+	Y_t(1 - c_1 - b_1) = c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 \left[ i^* - \beta \pi^* + (\beta - 1)\pi_{t-1} + \alpha \beta (Y_t - Y^N) \right]
+\end{align*}
+Bringe alle Terme mit $Y_t$ auf die linke Seite:
+\begin{align*}
+	Y_t \left(1 - c_1 - b_1 + b_2 \alpha \beta \right) = c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 i^* + b_2 \beta \pi^* - b_2(\beta - 1)\pi_{t-1} + b_2 \alpha \beta Y^N
+\end{align*}
+Daraus ergibt sich der explizite Ausdruck für das gleichgewichtige $Y_t^*$:
+\begin{align}
+	Y_t^* = \frac{1}{1 - c_1 - b_1 + b_2 \alpha \beta} \left[ c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 i^* + b_2 \beta \pi^* + b_2 \alpha \beta Y^N - b_2(\beta - 1)\pi_{t-1} \right] \label{y_stern}
+\end{align}
+
+\textbf{(d) Asymptotische Stabilität des mittelfristigen Gleichgewichts für $\beta > 1$:}\\
+Um die Inflationsdynamik zu analysieren, setzen wir das berechnete $Y_t^*$ (\ref{y_stern}) in die Phillips-Kurve (\ref{tay3}) ein:
+\begin{align*}
+	\pi_t = \pi_{t-1} + \alpha \left( Y_t^* - Y^N \right)
+\end{align*}
+Wir bilden die partielle Ableitung (Kondition erster Ordnung der Differenzengleichung):
+\begin{align*}
+	\frac{\partial \pi_t}{\partial \pi_{t-1}} = 1 + \alpha \frac{\partial Y_t^*}{\partial \pi_{t-1}}
+\end{align*}
+Aus Gleichung (\ref{y_stern}) lesen wir die Ableitung ab: $\frac{\partial Y_t^*}{\partial \pi_{t-1}} = \frac{-b_2(\beta - 1)}{1 - c_1 - b_1 + b_2 \alpha \beta}$. Somit gilt:
+\begin{align}
+	\frac{\partial \pi_t}{\partial \pi_{t-1}} = 1 - \frac{\alpha b_2(\beta - 1)}{1 - c_1 - b_1 + b_2 \alpha \beta} \label{stabi_term}
+\end{align}
+Ein dynamisches System erster Ordnung ist asymptotisch stabil, wenn der Betrag der Steigung strikt kleiner als 1 ist: $|\frac{\partial \pi_t}{\partial \pi_{t-1}}| < 1$. Da $\beta > 1$ unterstellt ist, ist der Bruch im Term (\ref{stabi_term}) positiv. Somit ist der Gesamtausdruck strikt kleiner als 1. Die Taylor-Regel garantiert durch ein überproportionales Zins-Feedback, dass Inflationsschocks über die Zeit gegen Null konvergieren.
+
+\textbf{(e) Nachweis der strikten Bedingung $0 < \frac{\partial \pi_t}{\partial \pi_{t-1}} < 1$:}\\
+Unter der Annahme $c_1 \to 0$ und $b_1 \to 0$ vereinfacht sich Gleichung (\ref{stabi_term}) algebraisch zu:
+\begin{align*}
+	\frac{\partial \pi_t}{\partial \pi_{t-1}} = 1 - \frac{\alpha b_2(\beta - 1)}{1 + b_2 \alpha \beta} = \frac{(1 + b_2 \alpha \beta) - (\alpha b_2 \beta - \alpha b_2)}{1 + b_2 \alpha \beta} = \frac{1 + \alpha b_2}{1 + b_2 \alpha \beta}
+\end{align*}
+Da alle Einzelparameter ($\alpha, b_2, \beta$) strikt positiv sind, ist der Zähler ($1 + \alpha b_2 > 0$) positiv und der Nenner ($1 + b_2 \alpha \beta > 0$) ebenfalls positiv. Damit ist der Wert des Bruches fundamental $> 0$.
+
+Damit der Ausdruck gleichzeitig $< 1$ ist, muss der Nenner strikt größer als der Zähler sein:
+\begin{align*}
+	1 + b_2 \alpha \beta > 1 + \alpha b_2 \implies b_2 \alpha \beta > \alpha b_2 \implies \beta > 1
+\end{align*}
+Da das Taylor-Prinzip ($\beta > 1$) exogen vorgegeben ist, ist damit bewiesen, dass $0 < \frac{\partial \pi_t}{\partial \pi_{t-1}} < 1$ gilt. Das System konvergiert monoton und oszillationsfrei gegen das stabile mittelfristige Gleichgewicht.
+
+\subsubsection*{Optional: Grafische Analyse}
+Das Phasendiagramm visualisiert die dynamische Entwicklung der Inflation, wobei die gestrichelte 45-Grad-Linie alle potenziellen Stationärzustände ($\pi_t = \pi_{t-1}$) markiert. Die farbigen Linien repräsentieren die Differenzengleichung des Modells, deren Steigung maßgeblich von der geldpolitischen Reaktion (Taylor-Koeffizient $\beta$) abhängt. Die Startpunkte auf der x-Achse ($\pi_0$ und $\pi'_0$) simulieren dabei einen exogenen makroökonomischen Schock, der die Wirtschaft aus ihrem anfänglichen Zielgleichgewicht ($\pi^*$) reißt. Erfüllt die Zentralbank das Taylor-Prinzip ($\beta > 1$), verläuft die blaue Reaktionsfunktion flacher als die 45-Grad-Linie, wodurch der grüne Pfad treppenförmig und stabil in das Inflationsziel konvergiert. Reagiert sie hingegen zu schwach ($\beta < 1$), verläuft die orange Linie steiler als der Spiegel, und der rote Pfad spiralt unaufhaltsam nach außen in eine explosive Inflationsdynamik.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.52, every node/.style={font=\tiny}]
+    
+    % =======================================================================
+    % PANEL A: IS-LM Ebene (Oben Links)
+    % =======================================================================
+    \begin{scope}[xshift=0cm, yshift=10cm]
+        \draw[<->, thick] (0,8) node[left] {$r^e$} -- (0,0) -- (9.5,0) node[right] {$Y$};
+        
+        \draw[thick] (1,8) -- (8.5,0.5) node[right] {$IS$};
+        
+        % LM Kurven (Der Zins-Pfad)
+        \draw[blue!70!black, thick] (0,2) node[left] {$r^N = 2\%$} -- (8.5,2) node[above] {$LM_{ziel}$};
+        
+        % NEU: Die gefährliche LM-Kurve, falls die Zentralbank schläft
+        \draw[red, thick, dashed] (0,0.8) node[left] {$r_{schock}$} -- (8.5,0.8) node[above right] {$LM_{\text{ohne Reaktion}}$};
+        
+        \draw[blue!70!black, thick, dashed] (0,4.8) node[left] {$r_0$} -- (8.5,4.8) node[above] {$LM_0$};
+        \draw[blue!70!black, thick, dotted] (0,3.7) node[left] {$r_1$} -- (8.5,3.7) node[above] {$LM_1$};
+        \draw[blue!70!black, thick, loosely dotted] (0,3.0) node[left] {$r_2$} -- (8.5,3.0) node[above] {$LM_2$};
+        
+        % Exakte mathematische Koordinaten für globale Hilfslinien
+        \coordinate (A_ziel) at (7.0, 2.0);
+        \coordinate (A_schock) at (8.2, 0.8);
+        \coordinate (A_t0) at (4.2, 4.8);
+        \coordinate (A_t1) at (5.3, 3.7);
+        \coordinate (A_t2) at (6.0, 3.0);
+        
+        \fill (A_ziel) circle (3pt) node[above right] {Start / Ziel};
+        \fill[red] (A_schock) circle (3pt);
+        \fill (A_t0) circle (3pt) node[above right] {$t=0$ (Rezession)};
+        \fill (A_t1) circle (3pt) node[above right] {$t=1$};
+        \fill (A_t2) circle (3pt) node[above right] {$t=2$};
+        
+        % Schritt 1: Der Schock (ohne Reaktion)
+        \draw[->, red, thick, bend left=15] (A_ziel) to node[midway, below left, align=right] {1. Schock ($\pi^e \uparrow$)\\ Nominalzins starr $\implies r^e \downarrow$} (A_schock);
+        
+        % Schritt 2: Die Taylor-Reaktion rettet die Situation
+        \draw[->, green!60!black, thick, bend right=20] (A_schock) to node[midway, right, align=left] {2. Taylor-Regel ($i \uparrow\uparrow$)\\ Notbremse $\implies r^e \uparrow$} (A_t0);
+        
+        % Grüne Stabilisierungs-Pfeile
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (A_t0) -- (A_t1);
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (A_t1) -- (A_t2);
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (A_t2) -- (A_ziel);
+        
+        % Hilfslinie für drohenden Boom
+        \draw[dotted, red] (A_schock) -- (8.2,0) node[below] {$Y_{\text{Gefahr}}$};
+        
+        \node[above, font=\small\bfseries] at (4.5,8) {Panel A: Zins-Reaktion (IS-LM)};
+    \end{scope}
+
+    % =======================================================================
+    % PANEL B: Absolute Phillips-Kurve (Unten Links)
+    % =======================================================================
+    \begin{scope}[xshift=0cm, yshift=0cm]
+        \draw[<->, thick] (0,8) node[left] {$\pi_t$} -- (0,0) -- (9.5,0) node[right] {$Y$};
+        
+        % PC Kurven gleiten nach unten
+        \draw[blue, thick] (2,4) -- (5.5,7.5) node[right] {$PC_0 (\pi^e = \pi_{schock})$};
+        \draw[blue, thick, dashed] (2.8,2) -- (7.5,6.7) node[right] {$PC_1 (\pi^e = \pi_0)$};
+        \draw[blue, thick, dotted] (3.5,1) -- (8.5,6.0) node[right] {$PC_2 (\pi^e = \pi_1)$};
+        \draw[blue, thick] (5,0) -- (9,4) node[right] {$PC_{ziel} (\pi^e = 2\%)$};
+        
+        % Exakte Koordinaten für Alignment
+        \coordinate (B_t0) at (4.2, 6.2);
+        \coordinate (B_t1) at (5.3, 4.5);
+        \coordinate (B_t2) at (6.0, 3.5);
+        \coordinate (B_ziel) at (7.0, 2.0);
+        
+        \fill (B_t0) circle (3pt) node[above left] {$t=0$};
+        \fill (B_t1) circle (3pt) node[below right] {$t=1$};
+        \fill (B_t2) circle (3pt) node[below right] {$t=2$};
+        \fill (B_ziel) circle (3pt) node[below right] {Start / Ziel};
+        
+        \draw[->, gray, thick] (6, 6) -- (7.5, 4.5) node[midway, right] {$\Delta \pi^e \downarrow$};
+        
+        % Grüne Pfad-Pfeile
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (B_t0) -- (B_t1);
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (B_t1) -- (B_t2);
+        \draw[->, green!60!black, thick, shorten >=4pt, shorten <=4pt] (B_t2) -- (B_ziel);
+        
+        \draw[dotted, gray] (0,2) node[left] {$\pi^* = 2\%$} -- (B_ziel);
+        \node[above, font=\small\bfseries] at (4.5,8) {Panel B: Absolute Phillips-Kurve};
+    \end{scope}
+
+    % =======================================================================
+    % PANEL C: Phasendiagramm (Unten Rechts)
+    % =======================================================================
+    \begin{scope}[xshift=12.5cm, yshift=0cm]
+        \draw[<->, thick] (0,8) node[left] {$\pi_t$} -- (0,0) -- (9.5,0) node[right] {$\pi_{t-1}$};
+        
+        \draw[gray, thick, dashed] (0,0) -- (7.5,7.5) node[right] {$\pi_t = \pi_{t-1}$};
+        
+        % Stabile Dynamik (Steigung < 1)
+        \draw[blue, thick] (0,0.8) -- (8.5,5.9) node[right] {Reaktionsfkt.};
+        
+        % Koordinaten für horizontales Alignment mit Panel B
+        \coordinate (C_t0_start) at (9.0, 6.2);
+        \coordinate (C_t1_start) at (6.2, 4.5);
+        \coordinate (C_t2_start) at (4.5, 3.5);
+        \coordinate (C_ziel) at (2.0, 2.0);
+        
+        \fill (C_ziel) circle (3pt);
+        \draw[dotted, gray] (C_ziel) -- (2,0) node[below] {$\pi^* = 2\%$};
+        
+        % Stabiler Spinnweb-Pfad (Grün)
+        \draw[dotted, gray] (9,0) node[below] {$\pi_{schock}$} -- (C_t0_start);
+        \fill (C_t0_start) circle (2pt) node[above left] {$t=0$};
+        
+        \draw[->, green!60!black, thick] (C_t0_start) -- (6.2, 6.2);
+        \fill (6.2, 6.2) circle (2pt);
+        \draw[->, green!60!black, thick] (6.2, 6.2) -- (C_t1_start);
+        
+        \fill (C_t1_start) circle (2pt) node[above left] {$t=1$};
+        \draw[->, green!60!black, thick] (C_t1_start) -- (4.5, 4.5);
+        \draw[->, green!60!black, thick] (4.5, 4.5) -- (C_t2_start);
+        
+        \fill (C_t2_start) circle (2pt) node[above left] {$t=2$};
+        \draw[->, green!60!black, thick] (C_t2_start) -- (3.5, 3.5);
+        \draw[->, green!60!black, thick] (3.5, 3.5) -- (3.5, 2.9);
+        
+        \node[above, font=\small\bfseries] at (4.5,8) {Panel C: Phasendiagramm der Inflation};
+    \end{scope}
+
+    % =======================================================================
+    % GLOBALE ALIGNMENT-HILFSLINIEN (Zeigen die mathematische Konsistenz)
+    % =======================================================================
+    
+    % Vertikale Linien (Y-Achsen Alignment zwischen Panel A und B)
+    \draw[dotted, gray] (A_t0) -- (B_t0) node[pos=1, below] {$Y_0$};
+    \draw[dotted, gray] (A_t1) -- (B_t1) node[pos=1, below] {$Y_1$};
+    \draw[dotted, gray] (A_t2) -- (B_t2) node[pos=1, below] {$Y_2$};
+    \draw[dotted, gray] (A_ziel) -- (B_ziel) node[pos=1, below] {$Y^N$};
+    
+    % Horizontale Linien (pi-Achsen Alignment zwischen Panel B und C)
+    \draw[dotted, gray, opacity=0.5] (B_t0) -- ++(12.5,0);
+    \draw[dotted, gray, opacity=0.5] (B_t1) -- ++(12.5,0);
+    \draw[dotted, gray, opacity=0.5] (B_t2) -- ++(12.5,0);
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.5cm}
+\end{document}

@@ -1,0 +1,527 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{tikz} 
+\usetikzlibrary{arrows,calc,intersections,positioning}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Musterlösung: Aufgabenblatt 9}\\
+PS Einführung in die Makroökonomik}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+
+\section*{Teil I: Das Solow-Modell: Wachstum und die lange Frist}
+
+\subsection*{Einführung und makroökonomische Einordnung}
+Während das IS-LM-PC Modell die kurze und mittlere Frist analysiert (Konjunkturzyklen, Outputlücken und geldpolitische Stabilisierung durch die Zentralbank), betrachten wir im Solow-Modell die \textbf{lange Frist}. In dieser langen Frist abstrahieren wir von nominalen Friktionen, Preisanpassungen, Zentralbanken und aktiver Fiskalpolitik (wir nehmen an, es gibt keinen Staat). Die zentrale Frage lautet stattdessen: Warum wachsen Volkswirtschaften über Jahrzehnte hinweg, und warum sind manche Länder reicher als andere? Das Modell zeigt, dass langfristiges Wachstum durch drei fundamentale Motoren determiniert wird: Kapitalakkumulation (Sparen), Bevölkerungswachstum und technologischen Fortschritt.
+
+\subsection*{Die strukturelle Form}
+\begin{align}
+	K_{t+1} &= K_t + I_t - \delta K_t \label{eq:k_acc}\\
+	Y_t &= F(K_t, A_t \cdot N_t) = K_t^\alpha (A_t \cdot N_t)^{1-\alpha} = C_t + I_t \label{eq:prod}\\
+	S_t &= s \cdot Y_t \label{eq:save}\\
+	I_t &= S_t \label{eq:inv}\\
+	A_{t+1} &= (1 + g_A) \cdot A_t \label{eq:tech}\\
+	N_{t+1} &= (1 + g_N) \cdot N_t \label{eq:pop}\\
+	k_t &= \frac{K_t}{A_t \cdot N_t} \label{eq:k_eff}\\
+	y_t &= \frac{Y_t}{A_t \cdot N_t} \label{eq:y_eff}
+\end{align}
+
+Gleichung (\ref{eq:k_acc}) ist die Kapitalakkumulationsgleichung: Der Kapitalstock von morgen ($K_{t+1}$) ist der heutige Kapitalstock ($K_t$) plus Neuinvestitionen ($I_t$) abzüglich der Abschreibungen ($\delta K_t$). Die makroökonomische Identität einer geschlossenen Volkswirtschaft ohne Staat (\ref{eq:save}, \ref{eq:inv}) besagt, dass alle Ersparnisse investiert werden ($I_t = s Y_t$). Die exogenen Wachstumsraten für Technologie ($g_A$) und Bevölkerung ($g_N$) treiben die Dynamik in den Gleichungen (\ref{eq:tech}) und (\ref{eq:pop}).
+
+Um das Modell zu verstehen, müssen wir zunächst die grundlegenden Bausteine und Definitionen (die strukturelle Form) festlegen. Wir betrachten eine geschlossene Volkswirtschaft ohne Staat.
+
+\textbf{1. Die Ersparnis ist ein fixer Teil es Einkommens:}\\
+Da es keinen Staat und kein Ausland gibt, wird das gesamte Einkommen ($Y_t$) entweder konsumiert ($C_t$) oder gespart ($S_t$). Die private Ersparnis ist somit definiert als $S_t = Y_t - C_t$. 
+Zudem nehmen wir an, dass die Haushalte eine konstante Fraktion $s$ (die Sparquote) ihres Einkommens sparen. Die Ersparnis ist also:
+\begin{align}
+    S_t &= s \cdot Y_t \quad \text{mit} \quad 0 < s < 1 
+\end{align}
+
+\textbf{2. $I=S$):}\\
+Auf dem Gütermarkt muss die Güternachfrage ($Z_t = C_t + I_t$) dem produzierten Output ($Y_t$) entsprechen. Es gilt also im Gleichgewicht: $Y_t = C_t + I_t$. 
+Wenn wir diese Gleichung nach $I_t$ umformen, erhalten wir $I_t = Y_t - C_t$. Aus dem folgt
+\begin{align}
+    I_t &= S_t
+\end{align}
+\textit{Wwo verwenden wir das?} Wir nutzen diese Identität, um den Übergang von Ersparnis zu echtem physischem Kapital zu erklären. Jeder Euro, der gespart ($S_t$) wird, wandert über den Finanzmarkt zu den Unternehmen und wird in Maschinen und Anlagen investiert ($I_t$). Kombinieren wir die Gleichungen, wissen wir für die weitere Herleitung: $\mathbf{I_t = s \cdot Y_t}$.
+
+\textbf{3. Kapitalakkumulation:}\\
+Der Kapitalstock einer Volkswirtschaft wächst nicht magisch. Der Kapitalstock von morgen ($K_{t+1}$) ist genau der Kapitalstock von heute ($K_t$), abzüglich des Teils, der heute kaputtgegangen ist (Abschreibungsrate $\delta \cdot K_t$), plus der neuen Maschinen, die heute gebaut wurden (Investitionen $I_t$).
+\begin{align}
+    K_{t+1} &= (1-\delta) K_t + I_t 
+\end{align}
+
+Wenn wir nun in der Kapitalakkumulation \ref{eq:k_acc}, die Ersparnis \ref{eq:eq:save} und Investitionen \ref{eq:inv} einsetzen, erhalten wir
+\begin{align}
+    K_{t+1} &= (1-\delta) K_t + s\cdot Y_t 
+\end{align}
+
+Unser Ziel ist es nun $Y_t$ als Funktion von $K_t$ zu schreiben. Wir könen also $Y_t$ durch einen Ausdruck $F(K_t,...)$ ersetzen und hätten dann nur mehr eine Variable $K_t$ welche sich über die Zeit entwickelt. Dazu verwenden wir eine Produktionsfunktion und eine "per Capita" Logik.
+
+\subsection*{Die Produktionsfunktion, Faktorinputs mit dessen Faktoranteile}
+Wir nehmen an die Produktion von Gütern benötigt zwei Inputs. Kapital ($K_t$) und Arbeit ($N_t$). Arbeit wird zudem durch Ausrüstung produktiver und nennen es Total Factor Productivity $A_t$. Die Größe ($A_t \cdot N_t$) nennt man \textbf{effektive Arbeit}. 
+
+Wie verwenden die Cobb-Douglas Produktionsfunktion welche angenehme eigenschaften aus der Mikroökonomie hat, auf die wir hier nicht weiter eingehen:
+\begin{align}
+	Y_t &= F(K_t, A_t \cdot N_t) = K_t^\alpha (A_t \cdot N_t)^{1-\alpha} 
+\end{align}
+Die Parameter $\alpha$ und $(1-\alpha)$ sind gewichte wie viel Output $Y_t$ on den Faktorinput Arbeit $N_t$ oder Kapital $K_t$ stammt. Unter vollkommener Konkurrenz (Unternehmen zahlen den Produktionsfaktoren exakt ihr Grenzprodukt) entspricht $\alpha$ dem \textbf{Kapitalanteil} am Volkseinkommen und $(1-\alpha)$ dem \textbf{Lohnanteil}. Da sich die Exponenten zu 1 addieren ($\alpha + 1 - \alpha = 1$), weist die Funktion \textit{konstante Skalenerträge} auf: Verdoppelt man Maschinen und Arbeiter, verdoppelt sich exakt der Output.
+
+\subsection*{Diskrete Wachstumsraten und technologische Entwicklung}
+Bevölkerung und Technologie sind nicht starr, sondern wachsen in diskreten Zeitschritten ($t \to t+1$) mit den Raten $g_N$ und $g_A$:
+\begin{align}
+	A_{t+1} &= (1 + g_A) \cdot A_t \quad \text{und} \quad N_{t+1} = (1 + g_N) \cdot N_t 
+\end{align}
+
+Wir verwenden diese um später den Steady State berechnen zu können.
+
+\subsection*{Skalierung: Per Capita vs. Per Effective Capita}
+Da Bevölkerung ($N$) und Technologie ($A$) durch diese Raten unendlich wachsen, würden auch Output ($Y$) und Kapital ($K$) ins Unendliche wachsen. Ein Steady State, "eine größe wächst nicht mehr" könnte so nicht berechnen werden. Wir müssen die Variablen daher skalieren:
+\begin{itemize}
+    \item \textbf{Per Capita (Pro Kopf, $\tilde{y}_t = Y_t/N_t$):} Der tatsächliche Lebensstandard der Menschen. Diese Größe wächst im Modell stetig an, durch die jedoch exogene Wachstumsrate $g_A$. Wir gehen nicht genau ein warum das so ist. Siehe Vorlesung.
+    \item \textbf{Per Effective Capita (Pro effektiver Arbeit, $y_t = Y_t/(A_t N_t)$):} Hierbei teilen wir durch die mit Technologie gewichtete Arbeit. Nur diese mathematisch transformierte Größe strebt in der langen Frist einem fixen Wert zu. Inuitiv macht das sinn, denn die exogene wachstumsmacine $g_A$ und $g_N$ ist damit korrigiert worden. Es kann also nur mehr $y_t$ durch Kapitalakkumulation wachsen. Dies hört aber irgendwann auf, denn wir haben einen abnehmenden Grenznutzen $\frac{\partial Y_t}{\partial K_t} > 0$ aber $\frac{\partial^2 Y_t}{\partial K_t^2} < 0$. Der nutzen einer Maschine ist groß wenn wir keine hatten. Wenn wir 1000 haben ist die 1001 nicht mehr so nützlich,aber dennoch nützlich. Wir gehen nicht genau ein warum das so ist. Siehe Vorlesung. Hier die Fakten $\sim y_t = \frac{Y_t\uparrow}{A_t\uparrow \cdot N_t\uparrow}$ denn $g_y = 0, g_Y = g_A + g_N, g_{\tilde{y}} = g_A$. Wir notieren diese skalierten Größen mit Kleinbuchstaben und unterscheiden zwischen effective Capita $y_t$ und $k_t = \frac{K_t}{A_t N_t}$ und per Capita mit einem Kleinbuchstaben aber mit einer Tilde drüber $\tilde{k_t} = \frac{K_t}{N_t}$.
+\end{itemize}
+
+\subsection*{Schritt-für-Schritt Herleitung der Law of Motion der Kapitals}
+Jetzt wollen wir berechnen, wie sich das Kapital pro effektiver Arbeit von heute auf morgen verändert ($\Delta k_{t+1} = k_{t+1} - k_t$). 
+
+Wir starten mit Gleichung (\ref{eq:k_acc}) und setzen $I_t = s Y_t$ ein:
+\begin{align*}
+    K_{t+1} &= (1-\delta)K_t + s Y_t
+\end{align*}
+
+Um $k_{t+1}$ zu erhalten, müssen wir die Gleichung durch die effektive Arbeit der \textit{nächsten} Periode ($A_{t+1} N_{t+1}$) dividieren:
+\begin{align*}
+    k_{t+1} &= \frac{K_{t+1}}{A_{t+1} N_{t+1}} = \frac{(1-\delta)K_t + s Y_t}{A_{t+1} N_{t+1}}
+\end{align*}
+
+Im Zähler stehen Variablen von heute ($t$), im Nenner von morgen ($t+1$). Wir können $\frac{K_t}{A_{t+1} N_{t+1}}$ nicht einfach als $k_t$ bezeichnen. Wir müssen den Nenner mit Hilfe unserer Wachstumsraten (\ref{eq:tech}, \ref{eq:pop}) in die Gegenwart ''zurückrechnen'':
+
+\begin{align*}
+    	k_{t+1} &= \frac{(1-\delta)K_t + s Y_t}{A_t(1+g_A) \cdot N_t(1+g_N)} = \frac{1-\delta}{(1+g_A)(1+g_N)} \underbrace{\frac{K_t}{A_t N_t}}_{=\,k_t} + \frac{s}{(1+g_A)(1+g_N)} \underbrace{\frac{Y_t}{A_t N_t}}_{=\,y_t}\\
+	k_{t+1} &= \frac{1-\delta}{(1+g_A)(1+g_N)} k_t + \frac{s}{(1+g_A)(1+g_N)} y_t
+\end{align*}
+
+Um die Veränderung $\Delta k_{t+1} = k_{t+1} - k_t$ zu berechnen, multiplizieren wir zunächst $(1-\delta)k_t$ im Zähler aus und trennen die Brüche:
+\begin{align*}
+	k_{t+1} &= \frac{1}{(1+g_A)(1+g_N)} k_t - \frac{\delta}{(1+g_A)(1+g_N)} k_t + \frac{s}{(1+g_A)(1+g_N)} y_t 
+\end{align*}
+Nun ziehen wir auf beiden Seiten $k_t$ ab. Damit wir die rechte Seite zusammenfassen können, erweitern wir das abgezogene $k_t$ direkt mit dem gemeinsamen Nenner:
+\begin{align*}
+	k_{t+1} - k_t &= \frac{1}{(1+g_A)(1+g_N)} k_t - \underbrace{k_t \frac{(1+g_A)(1+g_N)}{(1+g_A)(1+g_N)}}_{=\,k_t} - \frac{\delta}{(1+g_A)(1+g_N)} k_t + \frac{s}{(1+g_A)(1+g_N)} y_t 
+\end{align*}
+Wir schreiben alles auf einen gemeinsamen Bruchstrich:
+\begin{align*}
+	\Delta k_{t+1} &= \frac{k_t - k_t(1+g_A)(1+g_N) - \delta k_t + s y_t}{(1+g_A)(1+g_N)} 
+\end{align*}
+Wir multiplizieren die Klammer aus: $(1+g_A)(1+g_N) = 1 + g_A + g_N + g_A g_N$ und setzen sie ein:
+\begin{align*}
+	\Delta k_{t+1} &= \frac{k_t - k_t(1 + g_A + g_N + g_A g_N) - \delta k_t + s y_t}{(1+g_A)(1+g_N)} \\
+	\Delta k_{t+1} &= \frac{k_t - k_t - g_A k_t - g_N k_t - g_A g_N k_t - \delta k_t + s y_t}{(1+g_A)(1+g_N)} 
+\end{align*}
+Das positive und negative $k_t$ heben sich exakt auf. Wir klammern $-k_t$ bei den verbleibenden Termen aus und ordnen um:
+\begin{align*}
+	\Delta k_{t+1} &= \frac{s y_t - (\delta + g_A + g_N + g_A g_N)k_t}{(1+g_A)(1+g_N)} 
+\end{align*}
+\textbf{Approximation:} Da das Produkt zweier sehr kleiner Wachstumsraten ($g_A \cdot g_N$) verschwindend gering ist, setzen wir $g_A g_N \approx 0$. Zudem liegt der Nenner $(1+g_A)(1+g_N)$ bei kleinen Wachstumsraten extrem nah an $1$, weshalb wir ihn im Nenner weglassen. Im Zähler ist er jedoch wichtig da er direkt Einfluss auf $k_t$ hat. 
+\begin{align*}
+	\Delta k_{t+1} &\approx s y_t - (\delta + g_A + g_N)k_t
+\end{align*}
+
+Anmerkung: Wenn wir keine Diskreten Wachstunsraten verwenden sondern kontinuierliche sparen wir uns diese Approximationen und es kommt durch die Ableitungsregeln die Wachstumsraten ins Spiel. Es kommt dabei genau $\Delta k_t = s y_t - (\delta + g_A + g_N)k_t$ raus. Deshalb können wir quasi dort hinsteuern in unserem diskreten Fall mit händewinkenden Argumenten wie ''Das ist ja klein lassen wir es weg''.
+
+Wir haben aber immer noch nicht unser Ziel erreich $y_t$ mit $k_t$ zu ersetzen. Wir schauen uns daher nochmal die Produktionsfunktion $F(K_t, A_t\cdot N_t)$ an und formen diese auf eine per effective capita Produktionsfunktion $f(k_t,1) \equiv f(k_t)$um.
+
+\begin{align}
+	Y_t &= F(K_t, A_t \cdot N_t) = K_t^\alpha (A_t \cdot N_t)^{1-\alpha} \text{dividiere durch $N_t$}\\
+	y_t &= (\frac{K_t}{A_t N_t})^\alpha \\
+	y_t &= k_t^\alpha
+\end{align}
+
+Eingesetzt ergibt es nun 
+\begin{align}
+	\Delta k_{t+1} = s k_t^\alpha - (\delta + g_A + g_N)k_t
+\end{align}
+
+Die Kapitalintensität $k_t$ wächst nur dann, wenn die tatsächlichen neuen Investitionen ($s y_t$) größer sind als das, was abfließt. Dieser Abfluss ($(\delta + g_A + g_N)k_t$) nennt sich \textbf{Break-Even-Investition}. Es ist exakt die Menge an Kapital, die gebaut werden muss, um kaputte Maschinen zu ersetzen ($\delta$), neue Arbeiter auszustatten ($g_N$) und das Kapital an die gestiegene technologische Effizienz anzupassen ($g_A$).
+
+\subsection*{Der Steady State}
+Ein \textbf{Steady State} ist erreicht, wenn $\Delta k_t = 0$ für alle zukünftigen $t$. Das bedeutet, es wird exakt so viel neu investiert, wie durch die Break-Even-Investitionen benötigt wird. Wir kennzeichnen die Steady-State-Größen mit einem Stern $(.)^*$:
+\begin{align*}
+    	\Delta k_{t+1} &= k_{t+1} - k_t = 0 \implies 0 = s (k^*)^\alpha - (\delta + g_A + g_N)k^* \implies s (k^*)^\alpha = (\delta + g_N + g_A) k^* \implies  \\ 
+	\frac{s}{(\delta + g_N + g_A)} &= \frac{k^*}{(k^*)^\alpha}  \implies \frac{s}{(\delta + g_N + g_A)} =(k^*)^{1-\alpha} \implies 
+	k^* = \left( \frac{s}{\delta + g_N + g_A} \right)^{\frac{1}{1-\alpha}}
+\end{align*}
+
+weiters wollen wir auch über $y^*$ sprechen. Wir verwenden dazu $y_t=k_t^\alpha$ um folgendes zu erhalten.
+\begin{align*}
+	y^* &= \left[\left( \frac{s}{\delta + g_N + g_A} \right)^{\frac{1}{1-\alpha}}\right]^\alpha\\
+	y^* &= \left( \frac{s}{\delta + g_N + g_A} \right)^{\frac{\alpha}{1-\alpha}}
+\end{align*}
+
+\subsection*{Der Balanced Growth Path}
+Ein Balanced Growth Path (BGP) ist makroökonomisch dadurch definiert, dass alle aggregierten Hauptvariablen einer Volkswirtschaft (Output $Y_t$, Kapital $K_t$, Konsum $C_t$) über die Zeit mit einer konstanten Rate wachsen. Im Solow-Modell gilt dabei folgende Schlussfolgerung. Erreichen wir den Steady States folgt, dass sich die Wirtschaft auf einem BGP befindet.
+\begin{itemize}
+    \item Der \textbf{Steady State} beschreibt ein mathematisches Konstrukt um es in eine Grafik packen zu können. Siehe später. Die künstlich \textit{skalierten} Variablen pro effektiver Arbeit ($k=K/AN$ und $y=Y/AN$) verändern sich nicht mehr und kommen an einem Ruhepunkt an.
+    \item Der \textbf{BGP} beschreibt den Wachstumspfad der Ökonomie von den ''echten'' Variablen $\hat{y_t}$ und $Y_t$. Wenn der Bruch $Y_t/(A_t N_t)$ konstant bleibt (bei $y^*$), muss der Zähler $Y_t$ mit derselben Rate wachsen wie der Nenner ($A_t N_t$). Daraus folgt, dass $Y_t$ und $K_t$ auf dem BGP mit der konstanten Rate $g_A + g_N$ wachsen.
+\end{itemize}
+
+Ein weiteres zentrales Merkmal des BGP ist, dass das aggregierte Kapital-Output-Verhältnis ($K_t/Y_t$) konstant bleibt. Für den Wohlstand der Bevölkerung bedeutet der BGP, die tatsächlichen Pro-Kopf-Größen (der Lebensstandard $Y_t/N_t$ und die Kapitalausstattung $K_t/N_t$) wachsen stetig und balanciert mit der Rate des technologischen Fortschritts $g_A$ in aller Ewigkeit.
+
+Problematische Interpretationen: Schauen wir uns die Formel des outputs in steady-state an. Wenn die Technologie schneller wächst ($g_A \uparrow$), wird der Nenner größer. Folglich sinken das Steady-State Kapital ($k^*$) und der Output pro effektiver Arbeit ($y^*$). Führt besserer technologischer Fortschritt zu einer ärmeren Wirtschaft? \textbf{Nein!} Wir dürfen nicht vergessen, dass $y^*$ eine künstlich skalierte Größe ist ($y = Y/(A N)$). Wenn $g_A$ steigt, wächst der Nenner in unserer Skalierung schneller, als wir physisches Kapital nachbauen können; daher fällt der Bruch $y^*$. Das tatsächliche, für die Menschen relevante Einkommen ($Y_t/N_t = y^* \cdot A_t$) wächst nun aber wege $A_t$ auf dem BGP jedes Jahr exponentiell stärker als zuvor. Die Menschen erhalten also mehr Wohlstand, nicht weniger.
+
+\subsection*{Die Goldene Regel der Kapitalakkumulation (Zwei Herleitungen)}
+Kapital ist kein Selbstzweck. Das Ziel einer Volkswirtschaft ist es, den \textbf{Konsum} der Haushalte zu maximieren. Im Steady State teilt sich das Einkommen in Konsum und notwendige Break-Even-Investitionen auf:
+\begin{align*}
+    y^* &= c^* + i^* \implies c^* = \underbrace{f(k^*)}_{\text{Was produziert wird}} - \underbrace{(\delta + g_N + g_A)k^*}_{\text{Was zwingend reinvestiert werden muss}}
+\end{align*}
+Wir suchen nun jene Sparquote ($s^{**}$), die genau jenen Kapitalstock ($k^{**}$) erzeugt, bei dem der Konsum ($c^*$) maximal wird. Es gibt zwei Wege, dies zu beweisen:
+
+\textbf{Variante 1: Marginal In = Marginal Out (Optimierung nach $k^*$):}\\
+Wir leiten die Konsumfunktion nach dem Kapital ab und setzen sie null:
+\begin{align*}
+    \frac{\partial c^*}{\partial k^*} &= f'(k^*) - (\delta + g_N + g_A) = 0 \implies \underbrace{MPK}_{\text{Marginal In}} = \underbrace{\delta + g_N + g_A}_{\text{Marginal Out}}
+\end{align*}
+Setzen wir die Ableitung der Cobb-Douglas Funktion $MPK = \alpha (k^*)^{\alpha-1}$ ein, folgt:
+\begin{align}
+    \alpha (k^{**})^{\alpha-1} &= \delta + g_N + g_A \quad \Big| \cdot k^{**} \nonumber \\
+    \alpha (k^{**})^\alpha &= (\delta + g_N + g_A)k^{**} \label{eq:gr1}
+\end{align}
+Da im Steady State \textit{immer} gelten muss, dass die Ersparnis den Break-Even-Investitionen entspricht ($s^{**} (k^{**})^\alpha = (\delta + g_N + g_A)k^{**}$), liefert der Koeffizientenvergleich zwingend: $\mathbf{s^{**} = \alpha}$.
+
+\textbf{Variante 2: Direkte algebraische Maximierung (Ableitung nach $s$):}\\
+Inuitiver als Variatne 1, aber arbeitsintensiver. Wir suchen jenen Konsum im steady-state $c^*$, welcher durch $s$ maximiert wird. Wir wollen also $\frac{\partial c^*}{\partial s}$ und wollen es gleich der Null setzen $\frac{\partial c^*}{\partial s}\overset{!}{=}0$. Wir wissen, dass sich der Konsum im Steady State aus der Konsumquote $(1-s)$ und dem Output $y^*$ zusammensetzt: $c^* = (1-s)y^*$. Setzen wir unseren zuvor berechneten Ausdruck für $y^*$ ein, erhalten wir den Konsum als direkte Funktion der Sparquote $s$:
+\begin{align*}
+    y^* &= \left( \frac{s}{\delta + g_N + g_A} \right)^{\frac{\alpha}{1-\alpha}} = s^{\frac{\alpha}{1-\alpha}} \cdot \underbrace{\left( \frac{1}{\delta + g_N + g_A} \right)^{\frac{\alpha}{1-\alpha}}}_{\text{Konstante } \Omega} \\
+    c^*(s) &= (1-s) \cdot s^{\frac{\alpha}{1-\alpha}} \cdot \Omega
+\end{align*}
+Um den konsummaximierenden Wert für $s$ zu finden, leiten wir diese Funktion mithilfe der Produktregel nach $s$ ab und setzen sie null. Der konstante Term $\Omega$ bleibt als Faktor einfach stehen:
+\begin{align*}
+    \frac{\partial c^*}{\partial s} &= \left[ -1 \cdot s^{\frac{\alpha}{1-\alpha}} + (1-s) \cdot \frac{\alpha}{1-\alpha} s^{\left(\frac{\alpha}{1-\alpha} - 1\right)} \right] \cdot \Omega = 0
+\end{align*}
+Da die Konstante $\Omega > 0$ ist, können wir die Gleichung durch $\Omega$ dividieren. Wir bringen den negativen Term auf die rechte Seite:
+\begin{align*}
+    (1-s) \cdot \frac{\alpha}{1-\alpha} s^{\left(\frac{\alpha}{1-\alpha} - 1\right)} &= s^{\frac{\alpha}{1-\alpha}}
+\end{align*}
+Wir dividieren beide Seiten durch den Term $s^{\left(\frac{\alpha}{1-\alpha} - 1\right)}$. Durch die Potenzgesetze ($\frac{x^a}{x^{a-1}} = x^1$) vereinfacht sich dies drastisch zu:
+\begin{align*}
+    (1-s) \cdot \frac{\alpha}{1-\alpha} &= s^1
+\end{align*}
+Wir multiplizieren mit dem Nenner $(1-\alpha)$ und multiplizieren die Klammern aus:
+\begin{align*}
+    (1-s) \cdot \alpha &= s \cdot (1-\alpha) \\
+    \alpha - s\alpha &= s - s\alpha
+\end{align*}
+Wir addieren $+ s\alpha$ auf beiden Seiten. Das brillante Resultat der Goldenen Regel bleibt stehen:
+\begin{align*}
+    \mathbf{\alpha = s^{**}}
+\end{align*}
+
+\subsection*{Grafische Analyse des Steady States und der Goldenen Regel}
+\begin{center}
+\begin{tikzpicture}[scale=0.75, every node/.style={font=\small}]
+    % PANEL 1: Standard Steady State (Suboptimal)
+    \begin{scope}[xshift=0cm]
+        \draw[<->, thick] (0,9) node[left] {$y, sy$} -- (0,0) -- (10,0) node[right] {$k$};
+        
+        \draw[domain=0:8.5, samples=100, blue, thick] plot (\x, {3*sqrt(\x)}) node[right] {$y = f(k)$};
+        \draw[domain=0:8.5, samples=100, blue!60!cyan, thick] plot (\x, {1.2*sqrt(\x)}) node[right] {$s \cdot y$};
+        \draw[domain=0:8.5, red, thick] plot (\x, {0.5*\x}) node[right] {$(\delta + g_N + g_A)k$};
+        
+        \coordinate (SS) at (5.76, 2.88);
+        \coordinate (Y_SS) at (5.76, 7.2);
+        
+        \fill (SS) circle (2pt);
+        \fill (Y_SS) circle (2pt);
+        
+        \draw[dotted, gray, thick] (Y_SS) -- (5.76,0) node[below] {$k^*$};
+        \draw[dotted, gray, thick] (Y_SS) -- (0,7.2) node[left] {$y^*$};
+        \draw[dotted, gray, thick] (SS) -- (0,2.88) node[left] {$i^*$};
+        
+        \draw[<->, orange, thick] (5.86, 2.88) -- (5.86, 7.2) node[midway, right] {$c^*$};
+        \draw[<->, blue!60!cyan, thick] (5.86,0) -- (5.86, 2.88) node[midway, right] {$s*y^*=\text{steady-state savings}$};
+        \draw[<->, blue, thick] (5.66,0) -- (5.66, 7.2) node[midway, left] {$y^*$};
+        
+        \node[above, font=\bfseries] at (4.5,9) {Der Steady State im Solow-Modell};
+    \end{scope}
+
+    % PANEL 2: Golden Rule (Konsummaximierend)
+    \begin{scope}[xshift=11.5cm]
+        \draw[<->, thick] (0,9) node[left] {$y, sy$} -- (0,0) -- (10,0) node[right] {$k$};
+        
+        \draw[domain=0:9.5, samples=100, blue, thick] plot (\x, {3*sqrt(\x)}) node[right] {$y = f(k)$};
+        \draw[domain=0:9.5, red, thick] plot (\x, {0.5*\x}) node[above] {$(\delta + g_N + g_A)k$};
+        
+        % Golden Rule Tangente: y = 0.5k + 4.5
+        \draw[domain=3:9.5, orange, thick, dashed] plot (\x, {0.5*\x + 4.5}) node[right] {$MPK$};
+        
+        % Golden Rule SS curve: sy = 1.5 * sqrt(k)
+        \draw[domain=0:9.5, samples=100, blue!60!cyan, thick, dashed] plot (\x, {1.5*sqrt(\x)}) node[right] {$s^{**} \cdot y$};
+        
+        \coordinate (SS2) at (9, 4.5); 
+        \coordinate (Y_SS2) at (9, 9);
+        
+        \fill (SS2) circle (2pt);
+        \fill (Y_SS2) circle (2pt);
+        
+        \draw[dotted, gray, thick] (Y_SS2) -- (9,0) node[below] {$k^{**}$};
+        \draw[<->, orange, thick] (9, 4.5) -- (9, 9) node[midway, left] {$c^{**}$};
+        
+        \node[above, font=\bfseries] at (4.5,9) {Maximierung des Konsums (Golden Rule)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Grafisch wird die Goldene Regel dort erreicht, wo die Tangente an die Produktionsfunktion $f(k)$ exakt parallel zur Geraden der Break-Even-Investitionen $(\delta + g_N + g_A)k$ verläuft. Dies ist der Punkt, an dem der vertikale Abstand zwischen dem produzierten Output und dem notwendigen Kapitalbedarf am größten ist. Da dieser Abstand exakt dem Konsum entspricht, wird hier der Steady-State-Konsum maximiert ($c^{**}$). An dieser Stelle gleicht der marginale Ertrag einer zusätzlichen Einheit Kapital ($MPK$) exakt ihren marginalen Kosten ($\delta + g_N + g_A$).
+
+Wir stellen noch zusätzlich den Konsum im steady-state $c^*$ in Abhängigkeit der sparrate $s$ dar. Die Funktion ist folgende.
+\begin{align*}
+    c^*(s) &= (1-s)\cdot s^{\frac{\alpha}{1-\alpha}} \cdot \left( \frac{1}{\delta + g_N + g_A} \right)^{\frac{\alpha}{1-\alpha}} \\
+\end{align*}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+    
+    % Achsen
+    \draw[<->, thick] (0, 6) node[left] {$c^*(s)$} -- (0,0) -- (11,0) node[right] {Sparquote $s$};
+    
+    % Markierungen an der x-Achse (skaliert mit Faktor 10)
+    \draw[thick] (10, 0.15) -- (10, -0.15) node[below] {$s=1$};
+    \node[below left] at (0,0) {$s=0$};
+    
+    % Die Konsumfunktion c*(s) = (1-s) * sqrt(s)
+    % Für die visuelle Darstellung verwenden wir a = 1/3 (-> a/(1-a) = 0.5) und Omega = 1
+    % Um die x-Achse auf 10 cm zu strecken, ersetzen wir s durch (\x/10)
+    % Die y-Achse wird zur besseren Sichtbarkeit mit dem Faktor 13 gestreckt
+    \draw[domain=0:10, samples=100, blue, thick] plot (\x, {13 * (1 - \x/10) * sqrt(\x/10)});
+    
+    % Beschriftung der Kurve
+    \node[blue, right] at (5.5, 4.5) {$c^*(s) = (1-s) \cdot s^{\frac{\alpha}{1-\alpha}} \cdot \left( \frac{1}{\delta + g_N + g_A} \right)^{\frac{\alpha}{1-\alpha}}$};
+    
+    % Das Maximum berechnen (s = a = 1/3)
+    % x_max = 10 * (1/3) = 3.333
+    % y_max = 13 * (2/3) * sqrt(1/3) = 13 * 0.666 * 0.577 = 5.004
+    \coordinate (Max) at (3.333, 5.004);
+    
+    % Punkt des Maximums
+    \fill[red] (Max) circle (2.5pt);
+    
+    % Hilfslinien zum Maximum
+    \draw[dotted, gray, thick] (Max) -- (3.333, 0) node[below, text=red, font=\bfseries] {$s^{**} = \alpha$};
+    \draw[dotted, gray, thick] (Max) -- (0, 5.004) node[left, text=red, font=\bfseries] {$c^{**}$};
+    
+    % Erklärungs-Textbox im Diagramm
+    \node[draw, fill=white, align=left, text width=5cm] at (13.5, 2.0) {
+        \textbf{Die Goldene Regel:}\\
+        Die Nullstelle der 1. Ableitung\\
+        $\frac{\partial c^*}{\partial s} = 0$\\ 
+        befindet sich am Hochpunkt. Dort gilt $\alpha = s^{**}$.
+    };
+
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section*{Teil II: Lösungen zu Aufgabenblatt 9}
+
+% =======================================================================
+\subsection*{Beispiel 1.1}
+% =======================================================================
+\textbf{(a) Konstante Skalenerträge:}\\
+Eine Produktionsfunktion weist konstante Skalenerträge auf, wenn sich bei einer Multiplikation aller Inputs mit einem Faktor $x$ auch der Output um exakt diesen Faktor $x$ erhöht. Die Produktionsfunktion lautet $Y=K^{\alpha}N^{1-\alpha}$ wobei $\alpha=1/4$. Wir multiplizieren beide Inputs mit $x$:
+\begin{align*}
+    Y &= (x \cdot K)^{\alpha} (x \cdot N)^{1-\alpha} \\
+      &= x^{\alpha} K^{\alpha} x^{1-\alpha} N^{1-\alpha} \\
+      &= x^{\alpha + 1 - \alpha} K^{\alpha} N^{1-\alpha} \\
+      &= x \left( K^{\alpha} N^{1-\alpha} \right) = x \cdot Y
+\end{align*}
+Da der Output exakt um den Faktor $x$ steigt, liegen konstante Skalenerträge vor. Dies ist generell immer dann der Fall, wenn sich die Exponenten auf 1 addieren.
+
+\textbf{(b) Grenzprodukt des Kapitals:}\\
+Das Grenzprodukt zeigt, wie sich die Produktion ändert, wenn das Kapital bei konstanter Arbeit um eine marginale Einheit erhöht wird.
+\begin{align*}
+    MPK = \frac{\partial Y}{\partial K} = \alpha K^{\alpha-1} N^{1-\alpha} > 0 \quad \text{(da $\alpha > 0$)}
+\end{align*}
+Das MPK ist positiv, der Output steigt also für jede zusätzliche Einheit Kapital. Die zweite Ableitung zeigt das Verhalten des Grenzprodukts:
+\begin{align*}
+    \frac{\partial^2 Y}{\partial K^2} = \alpha(\alpha-1) K^{\alpha-2} N^{1-\alpha} < 0 \quad \text{(da $0 < \alpha < 1$)}
+\end{align*}
+Da die zweite Ableitung negativ ist, fällt der Anstieg mit steigendem Kapital (Gesetz des abnehmenden Grenzprodukts).
+
+\textbf{(c) Grenzprodukt der Arbeit:}\\
+Analog zum Kapital berechnen wir die Ableitung nach der Arbeit ($N$):
+\begin{align*}
+    MPN = \frac{\partial Y}{\partial N} = K^{\alpha}(1-\alpha) N^{-\alpha} > 0
+\end{align*}
+Das MPN ist positiv, fällt jedoch ebenfalls (die zweite Ableitung wäre negativ) mit steigender Arbeitsleistung.
+
+\textbf{(d) Beziehung Output pro Arbeiter und Kapital pro Arbeiter:}\\
+Durch die Division der gesamten Produktionsfunktion durch $N$ erhalten wir die pro-Kopf Größen:
+\begin{align*}
+    \frac{Y}{N} &= \frac{K^{\alpha} N^{1-\alpha}}{N} = K^{\alpha} N^{1-\alpha} N^{-1} = K^{\alpha} N^{-\alpha} = \frac{K^\alpha}{N^\alpha} = \left( \frac{K}{N} \right)^\alpha
+\end{align*}
+
+\textbf{(e \& f) Steady-State für Kapital und Output:}\\
+Im Steady State muss gelten, dass die Ersparnis exakt den Break-Even-Investitionen entspricht:
+\begin{align*}
+    s \left( \frac{K}{N} \right)^\alpha &= (\delta + g_N) \frac{K}{N} \\
+    \left( \frac{K}{N} \right)^{1-\alpha} &= \frac{s}{\delta + g_N} \implies \left( \frac{K}{N} \right)^* = \left( \frac{s}{\delta + g_N} \right)^{\frac{1}{1-\alpha}} \\
+    \left( \frac{Y}{N} \right)^* &= \left( \left( \frac{s}{\delta + g_N} \right)^{\frac{1}{1-\alpha}} \right)^\alpha = \left( \frac{s}{\delta + g_N} \right)^{\frac{\alpha}{1-\alpha}}
+\end{align*}
+
+\textbf{(g) Numerische Berechnung:}\\
+Gegeben sind $\alpha = 1/4 \implies \alpha/(1-\alpha) = (1/4)/(3/4) = 1/3$. Sowie $\delta = 0.1$, $g_N = 0$, $s = 0.3$.
+\begin{align*}
+    \left( \frac{Y}{N} \right)^* = \left( \frac{0.3}{0.1} \right)^{1/3} = 3^{1/3} \approx 1.44 \text{ GE}
+\end{align*}
+Der Output pro Arbeiter im Steady State beträgt 1,44 Geldeinheiten (GE).
+
+% =======================================================================
+\subsection*{Beispiel 1.2}
+% =======================================================================
+Gegeben ist $Y=K^{1/3}(AN)^{2/3}$ mit $s=0.16$, $\delta=0.08$, $g_N=0.03$, $g_A=0.05$.
+
+\textbf{(a) Produktionsfunktion pro effektiver Arbeit:}\\
+Wir dividieren die Funktion durch $AN$:
+\begin{align*}
+    \frac{Y}{AN} = \frac{K^{1/3}(AN)^{2/3}}{AN} = \left( \frac{K}{AN} \right)^{1/3} \implies y = k^{1/3}
+\end{align*}
+
+\textbf{(b) Steady-State Werte:}\\
+Die Bedingung lautet Ersparnis gleich Break-Even-Investition: $sy = (\delta + g_N + g_A)k$.
+\begin{align*}
+    0.16 \cdot k^{1/3} &= (0.08 + 0.03 + 0.05)k \\
+    0.16 \cdot k^{1/3} &= 0.16 \cdot k \implies k^{2/3} = 1 \implies k^* = 1 \text{ GE} \\
+    y^* &= (1)^{1/3} = 1 \text{ GE}
+\end{align*}
+(i) Kapital pro effektiver Arbeit: 1 GE. \\
+(ii) Output pro effektiver Arbeit: 1 GE.\\
+(iii) Wachstumsrate von $Y/(AN)$: Im Steady State ist diese Variable konstant, die Rate ist also 0\%.\\
+(iv) Wachstumsrate von $Y/N$: Wächst auf dem Balanced Growth Path mit der Rate des technologischen Fortschritts $g_A = 5\%$.\\
+(v) Wachstumsrate von $Y$: Wächst mit der kombinierten Rate $g_A + g_N = 5\% + 3\% = 8\%$.
+
+% =======================================================================
+\subsection*{Beispiel 1.3}
+% =======================================================================
+Gleiche Produktionsfunktion wie in 1.2, aber $y^* = 0.8$.
+
+\textbf{(a) Berechnung der Sparquote:}\\
+Zunächst berechnen wir das zugehörige $k^*$, das diesen Output erzeugt:
+\begin{align*}
+    y^* = (k^*)^{1/3} \implies 0.8 = (k^*)^{1/3} \implies k^* = 0.8^3 = 0.512
+\end{align*}
+Aus der Steady-State Bedingung $sy^* = (\delta + g_N + g_A)k^*$ können wir die benötigte Sparquote isolieren:
+\begin{align*}
+    s = \frac{(\delta + g_N + g_A)k^*}{y^*} = \frac{(0.08 + 0.03 + 0.05) \cdot 0.512}{0.8} = \frac{0.16 \cdot 0.512}{0.8} = 0.1024 = 10.24\%
+\end{align*}
+
+\textbf{(b) Golden Rule Steady-State:}\\
+Die Bedingung zur Konsummaximierung lautet: $MPK = \delta + g_N + g_A$.
+\begin{align*}
+    \frac{1}{3} k^{-2/3} &= 0.16 \\
+    k^{-2/3} &= 0.48 \implies k^{**} = \left( \frac{1}{0.48} \right)^{3/2} \approx 3.007 \text{ GE}
+\end{align*}
+Damit dieser optimale Kapitalstock $k^{**}$ erreicht wird, muss die Sparquote der Goldenen Regel gelten. Wie in der Einleitung hergeleitet, entspricht diese exakt dem Kapitalanteil der Cobb-Douglas Funktion: $s^{**} = \alpha = 1/3 \approx 33.3\%$.
+
+% =======================================================================
+\subsection*{Beispiel 1.4}
+% =======================================================================
+Produktionsfunktion $Y=K^{\alpha}(AN)^{\beta}$, mit $\alpha=0.4$, konstante Skalenerträge ($\implies \beta = 0.6$). Gegeben sind $s=0.66, \delta=0.10, g_N=-0.01, g_A=0.02$.
+
+\textbf{(a) Steady-State:}
+\begin{align*}
+    k^* &= \left( \frac{s}{\delta + g_N + g_A} \right)^{\frac{1}{1-\alpha}} = \left( \frac{0.66}{0.10 - 0.01 + 0.02} \right)^{\frac{1}{0.6}} = \left( \frac{0.66}{0.11} \right)^{1.667} = 6^{1.667} \approx 19.81 \text{ GE}
+\end{align*}
+$y^* = (19.81)^{0.4} \approx 3.30$ GE.
+
+\textbf{(b) Verlangsamung des technologischen Fortschritts auf $g_A = 0.015$:}
+\begin{align*}
+    k^{*\prime} &= \left( \frac{0.66}{0.10 - 0.01 + 0.015} \right)^{\frac{1}{0.6}} = \left( \frac{0.66}{0.105} \right)^{1.667} \approx 21.41 \text{ GE}
+\end{align*}
+$y^{*\prime} = (21.41)^{0.4} \approx 3.41$ GE.\\
+Mit niedrigerem technologischen Fortschritt steigen die skalierten Größen $k^*$ und $y^*$. Das liegt daran, dass die effektiven Arbeitseinheiten nun langsamer wachsen. Dadurch wird das bereits gebildete physische Kapital pro effektiver Einheit weniger schnell "verwässert". Auch wenn die skalierte Variable $y^*$ steigt, wächst der tatsächliche Lebensstandard der Menschen ($Y/N$) in der langen Frist durch den geringeren technologischen Fortschritt nun deutlich langsamer.
+
+% =======================================================================
+\subsection*{Beispiel 1.5}
+% =======================================================================
+Produktionsfunktion $F(K,AN) = 4 K^{0.9} (AN)^{0.1}$, mit $s=0.05, \delta=0.07, g_N=0, g_A=0.03$.
+
+\textbf{(a) Differenzengleichung:}\\
+Nach Division durch $AN$ lautet die Funktion $y_t = 4k_t^{0.9}$. Die grundlegende Law of Motion der Kapitals ist $\Delta k_{t+1} = k_{t+1} - k_t = sy_t - (\delta + g_A + g_N)k_t$.
+\begin{align*}
+    k_{t+1} &= k_t + 0.05(4k_t^{0.9}) - (0.07 + 0.03 + 0)k_t \\
+    k_{t+1} &= k_t + 0.2 k_t^{0.9} - 0.1 k_t \\
+    k_{t+1} &= 0.2 k_t^{0.9} + 0.9 k_t
+\end{align*}
+Diese rekursive Differenzengleichung beschreibt exakt, wie sich das Kapital von heute auf morgen entwickelt.
+
+\textbf{(b) Gleichgewicht (Steady-State):}\\
+Im Gleichgewicht verändert sich das Kapital nicht mehr ($\Delta k = 0 \implies k_{t+1} = k_t$). Wir lösen die Gleichung nach $k_t$ auf:
+\begin{align*}
+    k_t &= 0.2 k_t^{0.9} + 0.9 k_t \\
+    0.1 k_t &= 0.2 k_t^{0.9} \\
+    k_t^{0.1} &= \frac{0.2}{0.1} = 2 \implies k^* = 2^{10} = 1024 \text{ GE}
+\end{align*}
+
+\textbf{(c) Dynamik mit Startwert $k(0) = 800$:}\\
+Wir setzen den Startwert iterativ in unsere Law of Motion der Kapitals aus (a) ein:
+\begin{align*}
+    k_1 &= 0.2(800)^{0.9} + 0.9(800) \approx 802.00 \text{ GE} \\
+    k_2 &= 0.2(802.00)^{0.9} + 0.9(802.00) \approx 803.98 \text{ GE} \\
+    k_3 &= 0.2(803.98)^{0.9} + 0.9(803.98) \approx 805.95 \text{ GE}
+\end{align*}
+Da wir mit $800$ unterhalb des Gleichgewichts von $1024$ starten, sind unsere tatsächlichen Investitionen größer als die Break-Even-Investitionen. Die Wirtschaft konvergiert über die Zeit schrittweise nach oben zum Steady-State.
+
+% =======================================================================
+\subsection*{Beispiel 2.1: Kaufkraftparitäten}
+% =======================================================================
+\textbf{(a) Vergleich über nominalen Wechselkurs:}\\
+Wir berechnen die Kosten des jeweiligen Warenkorbs in der lokalen Währung:
+\begin{itemize}
+    \item DE: $20 \cdot 4000 + 800 \cdot 500 = 480.000 \text{ EUR}$
+    \item US: $25 \cdot 4500 + 1200 \cdot 400 = 592.500 \text{ USD}$
+\end{itemize}
+Um die Werte vergleichen zu können, rechnen wir den US-Konsum mit dem aktuellen Finanzmarkt-Wechselkurs (1 EUR = 1.12 USD) in Euro um: $592.500 / 1.12 = 529.017,86 \text{ EUR}$.\\
+Das Verhältnis lautet: $480.000 / 529.017,86 = 0.9073$. \\
+\textit{Fazit:} Bewertet zum nominalen Wechselkurs ist der Konsum (Lebensstandard) in Deutschland scheinbar um 9,27\% niedriger als in den USA.
+
+\textbf{(b) Kaufkraftparitäten-Methode (PPP):}\\
+Oft sind Güter in anderen Ländern aber systematisch billiger oder teurer, was der Wechselkurs nicht widerspiegelt. Bei der PPP-Methode bewerten wir den \textit{amerikanischen} Warenkorb (Mengen) nun mit den \textit{deutschen} Preisen, um die reale Kaufkraft zu vergleichen:
+\begin{align*}
+    \text{US-Korb zu DE-Preisen} = 20 \cdot 4500 + 800 \cdot 400 = 410.000 \text{ EUR}
+\end{align*}
+Neues Verhältnis: $480.000 / 410.000 = 1.1707$. \\
+\textit{Fazit:} Wenn man die tatsächlichen Lebenserhaltungskosten bereinigt, können sich die Deutschen mit ihrem Budget real mehr leisten. Der Lebensstandard in Deutschland ist kaufkraftbereinigt um 17,07\% höher.
+
+\textbf{(c) Über-/Unterbewertung des US-Dollars:}\\
+Der implizite PPP-Wechselkurs ist der theoretische Wechselkurs, bei dem der Warenkorb in beiden Ländern exakt gleich viel kosten würde: $592.500 \text{ USD} / 410.000 \text{ EUR} = 1.4451 \text{ USD/EUR}$.\\
+Da dieser faire PPP-Kurs (1.4451) deutlich über dem nominalen Kurs am Finanzmarkt (1.12) liegt, ist der US-Dollar auf dem Finanzmarkt künstlich teuer (überbewertet).\\
+Berechnung in Prozent: $(1.4451 - 1.12) / 1.12 = 0.2903 = 29.03\%$. \\
+\textit{Fazit:} Der US-Dollar ist um 29,03\% überbewertet.
+
+\end{document}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geldmarkt</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>Der Geldmarkt</h1><span class="lektion">L03 · Blanchard Kap. 4 · Übung 3</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Die Geldnachfrage</h2>
+  <p class="frage">Vermögen kann als Geld (keine Zinsen) oder als Anleihen (Zins \(i\)) gehalten werden.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Verhaltensgleichung">
+      <ol class="herleitung">
+        <li>\(M^d = \$Y \, L(i)\), \(\;L'(i) < 0\)<span class="warum">\(\$Y = PY\): nominales Einkommen.</span></li>
+        <li data-s="1">\(\$Y \uparrow \Rightarrow M^d \uparrow\)<span class="warum">Mehr Transaktionen brauchen mehr Geld. Steigt \(\$Y\), verschiebt sich \(M^d\) nach rechts.</span></li>
+        <li data-s="2">\(i \uparrow \Rightarrow M^d \downarrow\)<span class="warum">\(i\) sind die Opportunitätskosten der Geldhaltung: Anleihen werden attraktiver. Bewegung entlang der Kurve.</span></li>
+        <li data-s="3">Beispiel: \(M^d = PY\,(0{,}3 - i)\)<span class="warum">Linear: Bei \(i = 0{,}3\) wird gar kein Geld mehr gehalten.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"M","y":"i","elemente":[
+        {"typ":"funktion","f":"8-0.8*x","von":0,"bis":10,"farbe":"lm","label":"Md"},
+        {"typ":"funktion","f":"9.6-0.8*x","von":2,"bis":10,"farbe":"is","label":"Md′ ($Y↑)","s":1},
+        {"typ":"pfeil","von":[5,4.2],"nach":[6.6,4.2],"farbe":"is","s":1}]}'></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Zinssteuerung</h2>
+  <p class="frage">Die Zentralbank legt den Zins \(\bar i\) fest und bedient jede Geldnachfrage.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"M","y":"i","elemente":[
+        {"typ":"funktion","f":"8-0.8*x","von":0,"bis":10,"farbe":"lm","label":"Md"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"akzent","label":"ī","labelbei":[9.2,4],"s":1},
+        {"typ":"punkt","p":[5,4],"farbe":"akzent","label":"A","lot":true,"xl":"M*","s":2},
+        {"typ":"linie","p":[[0,2.4],[10,2.4]],"farbe":"z","label":"ī′","labelbei":[9.2,2.4],"s":3},
+        {"typ":"punkt","p":[7,2.4],"farbe":"z","label":"B","lot":true,"xl":"M*′","s":3}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln">
+      <ol class="herleitung">
+        <li data-s="1">\(i = \bar i\)<span class="warum">Exogen, von der Zentralbank gesetzt: waagrecht.</span></li>
+        <li data-s="2">\(M^s = M^d = \$Y\,L(\bar i)\)<span class="warum">Die Geldmenge ist endogen: Sie passt sich der Nachfrage an.</span></li>
+        <li data-s="3">\(\bar i \downarrow \Rightarrow M \uparrow\)<span class="warum">Zinssenkung: Die Zentralbank kauft Anleihen (Offenmarktgeschäft) und erhöht so die Geldmenge.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Geldmengensteuerung</h2>
+  <p class="frage">Die Zentralbank legt die Geldmenge \(\bar M\) fest, der Zins bildet sich am Markt.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"M","y":"i","elemente":[
+        {"typ":"funktion","f":"8-0.8*x","von":0,"bis":10,"farbe":"lm","label":"Md"},
+        {"typ":"linie","p":[[5,0],[5,10]],"farbe":"akzent","label":"Ms","labelbei":[5,9.4],"s":1},
+        {"typ":"punkt","p":[5,4],"farbe":"akzent","label":"A","lot":true,"yl":"i*","s":2},
+        {"typ":"funktion","f":"10-0.8*x","von":0,"bis":10,"farbe":"is","label":"Md′","s":3},
+        {"typ":"punkt","p":[5,6],"farbe":"is","label":"B","lot":true,"yl":"i*′","s":3},
+        {"typ":"pfeil","von":[4.6,4.2],"nach":[4.6,5.8],"farbe":"is","s":3}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln">
+      <ol class="herleitung">
+        <li data-s="1">\(M^s = \bar M\)<span class="warum">Unabhängig von \(i\): senkrecht.</span></li>
+        <li data-s="2">\(\bar M = \$Y\,L(i)\;\Rightarrow\; i^*\)<span class="warum">Der Zins ist endogen.</span></li>
+        <li data-s="3">\(\$Y \uparrow\): \(M^d\) rechts, \(i\) steigt<span class="warum">Bei altem \(i\) wollen alle mehr Geld halten und verkaufen Anleihen → Anleihenpreis fällt → \(i\) steigt, bis \(M^d = \bar M\).</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Anleihenpreis und Zins</h2>
+  <p class="frage">Warum fällt der Zins, wenn die Zentralbank Anleihen kauft?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(i = \dfrac{100 - P_B}{P_B}\)<span class="warum">Einjährige Anleihe: zahlt in einem Jahr 100, kostet heute \(P_B\).</span></li>
+        <li data-s="1">\(P_B = \dfrac{100}{1 + i}\)<span class="warum">Nach \(P_B\) auflösen.</span></li>
+        <li data-s="2">Zentralbank kauft Anleihen → \(P_B \uparrow\) → \(i \downarrow\)<span class="warum">Mehr Nachfrage nach Anleihen erhöht ihren Preis. Gleichzeitig steigt die Geldmenge.</span></li>
+      </ol>
+      <div class="ergebnis" data-s="3">Expansive Geldpolitik = Kauf von Anleihen: \(M \uparrow\), \(P_B \uparrow\), \(i \downarrow\).</div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"i","y":"P_B","elemente":[
+        {"typ":"funktion","f":"9.5/(1+x*0.3)","von":0,"bis":10,"farbe":"lm","label":"P_B = 100/(1+i)"}]}'></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Rechenbeispiel: Geld oder Anleihen?</h2>
+  <p class="frage">Vermögen 1.000, Einkommen 500, \(M^d = PY\,(0{,}3 - i)\), \(P = 1\).</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Rechnung">
+      <ol class="herleitung">
+        <li>\(i = 10\,\%\): \(M^d = 500\,(0{,}3 - 0{,}1) = 100\)<span class="warum">Anleihen: \(B^d = 1.000 - 100 = 900\).</span></li>
+        <li data-s="1">\(i = 5\,\%\): \(M^d = 500\,(0{,}25) = 125\), \(B^d = 875\)<span class="warum">Geld halten wird billiger: Mehr Geld, weniger Anleihen.</span></li>
+        <li data-s="2">Vermögen 2.000, \(i = 10\,\%\): \(M^d = 100\), \(B^d = 1.900\)<span class="warum">\(M^d\) hängt vom Einkommen ab, nicht vom Vermögen.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Merkregel">
+      <ul>
+        <li>\(M^d\): Wie viel Geld brauche ich für Transaktionen? → Einkommen und Zins.</li>
+        <li>\(B^d = \text{Vermögen} - M^d\): der Rest.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

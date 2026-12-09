@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIP und Grundbegriffe</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>BIP und makroökonomische Grundbegriffe</h1><span class="lektion">L01 · Blanchard Kap. 1–2 · Übung 1</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Drei Wege zum BIP</h2>
+  <p class="frage">Sägewerk und Möbelproduzent: Alle drei Rechnungen müssen dasselbe ergeben.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Rechnung">
+      <ol class="herleitung">
+        <li><b>Entstehung (Endprodukte):</b> \(\text{BIP} = 2.000.000\)<span class="warum">Nur Endprodukte zählen. Das Holz ist ein Vorprodukt und steckt schon in den Möbeln.</span></li>
+        <li data-s="1"><b>Entstehung (Wertschöpfung):</b> \(600.000 + (2.000.000 - 600.000) = 2.000.000\)<span class="warum">Wertschöpfung = Umsatz − Vorleistungen, für jede Stufe.</span></li>
+        <li data-s="2"><b>Verteilung:</b> Löhne \(400.000 + 500.000\), Gewinne \(200.000 + 900.000\)<span class="warum">Gewinn = Umsatz − Löhne − Vorleistungen. Summe: \(900.000 + 1.100.000 = 2.000.000\).</span></li>
+        <li data-s="3"><b>Verwendung:</b> \(\text{BIP} = C + I + G + X - IM = 2.000.000\)<span class="warum">Hier kaufen nur Haushalte Möbel: \(C = 2.000.000\).</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Wirtschaftskreislauf">
+      <div class="graph" data-spec='{"ohneAchsen":true,"elemente":[
+        {"typ":"text","p":[1,8],"t":"Haushalte","farbe":"z"},
+        {"typ":"text","p":[6.6,8],"t":"Unternehmen","farbe":"lm"},
+        {"typ":"pfeil","von":[6.4,8.6],"nach":[3.3,8.6],"farbe":"lm"},
+        {"typ":"text","p":[3.6,9.1],"t":"Einkommen","klein":true},
+        {"typ":"pfeil","von":[3.3,7.4],"nach":[6.4,7.4],"farbe":"z"},
+        {"typ":"text","p":[3.6,6.6],"t":"Ausgaben","klein":true},
+        {"typ":"text","p":[0.6,3.6],"t":"Einkommen = Ausgaben = Produktion","klein":true}]}'></div>
+      <p>Jeder ausgegebene Euro ist für jemand anderen Einkommen. Darum stimmen die drei Rechnungen überein.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Nominales und reales BIP</h2>
+  <p class="frage">Ist die Wirtschaft gewachsen oder sind nur die Preise gestiegen?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Formeln">
+      <ol class="herleitung">
+        <li>\(\$Y_t = \sum_j P_{j,t}\, Q_{j,t}\)<span class="warum">Nominales BIP: Mengen mal Preise <b>desselben</b> Jahres.</span></li>
+        <li data-s="1">\(Y_t = \sum_j P_{j,0}\, Q_{j,t}\)<span class="warum">Reales BIP: Mengen mal Preise eines <b>Basisjahres</b> 0.</span></li>
+        <li data-s="2">\(P_t = \dfrac{\$Y_t}{Y_t}\)<span class="warum">BIP-Deflator: durchschnittliches Preisniveau, im Basisjahr = 1.</span></li>
+        <li data-s="3">\(\pi_t = \dfrac{P_t - P_{t-1}}{P_{t-1}}\)<span class="warum">Inflationsrate: Wachstumsrate des Preisniveaus.</span></li>
+        <li data-s="4">\(g_{Y,t} = \dfrac{Y_t - Y_{t-1}}{Y_{t-1}}\)<span class="warum">Wirtschaftswachstum: immer mit dem <b>realen</b> BIP rechnen.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Zahlenbeispiel">
+      <p>Ein Gut, Basisjahr 0:</p>
+      <ul>
+        <li>Jahr 0: \(Q = 10\), \(P = 2\) → \(\$Y = 20\), \(Y = 20\)</li>
+        <li>Jahr 1: \(Q = 11\), \(P = 2{,}2\) → \(\$Y = 24{,}2\), \(Y = 22\)</li>
+      </ul>
+      <p>Reales Wachstum 10 %, Deflator \(24{,}2/22 = 1{,}1\), also 10 % Inflation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Arbeitslosigkeit</h2>
+  <p class="frage">Wer zählt als arbeitslos?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Definitionen">
+      <ol class="herleitung">
+        <li>\(L = N + U\)<span class="warum">Erwerbspersonen = Beschäftigte + Arbeitslose.</span></li>
+        <li data-s="1">\(u = \dfrac{U}{L}\)<span class="warum">Arbeitslosenquote: Anteil der Arbeitslosen an den Erwerbspersonen.</span></li>
+        <li data-s="2">Arbeitslos = ohne Job <b>und</b> aktiv auf Arbeitssuche<span class="warum">Wer nicht sucht, gehört nicht zu \(L\) (nicht erwerbstätig).</span></li>
+        <li data-s="3">Entmutigte Arbeitskräfte senken \(u\)<span class="warum">Sie hören auf zu suchen: \(U\) und \(L\) sinken, die Lage wird aber nicht besser.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Ausblick">
+      <p>Die drei zentralen Größen des Kurses:</p>
+      <ul>
+        <li>Produktion \(Y\) (Gütermarkt, IS-LM)</li>
+        <li>Arbeitslosigkeit \(u\) (Arbeitsmarkt)</li>
+        <li>Inflation \(\pi\) (Phillipskurve)</li>
+      </ul>
+      <p>Kurze Frist: Nachfrage bestimmt \(Y\). Mittlere Frist: Rückkehr zum Produktionspotenzial. Lange Frist: Wachstum (Solow).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

@@ -1,0 +1,560 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{tikz} 
+\usetikzlibrary{arrows,calc,intersections}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Musterlösung: Aufgabenblatt 5}\\
+PS Einführung in die Makroökonomik}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+
+\section{Geldmengensteuerung}
+\subsection{LM-Kurve bei Geldmengensteuerung}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $i, M^d, Y$.\\
+\textbf{Exogen:} $\bar{M^s}, \bar{P}$.
+
+\textbf{(a) LM-Kurve der Geldmengensteuerung:}\\
+\textbf{Grafische Herleitung:}
+\begin{enumerate}
+\item \textit{Geldmarkt:} Ein Anstieg des realen Einkommens ($Y_1 > Y_0$) erhöht über die Einkommensreagibilität $l_Y$ die Geldnachfrage $M^d$.  Grafisch verschiebt sich die Kurve $M^d$ nach rechts/oben, da wir eine Variable ändern welche nicht in der $(M,i)$ Ebene auf den Achsen eingezeichnet ist. Da die Geldmenge $\bar{M^s}$ fixiert ist, entsteht ein Nachfrageüberschuss. Um das Gleichgewicht wiederherzustellen, muss der Zins $i$ steigen. Dies reduziert über die Zinsreagibilität $l_i$ die Geldnachfrage, bis diese wieder dem fixen Angebot entspricht (B).\\
+\item \textit{LM-Kurve in der (Y,i) Ebene:} Die Verbindung der Gleichgewichtspunkte $A'$ ($Y_0, i_0$) und $B'$ ($Y_1, i_1$) ergibt die steigende LM-Kurve.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+% Geldmarkt
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,6) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$M/P$};
+    
+    % M^d Kurven weiter auseinander
+    \draw[blue, thick] (0.5,4.5) -- (4.5,0.5) node[right] {$M^d(Y_0)$};
+    \draw[blue, thick, dashed] (1.5,5.5) -- (5.5,1.5) node[right] {$M^d(Y_1)$};
+    
+    % Geldangebot
+    \draw[red, thick] (2.5,0) -- (2.5,6) node[above] {$\bar{M^s}$};
+    
+    % Zinslinien
+    \draw[dotted, thick] (0,2.5) node[left] {$i_0$} -- (8.5,2.5);
+    \draw[dotted, thick] (0,4.5) node[left] {$i_1$} -- (10.5,4.5);
+    
+    \fill (2.5,2.5) circle (2.5pt) node[below left] {A};
+    \fill (2.5,4.5) circle (2.5pt) node[above left] {B};
+    \node at (3, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+
+% IS-LM Ebene
+\begin{scope}[xshift=9cm, yshift=0cm]
+    \draw[<->, thick] (0,6) node[above] {$i$} -- (0,0) -- (7,0) node[right] {$Y$};
+    \draw[red, thick] (1,1.5) -- (5,5.5) node[right] {LM};
+    
+    \draw[dotted, thick] (2,0) node[below] {$Y_0$} -- (2,2.5);
+    \draw[dotted, thick] (4,0) node[below] {$Y_1$} -- (4,4.5);
+    
+    \fill (2,2.5) circle (2.5pt) node[above left] {A'};
+    \fill (4,4.5) circle (2.5pt) node[above left] {B'};
+    \node at (3.5, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Algebraische Herleitung:}
+
+Das Geldmarktgleichgewicht lautet:
+\begin{align*}
+\frac{\bar{M^s}}{\bar{P}} &= M^d(Y, i)
+\end{align*}
+Wir suchen eine Funktion $i(Y)$, welche wir in der $(Y,i)$-Ebene als LM-Kurve einzeichnen können. Dazu setzen wir $\bar{P}=1$ und die lineare Verhaltensgleichung der Geldnachfrage $M^d(Y,i) = l_Y \cdot Y - l_i \cdot i$ in die Gleichgewichtsbedingung ein:
+\begin{align*}
+\bar{M^s} &= l_Y \cdot Y - l_i \cdot i \\
+l_i \cdot i &= l_Y \cdot Y - \bar{M^s} \\
+i(Y) &= \underbrace{\frac{l_Y}{l_i}}_{\text{Steigung } k} \cdot Y - \underbrace{\frac{1}{l_i} \bar{M^s}}_{\text{Abschnitt } d}
+\end{align*}
+Wir nennen $l_Y$ die \textbf{Einkommensreagibilität} und $l_i$ die \textbf{Zinsreagibilität} der Geldnachfrage. Da $\frac{\partial i}{\partial Y} = \frac{l_Y}{l_i} > 0$ gilt, ist die LM-Kurve im $(Y,i)$-Diagramm positiv geneigt.
+
+\textbf{(b) Automatische Stabilisatoren:}\\
+Wir erkennen einen automatischen Stabilisator wenn wir folgendes Experiment betrachten Wir vergleichen die Zinssteuerung mit der Geldmengensteuerung bei einer gleichen Verschiebung der IS-Kurve.
+
+Um den Effekt des automatischen Stabilisators zu verdeutlichen, betrachten wir eine exogene Erhöhung der Güternachfrage (z.\,B. durch einen Anstieg der Staatsausgaben $\bar{G}$), welche die IS-Kurve nach rechts verschiebt ($IS_0 \to IS_1$).
+
+1. \textbf{Zinssteuerung ($i = \bar{i}$):} Hier verläuft die LM-Kurve horizontal. Die Zentralbank weitet die Geldmenge endogen so weit aus, dass der Zins trotz steigendem Einkommen konstant bleibt. Das neue Gleichgewicht stellt sich bei einem deutlich höheren Einkommen $Y_{Zins}$ ein. Es findet keine Verdrängung der Investitionen $I$ von Staatsausgaben $\bar{G}$ durch steigendem Nominalzins $\bar{i}$ statt.
+
+2. \textbf{Geldmengensteuerung ($\frac{\bar{M^s}}{\bar{P}} = M^d$):} Hier ist die LM-Kurve positiv geneigt. Der Anstieg von $Y$ erhöht die Nachfrage nach Geld. Da die Geldmenge jedoch auf $\bar{M^s}$ fixiert ist, muss der Zinssatz steigen, um den Geldmarkt zu räumen. Dieser Zinsanstieg ($i_0 \to i_{Stab}$) führt ceteris paribus zu einer Reduktion der Investitionen. Jedoch steigt durch die Erhöhung der Staatsausgaben $\bar{G}$ der Output $Y$ welches die Investitionen erhöht. Es ist nun Unklar welcher der beiden Effekte inklusive Multiplikatoren überwiegt. Später dazu im Punkt Crowding-out-Effekt weiter unten.
+
+Die Erhöhung des Zinssatzes wirkt als \textbf{automatischer Stabilisator} im Fall der Geldmengensteuerung. Das wird sichtbar wenn wir Punkt (B) mit Punkt (C) vergleichen. Grund dafür ist der ceteris paripus erhöhte Zins welcher die Investitionen verringert. Diese Punkte sind Gleichgewichtspunkte, welche alle Anpassungsprozesse und Multiplikatorprozesse beinhalten und stellen somit einen Vergleichbaren stabilen Zustand dar. Der Anstieg des Einkommens wird gedämpft ($Y_{Stab} < Y_{Zins}$), da die Geldmengensteuerung dem expansiven Impuls durch höhere Finanzierungskosten \textbf{automatisch ohne aktives Eingreifen} entgegenwirkt. Je steiler die LM-Kurve (großes $l_Y$ oder kleines $l_i$), desto stärker ist dieser stabilisierende Effekt.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Achsen
+    \draw[<->, thick] (0,6) node[above] {$i$} -- (0,0) -- (8,0) node[right] {$Y$};
+    
+    % Kurven Initial
+    \draw[thick] (0.25,5) -- (4.75,1) node[right] {$IS_0$};
+    \draw[red, thick] (0,2.5) -- (7.5,2.5) node[right] {$LM_{Zins} (i=\bar{i})$};
+    \draw[blue, thick] (1,1) -- (6,5) node[right] {$LM_{Geldmenge} (\bar{M^s})$};
+    
+    % IS Verschiebung
+    \draw[thick, dashed] (3,6) -- (7,2) node[right] {$IS_1$};
+    
+    % Punkte
+    \coordinate (A) at (3, 2.5); % Schnittpunkt IS0, LM_fix, LM_slope
+    \coordinate (B) at (6.5, 2.5);   % Schnittpunkt IS1, LM_fix
+    \coordinate (C) at (4.7, 3.9);   % Schnittpunkt IS1, LM_slope
+    
+    % Hilfslinien Einkommen
+    \draw[dotted, thick] (A) -- (3,0) node[below] {$Y_0$};
+    \draw[dotted, thick] (B) -- (6.5,0) node[below] {$Y_{Zins}$};
+    \draw[dotted, thick] (C) -- (4.7,0) node[below] {$Y_{Stab}$};
+    
+    % Hilfslinie Zinsanstieg
+    \draw[dotted, thick] (0,3.9) node[left] {$i_{Stab}$} -- (C);
+    
+    % Markierungen
+    \fill (A) circle (2pt) node[below left] {A};
+    \fill (B) circle (2pt) node[above right] {B};
+    \fill (C) circle (2pt) node[above right] {C};
+    
+    % Stabilisator Pfeil
+    \draw[->, >=stealth, line width=1pt, orange] (6.4, 0.5) -- (4.8, 0.5);
+    \node[orange, below] at (5.6, 0.5) {\footnotesize Dämpfung};
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{(c)  Crowding-Out-Effekt}\\
+{\small \textbf{(i) Beschreibung des Effekts}}\\
+Diese Verdrängung (Crowding-Out) beschreibt den Rückgang privater Nachfrage, welche wir als private Investitionen zinsabhängig modellieren, bei staatlichen Aktivitäten. Eine solche Situation kann entstehen wenn die Wirtschaft nahe der Vollauslastung ist oder die Erwartungen der Inflation unklar sind. Die Konzepte der Vollauslastung werden wir mit dem Arbeitsmarkt und der Philipskurve in zukünftigen Arbeitsblättern genauer erarbeiten. Für jetzt ist es einfach, bei Vollauslastung ist "mehr produzieren schwer" und für die Inflationserwartung "ich produziere nicht mehr wenn ich die Zukunft nicht kenne". Eine Erhöhung der Staatsausgaben ($\bar{G} \uparrow$) erzeugt eine Rechtsverschiebung der IS-Kurve und damit einen Anstieg des Einkommens ($Y \uparrow$) aus. Dieser Einkommenszuwachs erhöht jedoch die Transaktionsnachfrage nach Geld. Da die Zentralbank bei einer strikten Geldmengensteuerung das Angebot $\bar{M^s}$ nicht ausweitet, führt der Nachfrageüberhang am Geldmarkt zu einem Anstieg des Nominalzinses ($i \uparrow$). Dieser Zinsanstieg verteuert die Finanzierungskosten für Unternehmen, wodurch private Investitionen ($I \downarrow$) verdrängt werden. 
+
+{\small \textbf{(ii) Was beeinflusst den Effekt und wie stelle ich diesen grafisch dar?}}\\
+\textbf{Vorweg hängt der Crowding-Out-Effekt von folgenden Parametern ab: $b_1, b_2, \frac{l_Y}{l_i}$.} Wie diese jedoch genau zusammenhängen sehen wir nur schwer in der grafischen Analyse. Jedoch ist es ein erster Schritt um "die Waters zu testen".
+
+Folgendes ist in der Investitionsfunktion zu beobachten ($b_1, b_2$):
+\begin{itemize}
+	\item Die Investitionsfunktion $I(Y,i)$ verschiebt sich nach rechts, wenn das Einkommen $Y$ steigt. Das Ausmaß dieser Verschiebung hängt von der marginalen Investitionsneigung ($\frac{\partial I}{\partial Y}$) und dem entstandenen gleichgewichtigen $Y^*$ ab. Gesamt also $\frac{\partial I}{\partial Y} \cdot \Delta Y^* = b_1 \cdot \Delta Y^* $.
+	\item Die Steigung im $(I,i)$-Diagramm spiegelt die Zinselastizität der Investitionen $\frac{\partial I}{\partial i}$ wider. \textbf{Achtung!} Wir müssen hier das Diagramm mit vertauschten Achsen lesen. Eine sehr Steile Kurve $I(Y,i)$ in der $(\overbrace{i}^{x},\overbrace{I}^{y})$ Ebene bedeutet, dass Investoren extrem empfindlich auf Zinsänderungen reagieren. Diese Steigung (Zinselastizität der Investitionen) ist für uns durch $\frac{\partial I(Y,i)}{\partial i} = b_2$ festgelegt. Für uns einfacher zu lesen ist die $(\overbrace{I}^{x},\overbrace{i}^{y})$ Ebene. Hier ist es jedoch eine flachere Kurve. In diesem Fall führt schon ein kleiner Zinsanstieg zu einem starken Einbruch der Investitionen (starkes Crowding-Out). Bei einer steilen Kurve lassen sich Unternehmen von höheren Zinsen kaum abschrecken (schwaches Crowding-Out).
+\end{itemize}
+
+Was hier nun fehlt ist das Zinsniveau und das Einkommensniveau im Gleichgewicht. Das sehen wir in der $(I,i)$ Ebene wenn wir uns fragen wie stark sich die Investitionen nach rechts verschieben (die Kurve $I(Y_\text{Geld})$) und welcher Zins sich nun einstellt (Punkt C' in der Grafik). Dazu wechseln wir nun in die $(Y,i)$ Ebene und zur IS und LM Kurve. Die IS-Kurve verschiebt sich nach rechts durch $\bar{G} \uparrow$ und ist weiters nicht relevant. In der algebraischen Analyse sehen wir dann, dass die IS Kurve nur die Stärke des Crowding-Out-Effekts, beeinflusst jedoch nicht das Vorzeichen. Folgendes ist in der Steigung der LM-Kurve ($\frac{l_Y}{l_i}$) zu beobachten. Zu LM-Kurve. Eine Verschiebung der LM-Kurve wäre eine Zentralbankpolitik $M^s$ welche wir hier nicht betrachten. Es geht also nur um die Steigung der LM-Kurve. Hier müssen wir nichts in den Achsen "verdrehen", denn die LM-Kurve ist eine Funktion $i(Y,M)$ und wir stellen diese in der $(\overbrace{Y}^{x},\overbrace{i}^{y})$ Ebene dar. 
+    \begin{itemize}
+        \item \textbf{Kein Crowding-Out:} Ist die LM-Kurve horizontal wie bei der Zinssteuerung ($LM_{Zins}$), bleiben die Zinsen bei $i_0$. Wir wandern direkt von A' nach B'. Die Investitionen sinken nicht, sondern steigen durch den reinen Einkommenseffekt ($\frac{\partial I}{\bar{\partial  Y}}>>0, \frac{\partial I}{\bar{\partial i}}=0$) an. 
+        \item \textbf{Partielles Crowding-Out:} Die LM-Kurve hat eine positive Steigung $\frac{\partial i(Y,M)}{\partial Y} = \frac{l_Y}{l_i}$. Das kann bei der Geldmengensteuerung und bei einer Zinsregel (Beispiel weiter unten) der Fall sein. Wir schauen uns aber $LM_{Geld}$ an. Wir wandern im Panel (b) zunächst auf eine höhere Kurve $I(Y_{Geld}), \frac{\partial I}{\bar{\partial  Y}}>0,$ und dann auf dieser Kurve nach oben links zu C'. \textbf{Es ist unklar welcher Effekt stärker ist.} 
+\begin{itemize}
+	\item Der Zinseffekt ($\frac{\partial I}{\bar{\partial i}}>>0$) überwiegt den Einkommenseffekt $\frac{\partial I}{\bar{\partial  Y}}>0,$, weshalb $I_{Geld} < I_0$.
+	\item Der Zinseffekt ($\frac{\partial I}{\bar{\partial i}}>0$) überwiegt den Einkommenseffekt nicht $\frac{\partial I}{\bar{\partial  Y}}>>0,$, weshalb $I_{Geld} > I_0$.
+\end{itemize}
+	Es kommt nun auf die Steigung der LM-Kurve $\frac{\partial i(Y,M)}{\partial Y} = \frac{l_Y}{l_i}$ an. Wenn $l_Y>l_i$, dann ist die Kurve steiler als $>1 \implies > 45°$, anders rum $<1 \implies < 45°$. Diese Elastizitäten beschreiben das Verhalten der Haushalte auf dem Geldmarkt.
+        \item \textbf{Bonus - Klassisch und nicht Keynesianisch - Vollständiges Crowding-Out:} Ist die LM-Kurve vertikal (Geldnachfrage ist völlig zinsunelastisch), führt $\bar{G} \uparrow$ nur zu einer Zinssteigerung. $Y$ bleibt exakt gleich. Die Investitionen sinken exakt um den Betrag der gestiegenen Staatsausgaben ($\Delta I = -\Delta G$). Wir sind hier in einer Situation in welcher Vollbeschäftigung ("fast keine Arbeitslosen") herrscht, Kapitalmärkte hohe Liquidität und mehr als genug private Investitionstätigkeiten vorhanden sind.
+    \end{itemize}
+
+\textit{In folgender Grafik wird die Zinssteuerung in Punkten (B) nur als Vergleich hinzugefügt. Diese sind nicht gefragt.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, every node/.style={font=\small}]
+    % --- PANEL (A): IS-LM EBENE ---
+    \begin{scope}[xshift=0cm]
+        % Achsen
+        \draw[<->, thick] (0,6.5) node[above] {$i$} -- (0,0) -- (7,0) node[right] {$Y$};
+        
+        % LM Kurven
+        \draw[red, ultra thick] (0,2.5) -- (6.5,2.5) node[above left] {$LM_{Zins}$};
+        \draw[blue, ultra thick] (1, 0.5) -- (3.5, 5.5) node[right] {$LM_{Geld}$};
+        
+        % IS Kurven
+        \draw[black, thick] (0.5, 4) -- (4, 0.5) node[right] {$IS_0$};
+        \draw[black, thick, dashed] (1.5, 6) -- (5.5, 2) node[right] {$IS_1 (\bar{G} \uparrow)$};
+        
+        % Koordinaten der Gleichgewichte
+        \coordinate (A) at (2, 2.5);   % Startpunkt
+        \coordinate (B) at (5, 2.5);   % Zinssteuerung Endpunkt
+        \coordinate (C) at (3, 4.5);   % Geldmengensteuerung Endpunkt
+        
+        % Punkte zeichnen
+        \fill (A) circle (2pt) node[below left] {A};
+        \fill (B) circle (2pt) node[above left] {B};
+        \fill (C) circle (2pt) node[above right] {C};
+        
+        % Projektionen auf Y-Achse
+        \draw[dotted, thick] (A) -- (2, 0) node[below] {$Y_0$};
+        \draw[dotted, thick] (B) -- (5, 0) node[below] {$Y_{Zins}$};
+        \draw[dotted, thick] (C) -- (3, 0) node[below] {$Y_{Geld}$};
+        
+        \node at (3.5, -1.2) {\textbf{Panel (a): IS-LM Ebene}};
+    \end{scope}
+
+    % --- PANEL (B): INVESTITIONEN ---
+    \begin{scope}[xshift=8cm]
+        % Achsen
+        \draw[<->, thick] (0,6.5) node[above] {$i$} -- (0,0) -- (7,0) node[right] {$I$};
+        
+        % Investitionskurven I(Y, i)
+        \draw[purple, ultra thick] (0.5, 5.5) -- (3.5, 0.5) node[below] {$I(Y_0)$};
+        \draw[purple, ultra thick, dashed] (1.1, 5.5) -- (4.1, 0.5) node[below right] {$I(Y_{Geld})$};
+        \draw[purple, ultra thick, dashed] (3.0, 5.5) -- (6.0, 0.5) node[below] {$I(Y_{Zins})$};
+                
+        % Koordinaten der Investitions-Punkte
+        \coordinate (Ap) at (2.3, 2.5); % I_0 bei i_0
+        \coordinate (Cp) at (1.7, 4.5); % I_Geld bei i_Geld (Netto-Rückgang)
+        \coordinate (Bp) at (4.8, 2.5); % I_Zins bei i_0 (Nur Einkommenseffekt)
+
+        % Punkte zeichnen
+        \fill (Ap) circle (2pt) node[below left] {A'};
+        \fill (Cp) circle (2pt) node[above right] {C'};
+        \fill (Bp) circle (2pt) node[below right] {B'};
+        
+        % Projektionen auf I-Achse
+        \draw[dotted, thick] (Ap) -- (2.3, 0) node[below] {$I_0$};
+        \draw[dotted, thick] (Cp) -- (1.7, 0) node[below] {$I_{Geld}$};
+        \draw[dotted, thick] (Bp) -- (4.8, 0) node[below] {$I_{Zins}$};
+
+        % Pfeile für die Verschiebungen (optisch)
+        \draw[->, thick, gray] (2.5, 2.5) -- (4.6, 2.5);
+        \draw[->, thick, gray] (2.3, 2.7) -- (1.8, 4.3);
+
+        \node at (3.5, -1.2) {\textbf{Panel (b): Investitionsfunktion}};
+    \end{scope}
+    
+    % --- VERBINDENDE ZINSLINIEN (DURCH BEIDE PANELS) ---
+    \draw[dotted, thick, gray] (0, 2.5) node[left, black] {$i_0$} -- (14.5, 2.5);
+    \draw[dotted, thick, gray] (0, 4.5) node[left, black] {$i_{Geld}$} -- (10.5, 4.5);
+
+\end{tikzpicture}
+\end{center}
+
+Für eine klarere Aufstellung der Abhängigkeiten ist jedoch die algebraische Analyse zu empfehlen.
+
+{\small \textbf{(iii) algebraische Analyse}}\\
+Einfacher sehen wir es aber wenn wir uns die Fragestellung algebraisch anschauen. Wir lösen unser IS-LM Modell (die reduzierte Form) nach $Y$ auf und setzen dieses in die Investitionsfunktion ein. Danach fragen wir uns wie sich die \textbf{gleichgewichtigen} Investitionen $I$ ändern, wenn sich die Staatsausgaben $\bar{G}$ ändern. 
+
+Wir setzen den Konsum $C$, die Investitionen $I$ und den Zins $i$ aus der $LM$-Kurve in die Gütermarktgleichgewichtsbedingung ($Y = C + I + G$) ein:
+$$Y = c_0 + c_1 Y + b_0 + b_1 Y - b_2 \left( \frac{l_Y}{l_i} Y - \frac{1}{l_i} M^s \right) + G$$
+Nun bringen wir alle Terme, die $Y$ enthalten, auf die linke Seite der Gleichung:
+$$Y - c_1 Y - b_1 Y + b_2 \frac{l_Y}{l_i} Y = c_0 + b_0 + b_2 \frac{1}{l_i} M^s + G$$
+Wir klammern $Y$ aus und teilen durch den erhaltenen Faktor, um das exakte Gleichgewichtseinkommen $Y$ zu erhalten:
+$$Y = \frac{1}{1 - c_1 - b_1 + b_2 \frac{l_Y}{l_i}} \left( c_0 + b_0 + b_2 \frac{1}{l_i} M^s + G \right)$$
+
+Wir setzen die LM-Bedingung zunächst allgemein in die Investitionsfunktion ein, um die totale Abhängigkeit vom Einkommen zu sehen:
+$$I = b_0 + b_1 Y - b_2 \left( \frac{l_Y}{l_i} Y - \frac{1}{l_i} M^s \right)$$
+$$I = b_0 + \left( b_1 - b_2 \frac{l_Y}{l_i} \right) Y + b_2 \frac{1}{l_i} M^s$$
+Um das Investitionsniveau im gesamtwirtschaftlichen Gleichgewicht ($I$) zu finden, setzen wir nun unser berechnetes $Y$ ein:
+$$I = b_0 + \left( b_1 - b_2 \frac{l_Y}{l_i} \right) \cdot \left[ \frac{1}{1 - c_1 - b_1 + b_2 \frac{l_Y}{l_i}} \left( c_0 + b_0 + b_2 \frac{1}{l_i} M^s + G \right) \right] + b_2 \frac{1}{l_i} M^s$$
+
+Da wir nun eine explizite Funktion für $I$ haben, die auf der rechten Seite nur noch exogene Variablen aufweist, leiten wir partiell nach $G$ ab. Die Summanden im Nenner sind alle positiv $>0$ deshalb kommt es nun auf den Effekt im Zähler an.
+$$ \frac{\partial I}{\partial G} = \frac{b_1 - b_2 \frac{l_Y}{l_i}}{\underbrace{1 - c_1 - b_1}_{> \, 0} + b_2 \frac{l_Y}{l_i}} \quad \implies \quad \left( \frac{\partial I}{\partial G} < 0 \iff b_1 < b_2 \frac{l_Y}{l_i} \right) $$
+Das bedeutet wenn ceteris paribus...
+\begin{itemize}
+	\item die Investitionsneigung $b_1\textcolor{magenta}{\downarrow}$ stark genug sinkt, 
+	\item die Zinselastizität der Investitionen $b_2\textcolor{cyan}{\uparrow}$ stark genug steigt,
+	\item die Einkommenselastizität der Geldnachfrage $l_Y\textcolor{orange}{\uparrow}$ stark genug steigt, oder
+	\item die Zinselastizität der Geldnachfrage $l_i\textcolor{red}{\downarrow}$ stark genug sinkt,
+\end{itemize}
+kann ein corwding-out passieren. 
+
+Ökonomische Gründe dafür können sein...
+\begin{itemize}
+	\item $b_1\textcolor{magenta}{\downarrow}$: Der positive Einkommenseffekt auf die Investitionen ist schwach. Die zusätzliche staatliche Nachfrage stimuliert kaum private Investitionen, sodass der negative Zinseffekt leichter überwiegt. Dies passiert in Zeiten hoher geopolitischer oder wirtschaftlicher Unsicherheit. Unternehmen sind pessimistisch. Selbst wenn der Staat Aufträge vergibt, weiten Firmen ihre Kapazitäten nicht aus, sondern bauen Schulden ab oder horten Gewinne. In Europa nach der Finanzkrise 2008 oder während der Energiekrise 2022 hielten sich Unternehmen trotz staatlicher Stützungsprogramme mit Großinvestitionen stark zurück.
+	
+	\item  $b_2\textcolor{cyan}{\uparrow}$: Haushalte reagieren extrem sensibel auf Zinsänderungen. Schon ein minimaler Zinsanstieg, ausgelöst durch die staatliche Expansion, lässt viele private Investitionsprojekte unrentabel werden. Dies ist typisch für hoch verschuldete Volkswirtschaften oder Sektoren, in denen extrem kapitalintensiv und stark fremdfinanziert gearbeitet wird (z. B. Immobilienbranche, Infrastruktur). Der europäische Bausektor 2023/2024 war durch die Niedrigzinsphase extrem fremdkapitalabhängig (leverage) geworden ($b_2$ sehr hoch). Als die Zinsen stiegen, brach der private Wohnungsbau fast vollständig ein, während staatliche Infrastrukturprojekte weiterliefen.
+	
+	\item $l_Y\textcolor{orange}{\uparrow}$: Die Haushalte ändern ihre Kassenhaltungsgewohnheiten und wollen plötzlich pro Einheit Einkommens deutlich mehr Liquidität (Bargeld) vorhalten. Da diese erhöhte Nachfrage auf eine fixe Geldmenge trifft, treibt dies den Zins auf dem Geldmarkt nach oben. Dies geschieht bei einem Vertrauensvelust des Banksektors, wenn Haushalte aus Unsicherheit gewaltige Liquiditätspuffer aufbauen. Ein aktuelles Beispiel ist der März 2020: Zu Beginn der Pandemie zogen Firmen weltweit Creditlines () in Milliardenhöhe als auf ihre Girokonten. Hätten die Zentralbanken diese Liquiditätsgier nicht sofort mit neuem Geld bedient, wären die Zinsen durch diesen $l_Y$-Schock explodiert und hätten private Investitionen verringert.
+	
+	\item $l_i\textcolor{red}{\downarrow}$: Ein sinkendes $l_i$ bedeutet, dass die Wirtschaftssubjekte unempfindlich gegenüber dem Zins werden. Sie sind kaum noch bereit, für höhere Zinsen ihre liquide Kasse aufzugeben und in Anleihen umzuschichten. Um den Geldmarkt bei einer staatlichen Expansion dennoch auszugleichen, muss der Zins daher steigen, was die privaten Investitionen negativ beeinflusst.  \textbf{Risikoaversion} (Prämie für Risiko welche überproportional ist) oder \textbf{fehlendem Vertrauen} in das Finanzsystem (Geldhorten, keine Bankeinlagensicherung des Staates für Haushalte) sind Gründe dafür. Während der europäischen Staatsschuldenkrise (z. B. Griechenland, Portugal, Irland, 2011/2012, ...) boten \textbf{griechische/italienishce} Staatsanleihen hohe Zinsen (Deutschland $2\%$, Länder in der Kriese $10-20\%$). Dennoch schichteten private Anleger ihre Kassenbestände kaum in diese Anleihen um (sehr niedriges $l_i$), da die Angst vor einem totalen Zahlungsausfall dominierte. Der Staat fragte dadurch das wenige mutige Kapital zu irrwitzigen Zinsen nach und verdrängte private Investitionen fast vollständig.
+\end{itemize}
+
+Dieses Experiment kann auch durch jede andere positiv geneigte LM-Kurve durchgeführt werden, z.B. durch eine endogene Zinsregel welche Einkommensabhängig ist, wie im Beispiel weiter unten.
+
+\section{IS-LM Modell (Erweiterungen)}
+
+\subsection{Beispiel:}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $Y, I, C$.\\
+\textbf{Exogen:} $\bar{T}, \bar{G}, \bar{r}, \bar{i}, \bar{x}, \bar{\pi^e}$.
+
+Wir betrachten das Modell in der $(Y, r)$-Ebene.  Der \textbf{Realzins} ($r$) beschreibt den Zinssatz, der um die erwartete Inflationsrate ($\pi^e$) bereinigt wurde. Er repräsentiert die wahren Kosten der Kreditaufnahme für Schuldner bzw. den tatsächlichen Kaufkraftzuwachs für Sparer.  Investitionen ($I$) sind primär vom Realzins abhängig. Unternehmen vergleichen die erwartete reale Rendite eines Investitionsprojekts mit den realen Kapitalkosten. Sinkt der Realzins, werden mehr Projekte profitabel und die Investitionen steigen.  Im Gegensatz dazu gibt der \textbf{Nominalzins} ($i$) lediglich den prozentualen Zuwachs an Geldmenge an (Fremdfinanzierungskosten auf dem Papier), ohne die Veränderung des Preisniveaus zu berücksichtigen. Eine hohe Inflation führt dazu, dass nominale Schulden real entwertet werden. Das fördert die Investitionsbereitschaft, selbst wenn der Nominalzins stabil bleibt.
+
+Dieser Zusammenhang zwischen dem Nominalzins $i$, dem erwarteten Realzins $r^e$ und der erwarteten Inflation wird durch die approximative \textbf{Fisher-Gleichung} beschrieben:
+\begin{align*}
+r^e \approx i - \pi^e
+\end{align*}
+Für die Zentralbank bedeutet dies eine wichtige Einschränkung: Sie kann am Geldmarkt direkt nur den Nominalzins $i$ steuern. Um jedoch die für die Güternachfrage entscheidenden Investitionen $I$ zu beeinflussen, muss sie bei ihren geldpolitischen Entscheidungen zwingend die Inflationserwartungen $\pi^e$ der Marktteilnehmer berücksichtigen.
+\vspace{1em}
+
+In der Makroökonomik ist nicht der aktuelle, sondern der \textbf{erwartete Realzins} ($r_e$) die entscheidende Größe. Der Grund hierfür ist das Timing von Investitionsentscheidungen. Wenn ein Unternehmen heute einen Kredit aufnimmt, um eine Maschine zu finanzieren, fallen die Erträge und die Rückzahlung in der Zukunft an. Da die zukünftige Inflation zum Zeitpunkt des Vertragsabschlusses noch nicht genau bekannt ist, müssen die Akteure \textbf{Erwartungen} ($\pi^e$) bilden. Investitionen sind somit eine „Wette“ auf die Zukunft.
+
+Zusätzlich zum risikofreien Zins der Zentralbank müssen Unternehmen am Kapitalmarkt einen \textbf{Risikoaufschlag} ($\bar{x}$) zahlen. In der Finanzmathematik wird dieser oft als \textit{Risikoprämie} bezeichnet – dabei handelt es sich jedoch nicht um eine „Belohnung“ im Sinne eines Geschenks, sondern um eine Kompensation für den Kreditgeber für das Risiko eines Zahlungsausfalls. Es wird mit $r^e$ hier als der risikolose Realzins verstanden. Für den Investor (das Unternehmen) wirkt der Aufschlag $x$ wie eine zusätzliche Kostenkomponente, die den Kreditzins erhöht.
+
+\textbf{Anmerkung zur IS- und LM-Kurve:}
+\begin{itemize}
+    \item Die IS-Gleichung lautet $Y = C(Y-\bar{T}) + I(Y, r^e + \bar{x}) + \bar{G}$. Da die Risikoprämie $\bar{x}$ ein exogener Parameter \textit{in} der IS-Gleichung ist, ändert sich bei einer Anpassung von $\bar{x}$ das gleichgewichtige Einkommen $Y$ für \textit{jeden} gegebenen Realzins $r^e$ in der $(Y,r^e)$ Ebene. Daher führt eine Änderung von $\bar{x}$ zu einer \textbf{Verschiebung der IS-Kurve} und wandern entlang der horizontalen LM-Kurve.
+    \item Die Inflationserwartung $\bar{\pi}^e$ taucht in der IS-Gleichung in der $(Y, r^e)$-Ebene hingegen gar nicht auf. Er ist nicht unterschreidbar ob $r^e$ sich durch $i$ oder $pi^e$ verändert hat. Eine Änderung von $\bar{\pi}^e$ verschiebt dadurch bei fixiertem Nominalzins $\bar{i}$ nur die LM-Kurve ($r = \bar{i} - \bar{\pi}^e$) in der $(Y,r^e)$ Ebene. Das bedeutet, wir \textbf{wandern entlang der IS-Kurve} in der $(Y,r^e)$ Ebene.
+\end{itemize}
+
+\textbf{(a) Reduktion der Risikoprämie $\bar{x}$:}\\
+Sinkt die Risikoprämie ($\bar{x} \downarrow$), werden Kredite für Unternehmen billiger, obwohl der von der Zentralbank angezielte Realezins $r^e$ gleich bleibt. Die Investitionen $I$ steigen und über den Multiplikatorprozess steigt das Einkommen $Y$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    \draw[<->, thick] (0,6) node[above] {$r$} -- (0,0) -- (7,0) node[right] {$Y$};
+    \draw[thick] (0,5) -- (3,2) node[right] {$IS_0 (\bar{x}_0)$};
+    \draw[thick, dashed] (2.5,5) -- (5.5,2) node[right] {$IS_1 (\bar{x}_1 < \bar{x}_0)$};
+    \draw[red, thick] (0,3) node[left] {LM ($\bar{r}$)} -- (6.5,3);
+    
+    \draw[dotted, thick] (2,0) node[below] {$Y_0$} -- (2,3);
+    \draw[dotted, thick] (4.5,0) node[below] {$Y_1$} -- (4.5,3);
+    
+    \fill (2,3) circle (2pt) node[above left] {A};
+    \fill (4.5,3) circle (2pt) node[above right] {B};
+
+    % Kausalkette Box
+    \node[draw, align=left, fill=gray!10] at (16, 4) {
+        \textbf{Kausalkette:}\\
+        $\bar{x} \downarrow \implies (r+\bar{x}) \downarrow \implies I \uparrow$\\
+        $\implies Z \uparrow \implies Y \uparrow \implies \text{Multiplikator} \implies Y \uparrow$
+    };
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b) Ökonomische Gründe für $\bar{x} \downarrow$:}\\
+Höhere Risikobereitschaft der Banken,  oder eine allgemein sehr optimistische Einschätzung der zukünftigen Wirtschaftslage und dadurch Aufwertung der Kreditnehmer durch geringere erwartete Ausfallwahrscheinlichkeiten.
+
+\textbf{(c) Boom vor 2007:}\\
+Ja, die Boom-Periode lässt sich gut durch eine zu niedrig eingeschätzte Risikoprämie $\bar{x}$ erklären. Risiken (besonders am US-Immobilienmarkt) wurden systematisch unterschätzt, was Kredite extrem verbilligte und einen kreditfinanzierten Nachfrageboom (Verschiebung der IS-Kurve nach rechts) auslöste.
+
+\subsection{Beispiel:}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $Y, I, C$.\\
+\textbf{Exogen:} $\bar{T}, \bar{G}, \bar{x}, \bar{r}, \bar{i}, \bar{\pi^e}$.
+
+\textbf{(a) Politikmaßnahmen zu $A'$:}\\
+Ein massiver Anstieg der Risikoprämie $\bar{x}$ und sinkendes Vertrauen verschoben die IS-Kurve stark nach links ($IS'$). Wären keine Maßnahmen ergriffen worden, wäre das Einkommen bei altem Zins massiv eingebrochen. Die Zentralbank reagierte mit \textbf{expansiver Geldpolitik}: Sie senkte den Realzins auf $\bar{r}'$ (Verschiebung der LM-Kurve nach unten zu $A'$), um Investitionen wieder anzukurbeln und den Schock auf $Y$ abzufedern.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    \draw[<->, thick] (0,6) node[above] {$r_e$} -- (0,0) -- (7,0) node[right] {$Y$};
+    \draw[thick] (3,5) -- (6,2) node[right] {$IS$};
+    \draw[thick, dashed] (1,5) -- (4,2) node[right] {$IS'$};
+    
+    \draw[red, thick] (0,4) node[left] {$LM (\bar{r_e})$} -- (6.5,4);
+    \draw[red, thick, dashed] (0,2.5) node[left] {$LM' (\bar{r_e}')$} -- (6.5,2.5);
+    
+    \draw[dotted, thick] (4,0) node[below] {$Y$} -- (4,4);
+    \draw[dotted, thick] (2,0) node[below] {$Y_{Krise}$} -- (2,4);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y_{A'}$} -- (3.5,2.5);
+    
+    \fill (4,4) circle (2pt) node[above right] {A};
+    \fill (2,4) circle (2pt) node[above left] {Krise (ohne Politik)};
+    \fill (3.5,2.5) circle (2pt) node[above right] {$A'$};
+
+    % Kausalkette Box
+    \node[draw, align=left, fill=gray!10] at (12, 3.5) {
+        \textbf{Kausalkette:}\\
+        ZB senkt Zins $\implies \bar{r_e} \downarrow$\\
+        $\implies (r+\bar{x}) \downarrow \implies I \uparrow$\\
+        $\implies Z \uparrow \implies Y$ erholt sich\\
+        (Bewegung \textit{entlang} $IS'$)
+    };
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b) Was hinderte die Notenbanken an weiteren Zinssenkungen?}\\
+Die \textbf{Zero Lower Bound (ZLB)}. Der Nominalzins $\bar{i}$ kann praktisch nicht unter Null fallen ($i \ge 0$). Wir nehmen diesen bereits bei Null an $i = 0$. Da $r^e = i - \bar{\pi}^e$, ist der minimal mögliche Realzins den die Zentralbank durch die Steuerung des Nominalzinses $\bar{i}$ anzielt durch $-\bar{\pi}^e$ begrenzt. Es herrschten also Deflationserwartungen $\bar{\pi}^e <0 \implies -\bar{\pi}^e>0 \implies r^e = 0 + 2$. Die reale Zinsuntergrenze ist hier nun $2\%$. Die Notenbanken konnten die LM-Kurve dadurch nicht weit genug nach unten schieben, um das ursprüngliche Outputniveau $Y$ zu erreichen.
+
+\subsection{Beispiel:}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $Y, C, I$.\\
+\textbf{Exogen:} $\bar{T}, \bar{G}, \bar{x}, \bar{r}, \bar{i}, \bar{\pi^e}$.
+
+\textbf{(a) Gleichungen:}\\
+\textbf{IS-Kurve in der $(Y,r^e)$ Ebene - Funktion $Y(r^e)$:} 
+\begin{align*}
+	Y &= c_0 + c_1(Y-\bar{T}) + b_0 + b_1 Y - b_2 r^e + \bar{G}\\
+	Y &= \frac{1}{1-c_1-b_1} \cdot (c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 r^e)
+\end{align*}
+Es hat sich nichts durch die Zinsregel geändert.
+
+\textbf{LM-Kurve in der $(Y,r^e)$ Ebene - Funktion $r^e(Y)$:} 
+\begin{align*}
+	r^e &= i_0 + i_1 Y - \pi^e
+\end{align*}
+Diese ist nun wie in der Geldmengensteuerung mit einer positiven Steigung ausgestattet.
+
+\textbf{(b) Gleichgewicht $(Y, r_e)$:}\\
+Setze LM in IS ein:
+\begin{align*}
+	Y &= \frac{1}{1-c_1-b_1} \cdot (c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 r^e)\\
+	Y &=  \frac{1}{1-c_1-b_1} \cdot (c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 (i_0 + i_1 Y - \pi^e))\\
+	Y &=  \frac{1}{1-c_1-b_1+b_2 i_1} \cdot (c_0 - c_1 \bar{T} + b_0 + \bar{G} - b_2 i_0 + b_2 \pi^e)
+\end{align*}
+
+\textbf{(c) Dämpfung durch antizyklische Politik ($i_1 > 0$):}\\
+Ein positiver Schock (z.B. $c_0 \uparrow$) erhöht $Y$. Bei einer Zinsregel ($i_1 > 0$) erhöht die Zentralbank daraufhin automatisch den Zins $i$. Der höhere Zins bremst die Investitionen und schwächt den Anstieg von $Y$ ab. Der Multiplikator $\frac{1}{1-c_1-b_1 + b_2 i_1}$ ist wegen des Zusatzterms im Nenner ($+ b_2 i_1$) kleiner als ohne geldpolitische Reaktion.
+
+\begin{align*}
+	\frac{\partial Y}{\partial c_0} &= \underbrace{\frac{1}{1-c_1-b_1+b_2 i_1}}_{\text{ISLM mit Zinsregel}} < \underbrace{\frac{1}{1-c_1-b_1}}_{\text{ISLM mit Zinssteuerung}}
+\end{align*}
+
+Relevant für die Zinsregel ist die \textcolor{blue}{blaue} LM-Kurve. Die \textcolor{red}{rote} LM-Kurve stellt die bekannten Zinssteuerung dar und dient nur als Verlgeich. 
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    \draw[<->, thick] (0,6) node[above] {$r$} -- (0,0) -- (7,0) node[right] {$Y$};
+    \draw[thick] (2.5,5) -- (5.5,2) node[right] {$IS_0$};
+    \draw[thick, dashed] (3.5,6) -- (6.5,3) node[right] {$IS_1 (c_0 \uparrow)$};
+    
+    \draw[red, thick] (0,3.5) node[left] {$LM (\bar{r}_1)$} -- (6.5,3.5);
+    \draw[blue, thick] (1,2) -- (6,4.5) node[right] {$LM (\bar{r}_1>0)$};
+    
+    \fill (4,3.5) circle (2pt) node[below right] {A};
+    \fill (6,3.5) circle (2pt) node[right] {$B (\text{ohne Zinsregel})$};
+    \fill (5.35,4.15) circle (2pt) node[above left] {$(\text{mit Zinsregel}) C$};
+
+    % Kausalkette Box
+    \node[draw, align=left, fill=gray!10] at (18, 4) {
+        \textbf{Kausalkette:}\\
+        Schock auf IS$c_0 \uparrow \implies Z \uparrow \implies Y \uparrow$\\
+        Zinsregel: $Y \uparrow \implies i \uparrow \implies r \uparrow$\\
+        Zinsregel in IS: $r \uparrow \implies I \downarrow \implies Z \downarrow$\\
+        $\implies Y$ steigt weniger stark (Punkt C)
+    };
+\end{tikzpicture}
+\end{center}
+
+
+\subsection{Beispiel: Änderung der Inflationserwartung $\bar{\pi}^e$}
+
+\textbf{Variablen:}\\
+\textbf{Endogen:} $Y, I, C$.\\
+\textbf{Exogen:} $\bar{T}, \bar{G}, \bar{x}, \bar{r}, \bar{i}, \bar{\pi^e}$.
+
+\textbf{(a) Zentralbank reagiert nicht:}\\
+Der Realzins ist definiert als $r_e = \bar{i} - \bar{\pi}^e$. Steigt die Inflationserwartung ($\bar{\pi}^e \uparrow$), sinkt bei konstantem Nominalzins der Realzins für jedes Y. Die \textbf{LM-Kurve verschiebt sich nach unten}. Wir wandern \textbf{entlang der IS-Kurve}, da $\pi^e$ Teil von $r$ ist und wir deshalb nicht unterscheiden können ob es sich um eine Änderung in $i$ oder $\pi^e$ handelt. Am Ende ist es also eine Änderung des Realzinses $r$, welcher nach unserer Daumenregel "ist die Variable auf den Achsen, dann wandern wir entlang" auszuwerten ist. Die Investitionen steigen, \textbf{Produktion $Y$ steigt}. Die Geldnachfrage steigt (höheres Y), die Zentralbank muss das Geldangebot \textbf{endogen ausweiten ($M \uparrow$)}, um $\bar{i}$ zu halten. \textbf{Achtung!} Die Nominalzinsen $i$ werden konstant gehalten, jedoch wird "nichts getan" im Bezug auf die fallenden \textbf{Realzinsen} $r$ welche das eigentliche Ziel der Zinssteuerung sind.
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+    % --- IS-LM Diagramm ---
+    \draw[<->, thick] (0,6) node[above] {$r_e$} -- (0,0) -- (7,0) node[right] {$Y$};
+    \draw[thick] (1.5,5) -- (5.5,1) node[right] {IS};
+    
+    \draw[red, thick] (0,4) node[left] {$LM_0 (\bar{i} - \bar{\pi}^e_0)$} -- (6.5,4);
+    \draw[red, thick, dashed] (0,2.5) node[left] {$LM_1 (\bar{i} - \bar{\pi}^e_1)$} -- (6.5,2.5);
+    
+    \draw[dotted, thick] (2.5,0) node[below] {$Y_0$} -- (2.5,4);
+    \draw[dotted, thick] (4,0) node[below] {$Y_1$} -- (4,2.5);
+    
+    \fill (2.5,4) circle (2pt) node[above right] {0};
+    \fill (4,2.5) circle (2pt) node[above right] {1};
+    \draw[->, thick, red] (4.5,3.8) -- (4.5,2.7);
+
+    % --- Geldmarkt Diagramm ---
+    \begin{scope}[shift={(10,0)}]
+        \draw[<->, thick] (0,6) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$M$};
+        
+        % Geldnachfrage
+        \draw[blue, thick] (1,5) -- (4,1) node[below] {$M^d(Y_0)$};
+        \draw[blue, thick, dashed] (2,5) -- (5,1) node[right] {$M^d(Y_1)$};
+        \draw[->, thick, blue] (2.5,2.8) -- (3.5,2.8); % Shift
+        
+        % Nominalzins-Ziel
+        \draw[dotted, thick] (0,3) node[left] {$\bar{i}$} -- (5,3);
+        
+        % Geldangebot
+        \draw[thick, green!60!black] (2.5,0) node[below] {$M^s_0$} -- (2.5,5);
+        \draw[thick, dashed, green!60!black] (3.5,0) node[below] {$M^s_1$} -- (3.5,5);
+        \draw[->, thick, green!60!black] (2.7,4.5) -- (3.3,4.5); % Shift
+        
+        \fill (2.5,3) circle (2pt) node[above right] {0};
+        \fill (3.5,3) circle (2pt) node[above right] {1};
+    \end{scope}
+
+    % --- Kausalkette Box ---
+    \node[draw, align=left, fill=gray!10] at (8, -3.5) {
+        \textbf{Kausalkette (a):}\\
+        $\bar{\pi}^e \uparrow \implies r_e \downarrow$ (da $i=\bar{i}$)\\
+        $\implies I \uparrow \implies Z \uparrow \implies Y \uparrow$\\
+        Geldmarkt: $Y \uparrow \implies M^d \uparrow$\\
+        $\implies M^s \uparrow$ (um $\bar{i}$ zu halten, aber nicht $\bar{r}$!)
+    };
+\end{tikzpicture}
+\end{center}
+
+\textbf{Anmerkung!} Am Geldmarkt bleibt weiterhin der Nominalzins $i$ bestehen. Die IS-Kurve ist vom Realzinsabhängig, die LM-Kurve auch, jedoch im Geldmarkt selbst gehen wir nicht auf die Inflationserwartungen ein dort wird endogen die Geldmenge bestimmt bei einer gewissen Geldnachfrage.
+
+\textbf{(b) Zentralbank hält Realzins $\bar{r}_e$ konstant:}\\
+Um $\bar{r}_e$ konstant zu halten, muss die Zentralbank den Nominalzins genau um die Inflationserwartung erhöhen: $\Delta \bar{i} = \Delta \bar{\pi}^e$. Weder IS- noch LM-Kurve verschieben sich im $(Y, r_e)$-Diagramm.
+Die \textbf{Produktion $Y$ bleibt konstant}. Da $Y$ gleich bleibt, aber der Nominalzins $\bar{i}$ gestiegen ist, sinkt die Geldnachfrage. Die Zentralbank muss die Geldmenge \textbf{endogen reduzieren ($M \downarrow$)}.
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+    % --- IS-LM Diagramm ---
+    \draw[<->, thick] (0,6) node[above] {$r_e$} -- (0,0) -- (7,0) node[right] {$Y$};
+    \draw[thick] (1.5,5) -- (5.5,1) node[right] {IS};
+    \draw[red, thick] (0,3.5) node[left] {$LM (\bar{r}_e)$} -- (6.5,3.5);
+    
+    \draw[dotted, thick] (3,0) node[below] {$Y_0 = Y_1$} -- (3,3.5);
+    \fill (3,3.5) circle (2pt) node[above right] {0,1};
+
+    % --- Geldmarkt Diagramm ---
+    \begin{scope}[shift={(10,0)}]
+        \draw[<->, thick] (0,6) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$M$};
+        
+        % Geldnachfrage (keine Verschiebung, da Y konstant)
+        \draw[blue, thick] (1,5) -- (5,1) node[right] {$M^d(Y_0)$};
+        
+        % Nominalzinsen
+        \draw[dotted, thick] (0,2.5) node[left] {$\bar{i}_0$} -- (3.5,2.5);
+        \draw[dotted, thick] (0,4) node[left] {$\bar{i}_1$} -- (2,4);
+        \draw[->, thick] (0.5, 2.7) -- (0.5, 3.8); % Zinsanstieg
+        
+        % Geldangebot
+        \draw[thick, green!60!black] (3.5,0) node[below] {$M^s_0$} -- (3.5,5);
+        \draw[thick, dashed, green!60!black] (2,0) node[below] {$M^s_1$} -- (2,5);
+        \draw[->, thick, green!60!black] (3.3,1.5) -- (2.2,1.5); % Shift
+        
+        \fill (3.5,2.5) circle (2pt) node[above right] {0};
+        \fill (2,4) circle (2pt) node[above right] {1};
+    \end{scope}
+
+    % --- Kausalkette Box ---
+    \node[draw, align=left, fill=gray!10] at (8, -4.5) {
+        \textbf{Kausalkette (b):}\\
+        Ziel: $\bar{r}_e$ konstant.\\
+        $\implies \bar{i}$ muss steigen ($\Delta \bar{i} = \Delta \bar{\pi}^e$)\\
+        $\implies r_e$ konstant $\implies I, Z, Y$ konstant\\
+        Geldmarkt: $i \uparrow \implies M^d \downarrow$ (Bewegung auf der Kurve)\\
+        $\implies M^s \downarrow$ (ZB entzieht Liquidität)
+    };
+\end{tikzpicture}
+\end{center}
+
+\end{document}

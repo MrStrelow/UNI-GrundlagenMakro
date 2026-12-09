@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IS-LM-PC</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>Das IS-LM-PC-Modell</h1><span class="lektion">L08 · Blanchard Kap. 9 · Übung 8</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Die Phillipskurve in der Produktion</h2>
+  <p class="frage">Wir ersetzen die Arbeitslosigkeit durch die Produktion, damit sie zum IS-LM-Modell passt.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(\pi - \pi^e = -\alpha\,(u - u_n)\)<span class="warum">Phillipskurve aus L07.</span></li>
+        <li data-s="1">\(Y = N = L(1 - u)\;\Rightarrow\; u = 1 - \dfrac{Y}{L}\)<span class="warum">Ein Beschäftigter produziert eine Einheit.</span></li>
+        <li data-s="2">\(u - u_n = -\dfrac{Y - Y_n}{L}\)<span class="warum">\(Y_n = L(1 - u_n)\): Produktionspotenzial.</span></li>
+        <li data-s="3">\(\pi - \pi^e = \dfrac{\alpha}{L}\,(Y - Y_n)\)<span class="warum">Produktionslücke \(Y - Y_n > 0\) → Inflation über den Erwartungen.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"π − π^e","elemente":[
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"leise","gestrichelt":true},
+        {"typ":"funktion","f":"4+0.9*(x-5)","von":0.6,"bis":10,"farbe":"is","label":"PC","s":3},
+        {"typ":"punkt","p":[5,4],"farbe":"akzent","lot":true,"xl":"Y_n","yl":"0","s":3}]}'></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Das Modell auf einen Blick</h2>
+  <p class="frage">Oben bestimmt IS-LM die Produktion, unten zeigt die PC die Folgen für die Inflation.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik (oben (Y, r), unten (Y, π − π^e))">
+      <div class="graph" data-spec='{"x":"Y","y":"r","elemente":[
+        {"typ":"funktion","f":"12-1.2*x","von":1.7,"bis":10,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM (r̄)","labelbei":[8.6,4]},
+        {"typ":"punkt","p":[6.67,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y","s":1},
+        {"typ":"linie","p":[[5,0],[5,10]],"farbe":"leise","label":"Y_n","labelbei":[5,9.4],"gestrichelt":true,"s":2}]}'></div>
+      <div class="graph" data-spec='{"x":"Y","y":"π − π^e","elemente":[
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"leise","gestrichelt":true},
+        {"typ":"funktion","f":"4+0.9*(x-5)","von":0.6,"bis":10,"farbe":"is","label":"PC"},
+        {"typ":"punkt","p":[6.67,5.5],"farbe":"akzent","label":"A","lot":true,"xl":"Y","s":3}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Gleichungen">
+      <ol class="herleitung">
+        <li>\(\text{IS:}\; Y = C(Y - T) + I(Y, r + x) + G\)</li>
+        <li>\(\text{LM:}\; r = \bar r\)<span class="warum">Die Zentralbank wählt den Realzins.</span></li>
+        <li>\(\text{PC:}\; \pi - \pi^e = \frac{\alpha}{L}(Y - Y_n)\)</li>
+        <li data-s="2">\(Y > Y_n\)<span class="warum">\(\bar r\) ist niedriger als der natürliche Zins \(r_n\).</span></li>
+        <li data-s="3">\(\pi > \pi^e\)<span class="warum">Mit adaptiven Erwartungen steigt die Inflation von Periode zu Periode.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Negativer Nachfrageschock</h2>
+  <p class="frage">\(c_0\) oder \(b_0\) sinken (z. B. Finanzkrise). Anfangs \(Y = Y_n\), \(\pi^e = \bar\pi\) verankert.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"r","elemente":[
+        {"typ":"funktion","f":"10-1.2*x","von":0,"bis":8.3,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM (r̄)","labelbei":[8.6,4]},
+        {"typ":"linie","p":[[5,0],[5,10]],"farbe":"leise","label":"Y_n","labelbei":[5,9.4],"gestrichelt":true},
+        {"typ":"punkt","p":[5,4],"farbe":"akzent","label":"A"},
+        {"typ":"funktion","f":"7.6-1.2*x","von":0,"bis":6.3,"farbe":"is","label":"IS′","s":1},
+        {"typ":"punkt","p":[3,4],"farbe":"is","label":"B","lot":true,"xl":"Y′","s":2},
+        {"typ":"linie","p":[[0,1.6],[10,1.6]],"farbe":"z","label":"LM′ (r_n′)","labelbei":[8.2,1.6],"s":4},
+        {"typ":"punkt","p":[5,1.6],"farbe":"z","label":"C","s":4},
+        {"typ":"linie","p":[[0,0.6],[10,0.6]],"farbe":"leise","label":"Untergrenze","labelbei":[7.4,0.6],"gestrichelt":true,"s":5}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Wirkungskette">
+      <ol class="herleitung">
+        <li data-s="2">Kurze Frist: \(Y\downarrow\), \(r\) gleich, \(\pi < \bar\pi\)<span class="warum">Produktionslücke negativ.</span></li>
+        <li data-s="3">Zentralbank untätig: \(Y\) bleibt unter \(Y_n\)<span class="warum">Mit verankerten Erwartungen bleibt \(\pi\) dauerhaft unter \(\bar\pi\). Werden Erwartungen adaptiv, sinkt \(\pi\) immer weiter → \(r = i - \pi^e\) steigt bei fixem \(i\) → \(Y\) sinkt weiter: Deflationsspirale.</span></li>
+        <li data-s="4">Mittlere Frist: \(\bar r\) auf \(r_n'\) senken → C<span class="warum">\(Y = Y_n\), \(\pi = \bar \pi\) wieder erreicht.</span></li>
+        <li data-s="5">Problem: \(i \geq 0\)<span class="warum">Ist \(r_n'\) sehr niedrig, kann die Zentralbank \(r\) nicht weit genug senken.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Angebotsseite: strengeres Arbeitslosengeld (\(z\downarrow\))</h2>
+  <p class="frage">Adaptive Erwartungen \(\pi^e_t = \pi_{t-1}\), anfangs mittelfristiges Gleichgewicht.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik (unten Phillipskurve)">
+      <div class="graph" data-spec='{"x":"Y","y":"r","elemente":[
+        {"typ":"funktion","f":"10-1.2*x","von":0,"bis":8.3,"farbe":"is","label":"IS"},
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"LM (r̄)","labelbei":[8.6,4]},
+        {"typ":"punkt","p":[5,4],"farbe":"akzent","label":"A"},
+        {"typ":"linie","p":[[5,0],[5,10]],"farbe":"leise","label":"Y_n","labelbei":[5,9.4],"gestrichelt":true},
+        {"typ":"linie","p":[[6.5,0],[6.5,10]],"farbe":"z","label":"Y_n′","labelbei":[6.5,9.4],"gestrichelt":true,"s":1},
+        {"typ":"linie","p":[[0,2.2],[10,2.2]],"farbe":"z","label":"LM′","labelbei":[8.6,2.2],"s":3},
+        {"typ":"punkt","p":[6.5,2.2],"farbe":"z","label":"B","s":3}]}'></div>
+      <div class="graph" data-spec='{"x":"Y","y":"π − π^e","elemente":[
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"leise","gestrichelt":true},
+        {"typ":"funktion","f":"4+0.9*(x-5)","von":0.6,"bis":10,"farbe":"is","label":"PC"},
+        {"typ":"funktion","f":"4+0.9*(x-6.5)","von":2.1,"bis":10,"farbe":"z","label":"PC′","s":1},
+        {"typ":"punkt","p":[5,2.65],"farbe":"z","label":"A: π < π^e","s":2}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Wirkungskette">
+      <ol class="herleitung">
+        <li data-s="1">\(z\downarrow\): WS nach unten → \(u_n\downarrow\), \(Y_n\uparrow\)<span class="warum">PC verschiebt sich nach rechts.</span></li>
+        <li data-s="2">Kurze Frist: \(Y\) gleich, aber \(Y < Y_n'\) → \(\pi\) sinkt<span class="warum">Die Nachfrage hat sich noch nicht verändert.</span></li>
+        <li data-s="3">Mittlere Frist: Zentralbank senkt \(\bar r\) → \(Y = Y_n'\)<span class="warum">Niedrigerer Realzins → mehr Investitionen und Konsum. Inflation wieder stabil.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>

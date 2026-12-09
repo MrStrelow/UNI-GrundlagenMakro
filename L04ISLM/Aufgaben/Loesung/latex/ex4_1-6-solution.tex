@@ -1,0 +1,612 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage{natbib}
+\usepackage{lscape}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{tikz} 
+\usetikzlibrary{arrows,calc,intersections}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multirow}
+\linespread{1.1}
+\usepackage{setspace} 
+\usepackage{parskip}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{appendix}
+\usepackage{rotating}
+\usepackage{enumerate}
+
+\begin{document}
+
+\textbf{{\Large Musterlösung: Aufgabenblatt 4}\\
+PS Einführung in die Makroökonomik}\\
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.4pt}}
+
+\section{IS-LM Modell}
+
+\subsection{Beispiel}
+
+\begin{enumerate}[(a)]
+\item \textbf{Endogene und exogene Variablen:}\\
+\textbf{Endogen} (werden durch das Modell bestimmt): $C, I, Y_D, M, Y$. Bei Zinssteuerung wird die Geldmenge $M$ endogen an die Geldnachfrage angepasst, um den Zins $i$ zu halten.\\
+\textbf{Exogen} (von außen vorgegeben): $c_0, c_1, b_0, b_1, b_2, \bar{G}, \bar{T}, \bar{P}, \bar{i}$.
+
+\item \textbf{IS-Kurve $Y(i)$ algebraisch bestimmen:}\\
+Das Gütermarktgleichgewicht lautet $Y = Z \equiv C(Y,\bar{T}) + I(Y,i) + \bar{G}$.
+\begin{align*}
+Y &= c_0 + c_1 (Y-\bar{T}) + b_0 + b_1 Y - b_2 i + \bar{G} \\
+Y &= \frac{1}{1 - c_1 - b_1}(c_0  - c_1\bar{T} + b_0 - b_2 i + \bar{G}) \\
+\underbrace{Y}_{f(x)} &= \underbrace{\frac{c_0  - c_1\bar{T} + b_0+ \bar{G}}{1 - c_1 - b_1}}_{d} \underbrace{-\frac{b_2}{1 - c_1 - b_1}}_{\textcolor{red}{\textbf{-}}k} \cdot  \underbrace{i}_{x}\\
+\end{align*}
+Wir setzen nun ein und rechnen und bestimmen ''k'' und ''d''.
+\begin{align*}
+Y &= \frac{8.200  -  0,3\cdot 880 + 5.000 + 924}{1 -  0,3 - 0.15} -\frac{9.900}{1 - 0,3 - 0,15} \cdot  i\\
+Y &= 25.200 - 18.000  \cdot  i\\
+\end{align*}
+
+Alternativ können wir auch direkt einsetzen bevor wir die Form ohne Zahlen ''$k\cdot x+d$'' haben. Ich habe es aber hier als Übung für die Beispiele ohne Zahlen so eingefügt. 
+\begin{align*}
+Y &= Z \equiv C(Y,\bar{T}) + I(Y,i) + \bar{G} \\
+Y &= c_0 + c_1 (Y-\bar{T}) + b_0 + b_1 Y - b_2 i + \bar{G} \\
+Y &= 8.200 + 0,3(Y - 880) + 5.000 + 0,15Y - 9.900i + 924 \\
+Y &= 8.200 + 0,3Y - 264 + 5.000 + 0,15Y - 9.900i + 924 \\
+Y &= 13.860 + 0,45Y - 9.900i \\
+Y - 0,45Y &= 13.860 - 9.900i \implies 0,55Y = 13.860 - 9.900i \quad | : 0,55 \\
+Y &= \mathbf{25.200 - 18.000i}
+\end{align*}
+
+\item \textbf{LM-Kurve $\bar{i}$ bestimmen:}\\
+Da wir Zinssteuerung haben, ist $i(Y) = \bar{i}$. Das ist eine horizontale Linie ($f(x)=d + k\cdot x$, wo $k=0$ ist)Diese ist auf $10\%$ fixiert:
+$i = \bar{i} = 0,10$
+
+\item \textbf{Gleichgewichtseinkommen $Y(\bar{i})$ berechnen:}\\
+LM-Kurve in die IS-Kurve einsetzen. Hier ist $Y^*$ als Gleichgewichtseinkommen gekennzeichnet. In Zukunft werden wir aber einfach $Y$ schreiben.
+\begin{align*}
+Y^* &= \mathbf{25.200 - 18.000\bar{i}}
+Y^* &= 25.200 - 18.000 \cdot 0,10 \\
+Y^* &= 25.200 - 1.800 = \mathbf{23.400}
+\end{align*}
+
+\item \textbf{Geldmenge im Gleichgewicht $M(\bar{i})$:}\\
+Im IS-LM Modell betrachten wir die kurze Frist, daher sind die Preise konstant (wir setzen $P=1$).
+\begin{align*}
+M^d &= 0,5 Y - 90.000 i \\
+M^d &= 0,5 \cdot 23.400 - 90.000 \cdot 0,10 \\
+M^d &= 11.700 - 9.000 = \mathbf{2.700} \implies M^s = M^d = 2.700
+\end{align*}
+
+\item \textbf{Optional: Bei Geldmengensteuerung ($M^s = 2.700$):}\\
+LM-Kurve bei Geldmengensteuerung (aus $M/P = 0,5Y - 90.000i$ nach $i$ aufgelöst):
+\begin{align*}
+2.700 &= 0,5Y - 90.000i \implies \mathbf{i(Y) = \frac{0,5Y - 2.700}{90.000}}
+\end{align*}
+Gleichgewichtseinkommen: Setze $i(Y)$ in die IS-Kurve ($0,55Y = 13.860 - 9.900i$) ein:
+\begin{align*}
+0,55Y &= 13.860 - 9.900 \left(\frac{0,5Y - 2.700}{90.000}\right) = 13.860 - 0,11(0,5Y - 2.700) \\
+0,55Y &= 13.860 - 0,055Y + 297 \implies 0,605Y = 14.157 \implies \mathbf{Y = 23.400}
+\end{align*}
+Setze $Y$ in $i(Y)$ ein: $i = \frac{11.700 - 2.700}{90.000} = \mathbf{0,10}$.\\
+Es gibt keinen Unterschied im realen Gleichgewicht, nur der institutionelle Anker (Zins vs. Geldmenge) ist anders.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+% Geldmarkt
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick] (0.5,4.5) -- (4.5,0.5) node[right] {$M^d(Y)$};
+    \draw[red, thick] (2.5,0) node[below] {$2700$} -- (2.5,5) node[above] {$M^s$};
+    \draw[dotted, thick] (0,2.5) node[left] {$10\%$} -- (8,2.5);
+    \fill (2.5,2.5) circle (2pt) node[above right] {E};
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+% IS-LM
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (1,4.5) -- (5,0.5) node[right] {IS};
+    \draw[red, thick] (0,2.5) node[left] {LM} -- (6,2.5);
+    \draw[dotted, thick] (3,0) node[below] {$23400$} -- (3,6);
+    \fill (3,2.5) circle (2pt) node[above right] {E};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+% Gütermarkt
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (4.5,4.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1.5) -- (5,4) node[right] {$Z(i=10\%)$};
+    \draw[dotted, thick] (3,0) -- (3,3);
+    \draw[dotted, thick] (0,3) node[left] {$Z^*$} -- (3,3);
+    \fill (3,3) circle (2pt) node[above left] {E};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+\subsection{Beispiel}
+
+\textbf{(a) Herleitung der IS-Kurve durch Verschiebung von Z:}
+\textit{Ausgangsituation:} Wir suchen eine Funktion $Y(i)$. Wir müssen daher $i$ Ändern um Punkte auf der Funktion zu finden (entlang auf der Funktion gehen). Wenn wir andere exogene Variablen bzw. Parameter verändern, befinden wir uns auf einer Neuen Kurve (verschieben/Steigung ändern).
+\textit{Ökonomische Argumentation:} Die IS-Kurve stellt alle Gleichgewichte auf dem Gütermarkt dar. Ein Anstieg des Nominalzinsen ($i_1 > i_0$) führt zu höheren Finanzierungskosten für Unternehmen. Wir nehmen an, Investitionen sind großteils kreditfinanziert und deshalb direkt mit dem Nominalzins verbunden. Dadurch sinken die Investitionen ($I \downarrow$). Infolgedessen verschiebt sich die Gesamtnachfragekurve $Z \equiv C + I + G$ im Gütermarkt nach unten. Das neue Gleichgewichtseinkommen sinkt auf $Y_1 < Y_0$. Zeichne diese Wertepaare $A:(Y_0, i_0)$ und $B:(Y_1, i_1)$ in die $(Y, i)$-Ebene und verbinde diese um die IS-Kurve zu erhalten. Durch den Multiplikatoreffekt $>1$ ist die Reduktion insgesamt stärker als der erste Einbruch durch den Nominalins. Die zweit-, dritt-, ... Rundeneffekte durch verringertes Einkommen $Y$ durch $i$ (1. Runde), folgt veringerte Nachfrage $Z(Y)$, folgt geringere Produktion $Y=Z$, folgt geringeres Einkommen $Y$ (2. Runde), folgt geringere Nachfrage $Z()$... (3. Runde), ... und insgesamt $Y_1 << Y_0$ . \\
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (1,4) -- (5,0) node[right] {IS};
+    \draw[dotted, thick] (1.5,0) node[below] {$Y_1$} -- (1.5,6);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y_0$} -- (3.5,6);
+    \draw[dotted, thick] (0,3.5) node[left] {$i_1$} -- (2,3.5);
+    \draw[dotted, thick] (0,1.5) node[left] {$i_0$} -- (4,1.5);
+    \fill (1.5,3.5) circle (2pt) node[above right] {B};
+    \fill (3.5,1.5) circle (2pt) node[above right] {A};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene (Herleitung)}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (4.5,4.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1.75) -- (5,4.25) node[right] {$Z$ bei $i_0$};
+    \draw[blue, thick, dashed] (0,0.75) -- (5,3.25) node[right] {$Z$ bei $i_1 > i_0$};
+    \draw[dotted, thick] (1.5,0) -- (1.5,1.5);
+    \draw[dotted, thick] (3.5,0) -- (3.5,3.5);
+    \fill (1.5,1.5) circle (2pt) node[above left] {B'};
+    \fill (3.5,3.5) circle (2pt) node[above left] {A'};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\textit{Änderung von G:} Eine Änderung von $\bar{G}$ verändert die Gleichgewichte bei \textit{gegebenem} Zins. Im Gütermarkt sieht es gleich aus wie bei einer Änderung des Nominalzinses $i$ und es folgt  $Y_1 < Y_0$. Aber wenn wir die neuen Wertepaare anschauen ahben wir $(Y_0, i)$ und $(Y_1, i)$, ist eben dort der Nominalzins unverändert. Wir haben also ein neues Gleichgewicht erzeugt, bei gleichem Nominalzins welches einen kleinerers Einkommen hat $Y_1 < Y_0$. Die IS-Kurve stellt aber alle gleichgewichte zu verschiednene Nominalzinsen dar. Es ist deshalb nicht vergleichvbar. Eine Veränderungen von $G_1 < G_0$ leitet nicht die IS-Kurve her, sondern verschiebt die \textit{gesamte} IS-Kurve im Diagramm nach rechts (bei Erhöhung) oder links (bei Senkung). Wenn wir es uns genauer anschauen wollen $\underbrace{Y}_{f(x)} = \underbrace{\frac{c_0  - c_1\bar{T} + b_0+ \bar{\textcolor{red}{\textit{\textbf{G}}}}}{1 - c_1 - b_1}}_{d} \underbrace{-\frac{b_2}{1 - c_1 - b_1}}_{-k} \cdot  \underbrace{i}_{x}\\$, sehen wir $\bar{G}$ nur in ''d''. Dadurch verschiebt sich die IS Kurve nach links oder Rechts. Das Diagramm steht ''Kopf'', denn Y(i) ist unsere Funktion, aber sie ist auf der x-Achse eingezeichnet.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (-1,4) -- (3,0) node[right] {IS bei $G_dd0$};
+    \draw[thick] (1,4) -- (5,0) node[right] {IS bei $G_1$};
+    \draw[dotted, thick] (1.5,0) node[below] {$Y_1$} -- (1.5,6);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y_0$} -- (3.5,6);
+    \draw[dotted, thick] (0,1.5) node[left] {$i$} -- (4,1.5);
+    \fill (1.5,1.5) circle (2pt) node[above right] {B};
+    \fill (3.5,1.5) circle (2pt) node[above right] {A};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene (Herleitung)}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[dotted, thick] (1.5,0) node[below] {$Y_1$} -- (1.5,6);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y_0$} -- (3.5,6);
+    \draw[dotted, thick] (0,1.5) node[left] {$i$} -- (4,1.5);
+    \fill (1.5,1.5) circle (2pt) node[above right] {B?};
+    \fill (3.5,1.5) circle (2pt) node[above right] {A?};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=12cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (4.5,4.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1.75) -- (5,4.25) node[right] {$Z$ bei $G_0$};
+    \draw[blue, thick, dashed] (0,0.75) -- (5,3.25) node[right] {$Z$ bei $G_1 < G_0$};
+    \draw[dotted, thick] (1.5,0) -- (1.5,1.5);
+    \draw[dotted, thick] (3.5,0) -- (3.5,3.5);
+    \fill (1.5,1.5) circle (2pt) node[above left] {B'};
+    \fill (3.5,3.5) circle (2pt) node[above left] {A'};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{(b) Warum ist die IS-Kurve negativ geneigt?}
+Ausgehend von der in (a) beschriebenen Kausalkette: $i \uparrow \implies I \downarrow \implies Z \downarrow \implies Y \downarrow$. Ein höherer Nominalzinssatz geht mit einem niedrigeren Gleichgewichtseinkommen einher. Diese gegenläufige Beziehung führt zu einer fallenden (negativ geneigten) Kurve im Koordinatensystem.
+
+\textbf{(c) Ungleichgewichte abseits der IS-Kurve (links bzw. unterhalb):}
+Jeder Punkt auf der IS-Kurve bedeutet $Y = Z$. 
+Betrachten wir einen Punkt \textbf{links/unterhalb} der IS-Kurve (Punkt B in der Grafik unten): Für den gegebenen Zins $i_0$ ist das tatsächliche Einkommen $Y_B$ niedriger als das Gleichgewichtseinkommen $Y_{eq}$. Geht man im Gütermarkt vertikal beim Einkommen $Y_B$ nach oben, so liegt die Nachfragekurve $Z(i_0)$ oberhalb der $45^\circ$-Linie (wo $Y=Z$). Folglich gilt: Die Nachfrage ist größer als die Produktion $\implies \mathbf{Y < Z}$ (\textbf{Nachfrageüberhang}). 
+\textit{Umgekehrt:} Rechts/oberhalb der IS-Kurve (Punkt A) ist die Produktion größer als die Nachfrage $\implies \mathbf{Y > Z}$ (\textbf{Angebotsüberhang}).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+% Gütermarkt (oben)
+\draw[->, thick] (0,0) -- (9,0) node[right] {$Y$};
+\draw[->, thick] (0,0) -- (0,7) node[above] {$Z, Y$};
+\draw[thick] (0,0) -- (6.5,6.5) node[right] {$Y=Z$};
+
+% Nachfragefunktion für i_0
+\draw[blue, thick] (0,2) node[left] {$Z_0$} -- (8,6) node[right] {$Z(i_0)$};
+
+% Schnittpunkt E
+\draw[dotted, thick] (4,0) node[below] {$Y_{eq}$} -- (4,4);
+\fill (4,4) circle (2pt) node[above left] {$E$};
+
+% Punkt A (Y=6) -> Angebotsüberhang
+\draw[dotted, thick] (6,0) node[below] {$Y_A$} -- (6,6);
+\fill (6,5) circle (2pt) node[below right] {$Z(Y_A)$}; 
+\fill (6,6) circle (2pt) node[above left] {$Y_A$};
+\node[red] at (7,5.5) {$Y > Z$};
+
+% Punkt B (Y=2) -> Nachfrageüberhang
+\draw[dotted, thick] (2,0) node[below] {$Y_B$} -- (2,3);
+\fill (2,3) circle (2pt) node[above left] {$Z(Y_B)$}; 
+\fill (2,2) circle (2pt) node[below right] {$Y_B$};
+\node[red] at (1,2.5) {$Y < Z$};
+
+% IS-LM (unten)
+\begin{scope}[yshift=-7cm]
+\draw[->, thick] (0,0) -- (9,0) node[right] {$Y$};
+\draw[->, thick] (0,0) -- (0,5) node[above] {$i$};
+
+% IS-Kurve
+\draw[red, thick] (1,6) -- (6,1) node[right] {IS};
+
+% Zinslinie i_0
+\draw[dotted, thick] (0,3) node[left] {$i_0$} -- (7,3);
+
+% Punkte
+\draw[dotted, thick] (4,0) -- (4,3);
+\fill (4,3) circle (2pt) node[below left] {$E'$};
+
+\draw[dotted, thick] (6,0) -- (6,3);
+\fill (6,3) circle (2pt) node[above] {$A' (Y > Z)$};
+\draw[<-, thick] (4.2,3) -- (5.8,3); % Pfeil zurück zu E
+
+\draw[dotted, thick] (2,0) -- (2,3);
+\fill (2,3) circle (2pt) node[above] {$B' (Y < Z)$};
+\draw[->, thick] (2.2,3) -- (3.8,3); % Pfeil zu E
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{(d) Herleitung der LM-Kurve (bei Zinssteuerung):}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick] (0.5,4.5) -- (4.5,0.5) node[right] {$M^d(Y_1)$};
+    \draw[blue, thick, dashed] (0.5,3.5) -- (3.5,0.5) node[left] {$M^d(Y_0)$};
+    \draw[red, thick] (1.5,0) -- (1.5,5) node[above] {$M^s_0$};
+    \draw[red, thick, dashed] (2.5,0) -- (2.5,5) node[above] {$M^s_1$};
+    \draw[dotted, thick] (0,2.5) node[left] {$\bar{i}$} -- (8,2.5);
+    \fill (1.5,2.5) circle (2pt) node[below left] {A};
+    \fill (2.5,2.5) circle (2pt) node[below right] {B};
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[red, thick] (0,2.5) node[left] {LM} -- (6,2.5);
+    \draw[dotted, thick] (1.5,0) node[below] {$Y_0$} -- (1.5,3.5);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y_1$} -- (3.5,3.5);
+    \fill (1.5,2.5) circle (2pt) node[above] {A'};
+    \fill (3.5,2.5) circle (2pt) node[above] {B'};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene (Herleitung)}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Wir haben die Ausgangsituation dass wir eine Funktion $i(Y)$ suchen. Wir müssen also $Y$ ändern um zwei Punkte auf der Funktion $i(Y)$ zu finden. Sonst verschieben wir diese und haben zwei Kurven.
+\textit{Ökonomische Argumentation:} Steigt das Einkommen ($Y_1 > Y_0$), tätigen die Akteure mehr Transaktionen und benötigen mehr Liquidität. Die Geldnachfrage $M^d$ verschiebt sich im Geldmarkt nach rechts. Da die Zentralbank bei Zinssteuerung den Nominalzinssatz $i$ strikt auf $\bar{i}$ hält, muss sie das Geldangebot $M^s$ endogen ausweiten (Sprung von $M^s$ nach rechts), um den Druck auf die Nominalzinsen auszugleichen. In der $(Y, i)$-Ebene ergibt sich für jedes beliebige Einkommensniveau immer derselbe Zins $\bar{i}$. Die LM-Kurve ist horizontal. Das bedeutet sie ist Einkommensunabhängig $i(Y)=\bar{i}$ und bietet keine automatische Stabilitsation.
+\textit{Änderung von i:} Wenn die Zentralbank ihren Leitzins $i$ ändert, leitet dies die LM-Kurve nicht her, sondern verschiebt die \textit{gesamte} (horizontale) LM-Kurve nach oben oder unten. Gleiche technische Argumente wie bei der IS-Kurve.
+
+\subsection{Beispiel}
+
+\textbf{(a) Zentralbank kauft Wertpapiere (Expansive Geldpolitik):}
+\begin{itemize}
+    \item \textit{Geldmarkt:} Durch den Kauf von Wertpapieren durch die ZB steigt der Wertpapierkurs, im Gegenzug sinkt die Rendite (der Nominalzinssatz $i$). Das Geldangebot $M^s$ verschiebt sich nach rechts.
+    \item \textit{IS-LM-Ebene:} Die horizontale LM-Kurve verschiebt sich nach unten auf das neue, niedrigere Zinsniveau $i_1 < i_0$.
+    \item \textit{Gütermarkt:} Der niedrigere Zins verbilligt Kredite und stimuliert die Investitionen ($I \uparrow$). Die Gesamtnachfrage $Z$ verschiebt sich nach oben. Über den Multiplikator steigt das Gleichgewichtseinkommen $Y$.
+    \item \textit{Wirkungen:} $i \downarrow$, $Y \uparrow$, $I \uparrow$ (wegen geringeren Finanzierungskosten und höherem Y), $C \uparrow$ (wegen höherem verfügbaren Einkommen).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick] (0.5,4) -- (4,0.5) node[right] {$M^d$};
+    \draw[red, thick] (1.5,0) -- (1.5,5) node[above] {$M^s_0$};
+    \draw[red, thick, dashed] (2.5,0) -- (2.5,5) node[above] {$M^s_1$};
+    \draw[dotted, thick] (0,3) node[left] {$i_0$} -- (8,3);
+    \draw[dotted, thick] (0,2) node[left] {$i_1$} -- (8,2);
+    \fill (1.5,3) circle (2pt) node[left] {0};
+    \fill (2.5,2) circle (2pt) node[left] {1};
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (1,4) -- (5,0) node[right] {IS};
+    \draw[red, thick] (0,3) node[left] {$LM_0$} -- (6,3);
+    \draw[red, thick, dashed] (0,2) node[left] {$LM_1$} -- (6,2);
+    \draw[dotted, thick] (2,0) node[below] {$Y_0$} -- (2,6);
+    \draw[dotted, thick] (3,0) node[below] {$Y_1$} -- (3,6);
+    \fill (2,3) circle (2pt) node[above right] {0};
+    \fill (3,2) circle (2pt) node[above right] {1};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (4.5,4.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1) -- (5,3.5) node[right] {$Z(i_0)$};
+    \draw[blue, thick, dashed] (0,1.5) -- (5,4) node[right] {$Z(i_1)$};
+    \fill (2,2) circle (2pt) node[above left] {0};
+    \fill (3,3) circle (2pt) node[above left] {1};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b) Finanzminister erhöht Steuern (Kontraktive Fiskalpolitik):}
+\begin{itemize}
+    \item \textit{Gütermarkt:} Höhere Steuern $T$ senken das verfügbare Einkommen $Y_D$. Der Konsum $C$ sinkt. Die Gesamtnachfrage $Z$ verschiebt sich nach unten, wodurch das Gleichgewichtseinkommen $Y$ fällt.
+    \item \textit{IS-LM-Ebene:} Da zu demselben Zins nun ein geringeres Einkommen herrscht, verschiebt sich die gesamte IS-Kurve nach links.
+    \item \textit{Geldmarkt:} Durch das gesunkene Einkommen $Y$ fällt die Geldnachfrage (weniger Transaktionskasse nötig), $M^d$ verschiebt sich nach links. Da die ZB Zinssteuerung betreibt, reduziert sie das Geldangebot $M^s$ (Verschiebung nach links), um ein Abfallen des Zinses zu verhindern.
+    \item \textit{Wirkungen:} $Y \downarrow$, $i$ bleibt \textbf{konstant} (Zinssteuerung), $C \downarrow$ (wegen höherem T und geringerem Y), $I \downarrow$ (Zins ist gleich, aber Y ist gesunken, wodurch der Einkommenseffekt der Investitionen überwiegt).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick] (1.5,4.5) -- (4.5,1.5) node[right] {$M^d(Y_0)$};
+    \draw[blue, thick, dashed] (0.5,3.5) -- (3.5,0.5) node[left] {$M^d(Y_1)$};
+    \draw[red, thick] (3,0) -- (3,5) node[above] {$M^s_0$};
+    \draw[red, thick, dashed] (1,0) -- (1,5) node[above] {$M^s_1$};
+    \draw[dotted, thick] (0,3) node[left] {$\bar{i}$} -- (8,3);
+    \fill (3,3) circle (2pt) node[right] {0};
+    \fill (2,3) circle (2pt) node[left] {1};
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (2,5) -- (5,1.5) node[right] {$IS_0$};
+    \draw[thick, dashed] (1,4.5) -- (4,1) node[right] {$IS_1$};
+    \draw[red, thick] (0,3) node[left] {LM} -- (6,3);
+    \draw[dotted, thick] (3.7,0) node[below] {$Y_0$} -- (3.7,6);
+    \draw[dotted, thick] (2.2,0) node[below] {$Y_1$} -- (2.2,6);
+    \fill (3.7,3) circle (2pt) node[above right] {0};
+    \fill (2.2,3) circle (2pt) node[above left] {1};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (4.5,4.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1.8) -- (5,4.3) node[right] {$Z(T_0)$};
+    \draw[blue, thick, dashed] (0,1.1) -- (5,3.6) node[right] {$Z(T_1 > T_0)$};
+    \fill (3.7,3.7) circle (2pt) node[above left] {0};
+    \fill (2.2,2.2) circle (2pt) node[above left] {1};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+\subsection{Beispiel}
+ Wir stellen folgendes \textbf{grafisch} dar. Bedeutet wir haben den Fokus auf der ökonomischen Begründung. Dadurch müssen auch die Steigungen und sonstige Parameter nur schematisch dargestellt werden. Der genaue Wert der Steigung von Z ist z.B. volkommen egal. Aber kurz auch \textbf{algebraisch}, aber als Erinnerung an den Gütermarkt. Wenn wir mehrere Änderungen analysieren wollen, hilft uns das Totale Differential der IS-Gleichung bei zinsgesteuerter LM Kurve $\Delta Y = \frac{\partial Y}{\partial \bar{G}} \Delta\bar{G} + \frac{\partial Y}{\partial \bar{T}} \Delta\bar{T} + \frac{\partial \bar{Y}}{\partial \bar{i}} \Delta\bar{i}$. Wobei wir hier durch $\Delta \bar{T} = 0$ folgende gegenläufige Fiskal und Geldpolitik  haben $\Delta Y = \frac{\partial Y}{\partial \bar{G}} \Delta\bar{G} + \frac{\partial \bar{Y}}{\partial \bar{i}} \Delta\bar{i} = 0$. Weiters  $\Delta Y = \frac{1}{1-c_1-b_1} \Delta\bar{G} + \frac{-b_2}{1-c_1-b_1} \Delta\bar{i} = 0$ und umgeformt $\Delta\bar{i} = \frac{1}{b_2} \cdot \Delta\bar{G}$. Das beantwortet die Frage, wie viel muss die Zentral bank die Nominalzinsen verändern $\Delta\bar{i}$ um die geänderte Fiskalpolitik $\Delta\bar{G}$ auszugleichen.
+
+\textbf{(a) Ziel: $i \uparrow$, Y konstant.}\\
+\textit{Maßnahme:} Kontraktive Geldpolitik (Leitzins rauf $\implies$ LM $\uparrow$) kombiniert mit Expansiver Fiskalpolitik (Staatsausgaben rauf $\implies$ IS $\rightarrow$).\\
+\textit{Auswirkung:} Durch $i \uparrow$ würden die privaten Investitionen sinken (Crowding-out) und $Y$ abwürgen. Damit $Y$ konstant bleibt, gleicht der Staat diesen Ausfall durch höhere Eigeninvestitionen ($G \uparrow$) aus. Der Konsum $C$ bleibt konstant. $I$ fällt stark.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick] (1,4.5) -- (4,1.5) node[right] {$M^d(Y)$};
+    \draw[red, thick] (3,0) -- (3,5) node[above] {$M^s_0$};
+    \draw[red, thick, dashed] (2,0) -- (2,5) node[above] {$M^s_1$};
+    \draw[dotted, thick] (0,2.5) node[left] {$i_0$} -- (8,2.5);
+    \draw[dotted, thick] (0,3.5) node[left] {$i_1$} -- (8,3.5);
+    \fill (3,2.5) circle (2pt) node[right] {0};
+    \fill (2,3.5) circle (2pt) node[right] {1};
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (1,4) -- (4,1) node[right] {$IS_0$};
+    \draw[thick, dashed] (1,5) -- (4,2) node[right] {$IS_1$};
+    \draw[red, thick] (0,2.5) node[left] {$LM_0$} -- (6,2.5);
+    \draw[red, thick, dashed] (0,3.5) node[left] {$LM_1$} -- (6,3.5);
+    \draw[dotted, thick] (2.5,0) node[below] {$Y$} -- (2.5,6);
+    \fill (2.5,2.5) circle (2pt) node[below left] {0};
+    \fill (2.5,3.5) circle (2pt) node[above right] {1};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (4.5,4.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1.25) -- (5,3.75);
+    \node[right] at (5,3.25) {($Z_0 = Z_1$, Z-Kurve identisch, da Y konstant)};
+    \fill (2.5,2.5) circle (2pt) node[above left] {0,1};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b) Ziel: Budgetdefizit $\downarrow$ ($T \uparrow$), Y konstant.}\\
+Auch hier nochmal kurz algeraisch. Totale Differential der IS-Gleichung bei zinsgesteuerter LM Kurve $\Delta Y = \frac{\partial Y}{\partial \bar{G}} \Delta\bar{G} + \frac{\partial Y}{\partial \bar{T}} \Delta\bar{T} + \frac{\partial \bar{Y}}{\partial \bar{i}} \Delta\bar{i}$. Wobei wir hier durch $\Delta \bar{G} = 0$ folgende gegenläufige Fiskal und Geldpolitik  haben $\Delta Y = \frac{\partial Y}{\partial \bar{T}} \Delta\bar{T} + \frac{\partial \bar{Y}}{\partial \bar{i}} \Delta\bar{i} = 0$. Weiters  $\Delta Y = \frac{-c_1}{1-c_1-b_1} \Delta\bar{T} + \frac{-b_2}{1-c_1-b_1} \Delta\bar{i} = 0$ und umgeformt $\Delta\bar{i} = -\frac{c_1}{b_2} \cdot \Delta\bar{G}$. Das beantwortet die Frage, wie viel muss die Zentral bank die Nominalzinsen verändern $\Delta\bar{i}$ um die geänderte Fiskalpolitik $\Delta\bar{T}$ auszugleichen.
+
+\textit{Maßnahme:} Kontraktive Fiskalpolitik (Steuern rauf $\implies$ IS $\leftarrow$) kombiniert mit Expansiver Geldpolitik (Leitzins runter $\implies$ LM $\downarrow$).\\
+\textit{Auswirkung:} Höhere Steuern senken das verfügbare Einkommen und dämpfen den Konsum ($C \downarrow$). Normalerweise würde $Y$ sinken. Um dies zu verhindern, senkt die Zentralbank den Zins. Der günstige Zins kurbelt die Investitionen an ($I \uparrow$). Die zusätzlichen Investitionen füllen exakt die Lücke im Gütermarkt, die der eingebrochene Konsum hinterlassen hat.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick] (1,4.5) -- (4,1.5) node[right] {$M^d(Y)$};
+    \draw[red, thick] (2,0) -- (2,5) node[above] {$M^s_0$};
+    \draw[red, thick, dashed] (3,0) -- (3,5) node[above] {$M^s_1$};
+    \draw[dotted, thick] (0,3.5) node[left] {$i_0$} -- (8,3.5);
+    \draw[dotted, thick] (0,2.5) node[left] {$i_1$} -- (8,2.5);
+    \fill (2,3.5) circle (2pt) node[right] {0};
+    \fill (3,2.5) circle (2pt) node[right] {1};
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (2,5) -- (5,2) node[right] {$IS_0$};
+    \draw[thick, dashed] (2,4) -- (5,1) node[right] {$IS_1$};
+    \draw[red, thick] (0,3.5) node[left] {$LM_0$} -- (6,3.5);
+    \draw[red, thick, dashed] (0,2.5) node[left] {$LM_1$} -- (6,2.5);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y$} -- (3.5,6);
+    \fill (3.5,3.5) circle (2pt) node[above right] {0};
+    \fill (3.5,2.5) circle (2pt) node[below left] {1};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (4.5,4.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1.75) -- (5,4.25) node[right] {$Z_0=Z_1$};
+    \fill (3.5,3.5) circle (2pt) node[above left] {0,1};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Beispiel}
+
+\textbf{(a) Erhöhung der Staatsausgaben ($G \uparrow$):} 
+Ein Anstieg von $G$ erhöht direkt die autonome Nachfrage. Die $Z$-Kurve verschiebt sich im Gütermarkt nach oben. Bei konstantem Zins ergibt sich ein neues, höheres Gleichgewichtseinkommen $Y_1 > Y_0$. Da nun zu demselben Zinsniveau ein höheres Einkommen gehört, muss sich die gesamte \textbf{IS-Kurve nach rechts} verschoben haben. (Am Geldmarkt passt die ZB endogen $M^s$ an, da sich $M^d$ wegen dem gestiegenen $Y$ nach rechts verschiebt).
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick] (0.5,3.5) -- (3.5,0.5) node[left] {$M^d_0$};
+    \draw[blue, thick, dashed] (0.5,4.5) -- (3.5,1.5) node[right] {$M^d_1$};
+    \draw[red, thick] (2,0) -- (2,5);
+    \draw[red, thick, dashed] (3,0) -- (3,5);
+    \draw[dotted, thick] (0,2) node[left] {$\bar{i}$} -- (8,2);
+    \fill (2,2) circle (2pt);
+    \fill (3,2) circle (2pt);
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (1,4.5) -- (4,1.5) node[left] {$IS_0$};
+    \draw[thick, dashed] (2.5,4.5) -- (5.5,1.5) node[right] {$IS_1$};
+    \draw[red, thick] (0,2) node[left] {LM} -- (6,2);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y_0$} -- (3.5,6);
+    \draw[dotted, thick] (5,0) node[below] {$Y_1$} -- (5,6);
+    \fill (3.5,2) circle (2pt) node[above left] {0};
+    \fill (5,2) circle (2pt) node[above right] {1};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (5.5,5.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1.75) -- (5,4.25) node[right] {$Z_0$};
+    \draw[blue, thick, dashed] (0,2.5) -- (5,5) node[right] {$Z_1 (G\uparrow)$};
+    \fill (3.5,3.5) circle (2pt) node[above left] {0};
+    \fill (5,5) circle (2pt) node[above left] {1};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b) Erhöhung der Nettosteuern ($T \uparrow$):}
+Höhere Steuern senken das verfügbare Einkommen ($Y_D \downarrow \implies C \downarrow \implies Z \downarrow$). Die Nachfragekurve verschiebt sich nach unten. Bei konstantem Zins sinkt das Gleichgewichtseinkommen. Folglich verschiebt sich die \textbf{IS-Kurve nach links}.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick, dashed] (0.5,3.5) -- (3.5,0.5) node[left] {$M^d_1$};
+    \draw[blue, thick] (0.5,4.5) -- (3.5,1.5) node[right] {$M^d_0$};
+    \draw[red, thick] (2,0) -- (2,5);
+    \draw[red, thick, dashed] (3,0) -- (3,5);
+    \draw[dotted, thick] (0,2) node[left] {$\bar{i}$} -- (8,2);
+    \fill (2,2) circle (2pt);
+    \fill (3,2) circle (2pt);
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick, dashed] (1,4.5) -- (4,1.5) node[left] {$IS_1$};
+    \draw[thick] (2.5,4.5) -- (5.5,1.5) node[right] {$IS_0$};
+    \draw[red, thick] (0,2) node[left] {LM} -- (6,2);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y_1$} -- (3.5,6);
+    \draw[dotted, thick] (5,0) node[below] {$Y_0$} -- (5,6);
+    \fill (3.5,2) circle (2pt) node[above left] {1};
+    \fill (5,2) circle (2pt) node[above right] {0};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (5.5,5.5) node[right] {$Y=Z$};
+    \draw[blue, thick, dashed] (0,1.75) -- (5,4.25) node[right] {$Z_1 (T\uparrow)$};
+    \draw[blue, thick] (0,2.5) -- (5,5) node[right] {$Z_0$};
+    \fill (3.5,3.5) circle (2pt) node[above left] {1};
+    \fill (5,5) circle (2pt) node[above left] {0};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+\subsection{Beispiel}
+
+Strukturelles Modell auflösen (allgemeine Form):
+\begin{align*}
+Y &= C + I + G \\
+Y &= c_0 + c_1(Y - T) + b_0 - b_2 i + b_1 Y + G \\
+Y(1 - c_1 - b_1) &= c_0 - c_1 T + b_0 - b_2 i + G \\
+Y &= \frac{1}{1 - c_1 - b_1} [c_0 - c_1 T + b_0 - b_2 i + G]
+\end{align*}
+Mit Werten: $c_1=0,45, b_1=0,15, b_2=2000$. Marginaler Abfluss: $1-0,45-0,15=0,40$.
+
+\begin{enumerate}[(a)]
+\item \textbf{Staatsausgaben- und Steuermultiplikator:}\\
+Staatsausgabenmultiplikator: $\frac{\partial Y}{\partial G} = \frac{1}{0,4} = \mathbf{2,5}$. \\
+Steuermultiplikator: $\frac{\partial Y}{\partial T} = \frac{-c_1}{0,4} = \frac{-0,45}{0,4} = \mathbf{-1,125}$.
+
+\item \textbf{Veränderung von Y bei Änderung von i:}\\
+$\frac{\partial Y}{\partial i} = \frac{-b_2}{0,4} = \frac{-2000}{0,4} = \mathbf{-5.000}$.
+
+\item \textbf{Reaktion der ZB auf $\Delta \bar{G} = 100$ (Ziel Y konstant):}\\
+Totales Differential für $\Delta Y = 0$:
+$\Delta Y = \frac{\partial Y}{\partial \bar{G}} \Delta\bar{G} + \frac{\partial Y}{\partial \bar{T}} \Delta\bar{T} + \frac{\partial \bar{Y}}{\partial \bar{i}} \Delta\bar{i}$, wobei $\Delta \bar{T} = 0$. Also $\Delta Y = \frac{\partial Y}{\partial \bar{G}} \Delta\bar{G} + \frac{\partial \bar{Y}}{\partial \bar{i}} \Delta\bar{i} = 0$\\
+$0 = 2,5 \cdot \Delta \bar{G} - 5.000 \cdot \Delta \bar{i} \implies 0 = 2,5(100) - 5000 \Delta \bar{i} \implies 5000 \Delta \bar{i} = 250 \implies \Delta \bar{i} = \frac{250}{5000} = \mathbf{0,05}$.\\
+Die ZB muss den Zins um \textbf{5 Prozentpunkte} anheben (Restriktive Geldpolitik, um den expansiven Fiskalschock zu neutralisieren).
+
+\item \textbf{Gleichgewichtswerte berechnen:}\\
+\textbf{Vorher} ($i=0,0175, G=400$):
+$Y = 2,5 [220 - 135 + 200 - 35 + 400] = 2,5 \cdot 650 = \mathbf{1.625}$. \\
+$M = 2(1.625) - 8000(0,0175) = 3250 - 140 = \mathbf{3.110}$. \\
+\textbf{Nachher} ($i=0,0675, G=500$):
+$Y = 2,5 [220 - 135 + 200 - 135 + 500] = 2,5 \cdot 650 = \mathbf{1.625}$. \\
+$M = 2(1.625) - 8000(0,0675) = 3250 - 540 = \mathbf{2.710}$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (5,0) node[right] {$M/P$};
+    \draw[blue, thick] (1,4) -- (4,1) node[right] {$M^d(Y)$};
+    \draw[red, thick] (3,0) node[below] {3110} -- (3,5) node[above] {$M^s_0$};
+    \draw[red, thick, dashed] (2,-0.5) node[below] {2710} -- (2,4.5) node[above] {$M^s_1$};
+    \draw[dotted, thick] (0,2) node[left] {$1,75\%$} -- (8,2);
+    \draw[dotted, thick] (0,3) node[left] {$6,75\%$} -- (8,3);
+    \fill (3,2) circle (2pt) node[right] {0};
+    \fill (2,3) circle (2pt) node[right] {1};
+    \node at (2.5, -1.5) {\textbf{Geldmarkt}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=0cm]
+    \draw[<->, thick] (0,5) node[above] {$i$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (1.5,4) -- (4.5,1) node[right] {$IS_0$};
+    \draw[thick, dashed] (1.5,5) -- (4.5,2) node[right] {$IS_1$};
+    \draw[red, thick] (0,2) node[left] {$LM_0$} -- (6,2);
+    \draw[red, thick, dashed] (0,3) node[left] {$LM_1$} -- (6,3);
+    \draw[dotted, thick] (3.5,0) node[below] {$Y=1625$} -- (3.5,6);
+    \fill (3.5,2) circle (2pt) node[below left] {0};
+    \fill (3.5,3) circle (2pt) node[above right] {1};
+    \node at (3, -1.5) {\textbf{IS-LM Ebene}};
+\end{scope}
+\begin{scope}[xshift=8cm, yshift=6cm]
+    \draw[<->, thick] (0,5) node[above] {$Z$} -- (0,0) -- (6,0) node[right] {$Y$};
+    \draw[thick] (0,0) -- (4.5,4.5) node[right] {$Y=Z$};
+    \draw[blue, thick] (0,1.75) -- (5,4.25);
+    \node[right] at (5,3.75) {$Z_0 = Z_1$};
+    \fill (3.5,3.5) circle (2pt) node[above left] {0,1};
+    \node at (3, -1) {\textbf{Gütermarkt}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\end{document}

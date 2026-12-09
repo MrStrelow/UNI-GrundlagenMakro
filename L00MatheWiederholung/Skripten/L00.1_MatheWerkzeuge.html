@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathe-Werkzeuge</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../z_assets/folien.css">
+<script defer src="../../z_assets/folien.js"></script>
+</head>
+<body>
+<header class="kopf"><h1>Mathe-Werkzeuge für die Makroökonomik</h1><span class="lektion">L00 · Übung 0</span><span class="zaehler" id="zaehler"></span></header>
+<main>
+
+<section class="folie">
+  <h2>Eine Gleichung nach \(Y\) auflösen</h2>
+  <p class="frage">Ziel: links nur die endogene Variable, rechts nur Exogenes.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(Y = c_0 + c_1 (Y - \bar T) + \bar I + \bar G\)<span class="warum">Ausgangspunkt: \(Y\) steht links <b>und</b> rechts.</span></li>
+        <li data-s="1">\(Y = c_0 + c_1 Y - c_1 \bar T + \bar I + \bar G\)<span class="warum">Klammer ausmultiplizieren.</span></li>
+        <li data-s="2">\(Y - c_1 Y = c_0 - c_1 \bar T + \bar I + \bar G\)<span class="warum">\(c_1 Y\) auf beiden Seiten abziehen.</span></li>
+        <li data-s="3">\((1 - c_1)\,Y = c_0 - c_1 \bar T + \bar I + \bar G\)<span class="warum">\(Y\) herausheben.</span></li>
+        <li data-s="4">\(Y = \dfrac{c_0 - c_1 \bar T + \bar I + \bar G}{1 - c_1}\)<span class="warum">Durch \((1 - c_1) \neq 0\) dividieren.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Regeln">
+      <ul>
+        <li>Was man auf einer Seite tut, tut man auch auf der anderen.</li>
+        <li>Erst ausmultiplizieren, dann sortieren, dann herausheben.</li>
+        <li>Nie durch einen Ausdruck dividieren, der 0 sein kann.</li>
+        <li>Am Ende prüfen: Kommt rechts noch eine endogene Variable vor?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Ableitung = Wirkung einer kleinen Änderung</h2>
+  <p class="frage">Wie stark ändert sich \(Y\), wenn \(\bar G\) um eine Einheit steigt?</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(Y = \dfrac{1}{1-c_1}\left(c_0 - c_1\bar T + \bar I + \bar G\right)\)</li>
+        <li data-s="1">\(\dfrac{\partial Y}{\partial \bar G} = \dfrac{1}{1 - c_1}\)<span class="warum">Partielle Ableitung: Alles außer \(\bar G\) gilt als Konstante.</span></li>
+        <li data-s="2">\(\dfrac{\partial Y}{\partial \bar T} = \dfrac{-c_1}{1 - c_1}\)<span class="warum">\(\bar T\) steht mit dem Faktor \(-c_1\) in der Klammer.</span></li>
+        <li data-s="3">\(\Delta Y \approx \dfrac{\partial Y}{\partial \bar G}\,\Delta \bar G\)<span class="warum">Bei linearen Modellen gilt das sogar exakt.</span></li>
+      </ol>
+      <div class="ergebnis" data-s="4">\(c_1 = 0{,}6\): \(\frac{\partial Y}{\partial \bar G} = \frac{1}{0{,}4} = 2{,}5\). Ein Euro mehr Staatsausgaben erhöht \(Y\) um 2,5 Euro.</div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Ableitung als Steigung">
+      <div class="graph" data-spec='{"x":"G","y":"Y","elemente":[
+        {"typ":"funktion","f":"2+0.7*x","von":0,"bis":10,"farbe":"z","label":"Y(G)"},
+        {"typ":"punkt","p":[4,4.8],"farbe":"akzent"},
+        {"typ":"linie","p":[[4,4.8],[7,4.8]],"farbe":"leise","gestrichelt":true},
+        {"typ":"linie","p":[[7,4.8],[7,6.9]],"farbe":"leise","gestrichelt":true},
+        {"typ":"text","p":[5.2,4.2],"t":"ΔG","farbe":"leise"},
+        {"typ":"text","p":[7.2,5.7],"t":"ΔY","farbe":"leise"}]}'></div>
+      <p>Die Ableitung ist die Steigung: \(\Delta Y / \Delta G\).</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Bewegung entlang der Kurve oder Verschiebung?</h2>
+  <p class="frage">Kurve \(Y = \bar A - b\,i\) in der \((Y, i)\)-Ebene.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y","y":"i","elemente":[
+        {"typ":"funktion","f":"8-0.8*x","von":0,"bis":10,"farbe":"is","label":"Ā"},
+        {"typ":"punkt","p":[5,4],"farbe":"akzent","label":"A","lot":true,"xl":"Y₀","yl":"i₀","s":1},
+        {"typ":"punkt","p":[7.5,2],"farbe":"akzent","label":"B","lot":true,"xl":"Y₁","yl":"i₁","s":2},
+        {"typ":"pfeil","von":[5.3,3.7],"nach":[7.1,2.3],"farbe":"akzent","s":2},
+        {"typ":"funktion","f":"9.6-0.8*x","von":0,"bis":10,"farbe":"z","label":"Ā′","s":3},
+        {"typ":"pfeil","von":[5.2,4.1],"nach":[6.8,4.1],"farbe":"z","s":3}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Formeln">
+      <ol class="herleitung">
+        <li>\(i = \dfrac{\bar A}{b} - \dfrac{1}{b}\,Y\)<span class="warum">Nach der Variablen auf der senkrechten Achse auflösen.</span></li>
+        <li data-s="2"><b>Bewegung:</b> \(i\) sinkt → \(Y\) steigt<span class="warum">Die Variable einer Achse ändert sich: von A nach B auf derselben Kurve.</span></li>
+        <li data-s="3"><b>Verschiebung:</b> \(\bar A\) steigt<span class="warum">Etwas, das auf keiner Achse steht, ändert sich: Die ganze Kurve verschiebt sich.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Waagrechte und senkrechte Linien</h2>
+  <p class="frage">Eine exogen fixierte Größe ergibt eine Gerade parallel zu einer Achse.</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Grafik">
+      <div class="graph" data-spec='{"x":"Y bzw. M","y":"i","elemente":[
+        {"typ":"linie","p":[[0,4],[10,4]],"farbe":"lm","label":"i = ī","labelbei":[8,4]},
+        {"typ":"linie","p":[[6,0],[6,10]],"farbe":"is","label":"M = M̄","labelbei":[6,9.2],"s":1}]}'></div>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Merkregel">
+      <ul>
+        <li>\(i = \bar i\): Die Zentralbank fixiert den Zins. Egal wie groß \(Y\) ist, \(i\) bleibt gleich → <b>waagrecht</b>.</li>
+        <li data-s="1">\(M = \bar M\): Das Geldangebot hängt nicht von \(i\) ab → <b>senkrecht</b> (vollkommen unelastisch).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Potenzregeln: Pro-Kopf-Produktion</h2>
+  <p class="frage">Cobb-Douglas: \(Y = K^\alpha N^{1-\alpha}\), \(0 < \alpha < 1\).</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(\dfrac{Y}{N} = \dfrac{K^\alpha N^{1-\alpha}}{N}\)<span class="warum">Beide Seiten durch \(N\) dividieren.</span></li>
+        <li data-s="1">\(\dfrac{K^\alpha N^{1-\alpha}}{N^1} = K^\alpha N^{-\alpha}\)<span class="warum">\(a^m / a^n = a^{m-n}\): \(1 - \alpha - 1 = -\alpha\).</span></li>
+        <li data-s="2">\(K^\alpha N^{-\alpha} = \left(\dfrac{K}{N}\right)^{\alpha}\)<span class="warum">\(a^n b^n = (ab)^n\).</span></li>
+        <li data-s="3">\(y = k^\alpha\) mit \(y = \frac{Y}{N}\), \(k = \frac{K}{N}\)</li>
+        <li data-s="4">\(\dfrac{\partial Y}{\partial K} = \alpha K^{\alpha - 1} N^{1 - \alpha}\)<span class="warum">\(\alpha - 1 < 0\): Wächst \(K\), sinkt das Grenzprodukt des Kapitals.</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"k","y":"y","elemente":[
+        {"typ":"funktion","f":"3*Math.pow(x,0.5)","von":0,"bis":10,"farbe":"z","label":"y = k^α"}]}'></div>
+      <p>Konkav: Jede zusätzliche Einheit Kapital bringt weniger zusätzlichen Output.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folie">
+  <h2>Steady State: keine Änderung mehr</h2>
+  <p class="frage">\(\Delta K = I - \delta K\) mit \(I = sY\) und \(Y = K^\alpha\) (nur als Rechenübung).</p>
+  <div class="zwei">
+    <div class="fokus" data-titel="Fokus: Herleitung">
+      <ol class="herleitung">
+        <li>\(0 = \Delta K = sY - \delta K\)<span class="warum">Steady State: \(\Delta K = 0\).</span></li>
+        <li data-s="1">\(0 = sK^\alpha - \delta K\)<span class="warum">\(Y\) ersetzen: Nur noch \(K\) kommt vor.</span></li>
+        <li data-s="2">\(sK^\alpha = \delta K \;\Rightarrow\; \dfrac{s}{\delta} = K^{1-\alpha}\)<span class="warum">Durch \(\delta K^\alpha\) dividieren.</span></li>
+        <li data-s="3">\(K^* = \left(\dfrac{s}{\delta}\right)^{\frac{1}{1-\alpha}}\)<span class="warum">Beide Seiten hoch \(\frac{1}{1-\alpha}\).</span></li>
+      </ol>
+    </div>
+    <div class="hilfe" data-titel="Hilfsmittel: Grafik">
+      <div class="graph" data-spec='{"x":"K","y":"","elemente":[
+        {"typ":"funktion","f":"2*Math.pow(x,0.5)","von":0,"bis":10,"farbe":"z","label":"sK^α"},
+        {"typ":"funktion","f":"0.8*x","von":0,"bis":10,"farbe":"is","label":"δK"},
+        {"typ":"punkt","p":[6.25,5],"farbe":"akzent","lot":true,"xl":"K*","s":3}]}'></div>
+      <p>Links von \(K^*\) ist \(sK^\alpha > \delta K\): \(K\) wächst. Rechts davon schrumpft \(K\).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="steuerung"><button id="zurueck">← zurück</button><button id="vor">weiter →</button><span class="tipp">Pfeiltasten oder Leertaste</span></nav>
+</body>
+</html>
